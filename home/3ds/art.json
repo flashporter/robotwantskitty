@@ -1,0 +1,14 @@
+{"frame": "#9a6aa8",
+ "icon": [
+  {"fill": "#2b2b2f"},
+  {"rects": [[0, 40, 48, 8, "#4d7474"], [0, 40, 48, 2, "#86b0ae"], [15, 42, 2, 6, "#345252"], [31, 42, 2, 6, "#345252"]]},
+  {"pic": "original/assets/_assets/34.png", "crop": [0, 0, 16, 16], "at": [14, 25], "scale": 2},
+  {"pic": "original/assets/_assets/43_xplor.Kitty_KittyImage.png", "crop": [0, 0, 16, 16], "at": [35, 33], "scale": 1}
+ ],
+ "banner": [
+  {"fill": "#232327"},
+  {"rects": [[0, 108, 256, 20, "#4d7474"], [0, 108, 256, 3, "#86b0ae"], [20, 111, 2, 17, "#345252"], [52, 111, 2, 17, "#345252"], [84, 111, 2, 17, "#345252"], [116, 111, 2, 17, "#345252"], [148, 111, 2, 17, "#345252"], [180, 111, 2, 17, "#345252"], [212, 111, 2, 17, "#345252"], [244, 111, 2, 17, "#345252"]]},
+  {"pic": "original/assets/_assets/34.png", "crop": [0, 0, 16, 16], "at": [36, 78], "scale": 4},
+  {"pic": "original/assets/_assets/46.png", "at": [220, 76], "scale": 2},
+  {"pic": "original/assets/_assets/65_xplor.TitleState_TitleImage.png", "at": [128, 54], "size": [139, 94], "smooth": true}
+ ]}

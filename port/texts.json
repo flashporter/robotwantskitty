@@ -1,0 +1,70 @@
+{
+  "why": "the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "code": [
+    {
+      "was": "Arrow keys to move!",
+      "now": "D-Pad to move!",
+      "in": "PlayState"
+    },
+    {
+      "was": "Press Z to jump!",
+      "now": "Press A to jump!",
+      "in": "Player"
+    },
+    {
+      "was": "Press X to fire deadly lazorz!",
+      "now": "Press B to fire deadly lazorz!",
+      "in": "Player"
+    },
+    {
+      "was": "Hold down and press C to rocket skyward!",
+      "now": "Hold down and press X to rocket skyward!",
+      "in": "Player"
+    },
+    {
+      "was": "Press C to rocket at ludicrous speed!",
+      "now": "Press X to rocket at ludicrous speed!",
+      "in": "Player"
+    },
+    {
+      "was": "Hold X to ANNIHILATE.",
+      "now": "Hold B to ANNIHILATE.",
+      "in": "Player"
+    },
+    {
+      "was": "Press X while ducking to fire missiles that smash red bricks.",
+      "now": "Press B while ducking to fire missiles that smash red bricks.",
+      "in": "Player"
+    },
+    {
+      "was": "Press Z to jump",
+      "now": "Press A to jump",
+      "in": "InstrState"
+    },
+    {
+      "was": "Press X to shoot lazorz",
+      "now": "Press B to shoot lazorz",
+      "in": "InstrState"
+    },
+    {
+      "was": "Hold X for insane blasting",
+      "now": "Hold B for insane blasting",
+      "in": "InstrState"
+    },
+    {
+      "was": "Down+Z to rocket upwards",
+      "now": "Down+A to rocket upwards",
+      "in": "InstrState"
+    },
+    {
+      "was": "Down+X to fire missiles",
+      "now": "Down+B to fire missiles",
+      "in": "InstrState"
+    },
+    {
+      "was": "Find the kitty!  Arrow keys steer your robot.",
+      "now": "Find the kitty!  The D-Pad steers your robot.",
+      "in": "InstrState"
+    }
+  ]
+}

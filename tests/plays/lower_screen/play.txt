@@ -1,0 +1,122 @@
+# the menus and buttons of the lower screen, written by hand, from empty saves
+random 1
+520 btn A down
+530 btn A up
+640 touch 160 175
+650 touch up
+800 touch 160 120
+810 touch up
+960 touch 160 80
+970 touch up
+1150 btn RIGHT down
+1170 btn A down
+1180 btn A up
+1210 btn A down
+1210 touch 291 20
+1216 touch up
+1220 btn A up
+1250 btn A down
+1260 btn A up
+1280 btn RIGHT up
+1290 btn RIGHT down
+1310 btn A down
+1320 btn A up
+1350 btn A down
+1360 btn A up
+1390 btn A down
+1400 btn A up
+1420 btn RIGHT up
+1430 btn RIGHT down
+1450 btn A down
+1460 btn A up
+1490 btn A down
+1500 btn A up
+1530 btn A down
+1540 btn A up
+1560 btn RIGHT up
+1570 btn LEFT down
+1590 btn A down
+1600 btn A up
+1630 btn A down
+1640 btn A up
+1670 btn A down
+1680 btn A up
+1700 btn LEFT up
+1710 btn RIGHT down
+1730 btn A down
+1740 btn A up
+1770 btn A down
+1780 btn A up
+1810 btn A down
+1820 btn A up
+1840 btn RIGHT up
+1850 btn RIGHT down
+1870 btn A down
+1880 btn A up
+1910 btn A down
+1910 touch 291 50
+1916 touch up
+1920 btn A up
+1950 btn A down
+1960 btn A up
+1980 btn RIGHT up
+1990 btn RIGHT down
+2010 btn A down
+2020 btn A up
+2050 btn A down
+2060 btn A up
+2060 touch 291 50
+2066 touch up
+2090 btn A down
+2100 btn A up
+2120 btn RIGHT up
+2130 btn LEFT down
+2150 btn A down
+2160 btn A up
+2190 btn A down
+2200 btn A up
+2230 btn A down
+2240 btn A up
+2260 btn LEFT up
+2270 btn RIGHT down
+2290 btn A down
+2300 btn A up
+2310 touch 291 20
+2316 touch up
+2330 btn A down
+2340 btn A up
+2370 btn A down
+2380 btn A up
+2400 btn RIGHT up
+2410 btn RIGHT down
+2430 btn A down
+2440 btn A up
+2470 btn A down
+2480 btn A up
+2500 touch 150 80
+2510 btn A down
+2510 touch 190 80
+2520 btn A up
+2520 touch 230 85
+2530 touch up
+2540 btn RIGHT up
+2550 btn RIGHT down
+2570 btn A down
+2580 btn A up
+2610 btn A down
+2620 btn A up
+2650 btn A down
+2660 btn A up
+2680 btn RIGHT up
+2690 btn LEFT down
+2710 btn A down
+2720 btn A up
+2750 btn A down
+2760 btn A up
+2790 btn A down
+2800 btn A up
+2820 btn LEFT up
+2830 touch 274 220
+2840 touch up
+2890 touch 274 220
+2900 touch up

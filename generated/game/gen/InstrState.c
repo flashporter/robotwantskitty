@@ -1,0 +1,133 @@
+/* xplor/InstrState.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT InstrState_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.FlxState_update = (void *)InstrState_update,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class InstrState_class = {
+	"InstrState", &FlxState_class, (void *(*)(void))InstrState_new,
+	.gvt = &InstrState_gvt,
+};
+
+InstrState *InstrState_new(void)
+{
+	if (!InstrState_inited)
+		InstrState_static_init();
+	InstrState *self = as3_alloc_obj(sizeof *self);
+	self->klass = &InstrState_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	InstrState_ctor(self);
+	return self;
+}
+
+void InstrState_ctor(InstrState *self)
+{
+	int32_t _loc2_ = 0;
+	int32_t _loc3_ = 0;
+	As3List *_loc1_ = NULL;
+	const char *_t1;
+	AS3_STORE_WB(const void *, self->BtnOnImage, &InstrState_BtnOnImage_class);
+	AS3_STORE_WB(const void *, self->CursorImage, &InstrState_CursorImage_class);
+	AS3_STORE_WB(const void *, self->BtnOffImage, &InstrState_BtnOffImage_class);
+	AS3_STORE_WB(const void *, self->TilesImage, &InstrState_TilesImage_class);
+	_loc2_ = 0;
+	_loc3_ = 0;
+	SUPER(FlxState_ctor((FlxState *)self));
+	_loc1_ = List_new();
+	_loc3_ = 0;
+	while (_loc3_ < 15) {
+		_loc2_ = 0;
+		while (_loc2_ < 20) {
+			List_set(_loc1_, AS3_INT((_loc2_ + ((Number)_loc3_ * 20))), any_num(0));
+			_loc2_++;
+		}
+		_loc3_++;
+	}
+	AS3_STORE_WB(FlxTilemap *, self->map, (_t1 = FlxTilemap_arrayToCSV(_loc1_, 20), FlxTilemap_new(_t1, self->TilesImage, 16, 1, 1)));
+	FlxState_add((FlxState *)self, (FlxCore *)self->map);
+	InstrState_ItemDesc((InstrState *)self, 4, 0, 3, "Jump Jets", "Press A to jump");
+	InstrState_ItemDesc((InstrState *)self, 5, 10, 3, "Blaster", "Press B to shoot lazorz");
+	InstrState_ItemDesc((InstrState *)self, 7, 0, 5, "Super Jump Jets", "Jump again in midair");
+	InstrState_ItemDesc((InstrState *)self, 15, 10, 5, "Super Blaster", "Hold B for insane blasting");
+	InstrState_ItemDesc((InstrState *)self, 8, 0, 7, "Rocket Riser", "Down+A to rocket upwards");
+	InstrState_ItemDesc((InstrState *)self, 9, 10, 7, "Dash Rocket", "Double-tap forward to zip");
+	InstrState_ItemDesc((InstrState *)self, 25, 0, 9, "Mega Missile", "Down+B to fire missiles");
+	InstrState_ItemDesc((InstrState *)self, 11, 10, 9, "Red Key", "Not a boxing glove");
+	InstrState_ItemDesc((InstrState *)self, 12, 0, 11, "Green Key", "Opens green gates");
+	InstrState_ItemDesc((InstrState *)self, 13, 10, 11, "Blue Key", "MYSTERY EFFECT!!!");
+	FlxG_scroll->x = 4;
+	FlxG_scroll->y = 16;
+	FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (Number)(((int64_t)20 - 16)), FlxG_width, "Find the kitty!  The D-Pad steers your robot.", 4294967295u, NULL, 8, "center"));
+	FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (Number)(((int64_t)30 - 16)), FlxG_width, "Collect power-ups to avoid being totally obsolete.", 4294967295u, NULL, 8, "center"));
+	FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (Number)(((int64_t)40 - 16)), FlxG_width, "Dying adds :20 to your time.  Blast aliens to subtract :01.", 4294967295u, NULL, 8, "center"));
+	AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (-16), FlxG_width, "Instructions", 4294967295u, NULL, 16, "center")), FlxText);
+	AS3_STORE_WB(FlxSprite *, self->btn_off, FlxSprite_new(self->BtnOffImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_WB(FlxSprite *, self->btn_on, FlxSprite_new(self->BtnOnImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_WB(FlxText *, self->btnText, FlxText_new(0, 4, 64, "Back", 16777215, NULL, 8, "center"));
+	AS3_STORE_WB(FlxButton *, self->btn, FlxButton_new((int32_t)(uint32_t)(((int64_t)128 - 4)), (int32_t)(uint32_t)(((int64_t)212 - 16)), self->btn_off, any_fn(self, (void *)InstrState_BtnClick), self->btn_on, self->btnText, NULL));
+	FlxState_add((FlxState *)self, (FlxCore *)self->btn);
+	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_showCursor(self->CursorImage);
+}
+
+void InstrState_update(InstrState *self)
+{
+	AS3_SELF(self);
+	if (AS3_NN(FlxKeyboard *, FlxG_keys)->Z || AS3_NN(FlxKeyboard *, FlxG_keys)->Y) {
+		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_fade(4278190080u, 0.5, any_fn(self, (void *)InstrState_onFade), false);
+	}
+	SUPER(FlxState_update((FlxState *)self));
+}
+
+void InstrState_ItemDesc(InstrState *self, int32_t param1, int32_t param2, int32_t param3, const char *param4, const char *param5)
+{
+	AS3_SELF(self);
+	FlxTilemap_setTile((FlxTilemap *)self->map, AS3_UINT(param2), AS3_UINT(param3), AS3_UINT(param1));
+	AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((((Number)param2 * 16) + 16), (((Number)param3 * 16) - 4), 200, param4, 4294967295u, NULL, 8, "left")), FlxText);
+	AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((((Number)param2 * 16) + 16), ((((Number)param3 * 16) - 4) + 10), 200, param5, 4294967295u, NULL, 8, "left")), FlxText);
+}
+
+void InstrState_BtnClick(InstrState *self)
+{
+	AS3_SELF(self);
+	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_fade(4278190080u, 0.5, any_fn(self, (void *)InstrState_onFade), false);
+}
+
+void InstrState_onFade(InstrState *self)
+{
+	AS3_SELF(self);
+	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_switchState(&TitleState_class);
+}
+
+bool InstrState_inited;
+void InstrState_static_init(void)
+{
+	if (InstrState_inited)
+		return;
+	InstrState_inited = true;
+	FlxState_static_init();
+}

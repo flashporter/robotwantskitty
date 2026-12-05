@@ -1,0 +1,5 @@
+# the way to the scenes with a depth map (flashporter: tools/compare_pictures.py eyes)
+700 btn A down
+705 btn A up
+1050 do set FlxG.state.player.x @FlxG.state.kitty.x
+1050 do set FlxG.state.player.y @FlxG.state.kitty.y

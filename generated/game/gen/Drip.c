@@ -1,0 +1,127 @@
+/* xplor/Drip.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+Number Drip_SPEED = 20;
+int32_t Drip_HEALTH = 4;
+
+static const GameVT Drip_gvt = {
+	.FlxCore_update = (void *)Drip_update,
+	.FlxCore_render = (void *)FlxSprite_render,
+	.FlxCore_destroy = (void *)FlxCore_destroy,
+	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
+	.FlxCore_overlapsPoint = (void *)FlxSprite_overlapsPoint,
+	.FlxCore_kill = (void *)FlxCore_kill,
+	.FlxCore_getScreenXY = (void *)FlxSprite_getScreenXY,
+	.FlxCore_hitFloor = (void *)FlxSprite_hitFloor,
+	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
+	.FlxCore_collide = (void *)FlxCore_collide,
+	.FlxSprite_hurt = (void *)Drip_hurt,
+	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
+};
+const As3Class Drip_class = {
+	"Drip", &FlxSprite_class, NULL,
+	.gvt = &Drip_gvt,
+};
+
+Drip *Drip_new(int32_t param1, int32_t param2, As3List *param3, As3List *param4, Player *param5)
+{
+	if (!Drip_inited)
+		Drip_static_init();
+	Drip *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Drip_class;
+	self->y = NAN;
+	self->x = NAN;
+	self->_flickerTimer = NAN;
+	self->angularAcceleration = NAN;
+	self->_alpha = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->angularDrag = NAN;
+	self->angle = NAN;
+	self->thrust = NAN;
+	self->maxThrust = NAN;
+	self->maxAngular = NAN;
+	self->angularVelocity = NAN;
+	self->health = NAN;
+	self->_frameTimer = NAN;
+	self->reload = NAN;
+	Drip_ctor(self, param1, param2, param3, param4, param5);
+	return self;
+}
+
+void Drip_ctor(Drip *self, int32_t param1, int32_t param2, As3List *param3, As3List *param4, Player *param5)
+{
+	AS3_STORE_WB(const void *, self->BlastImage, &Drip_BlastImage_class);
+	AS3_STORE_WB(const void *, self->dieSnd, &Drip_dieSnd_class);
+	AS3_STORE_WB(const void *, self->AlienImage, &Drip_AlienImage_class);
+	AS3_STORE_WB(const void *, self->hitSnd, &Drip_hitSnd_class);
+	SUPER(FlxSprite_ctor((FlxSprite *)self, self->AlienImage, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), true, true, 0, 0, 4294967295u, false));
+	AS3_STORE_WB(Player *, self->player, param5);
+	AS3_STORE_WB(As3List *, self->bombs, param4);
+	AS3_STORE_WB(As3List *, self->map, param3);
+	FlxSprite_addAnimation((FlxSprite *)self, "wiggle", LIST(any_num(0), any_num(1), any_num(2), any_num(1), any_num(0), any_num(1), any_num(3), any_num(1)), 10, true);
+	FlxSprite_play((FlxSprite *)self, "wiggle", false);
+	self->health = Drip_HEALTH;
+	self->reload = 0;
+	AS3_STORE_WB(FlxEmitter *, self->boom, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 10, 10, NULL, (-1), (-60), 60, (-60), 60, (-720), 720, 10, 0, self->BlastImage, 8, true, NULL)), FlxEmitter));
+}
+
+void Drip_hurt(Drip *self, Number param1)
+{
+	AS3_SELF(self);
+	SUPER(FlxSprite_hurt((FlxSprite *)self, param1));
+	if (self->dead) {
+		Version_GetKill();
+		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->dieSnd, Xplor_FX_VOL, false);
+		AS3_NN(FlxEmitter *, self->boom)->x = (self->x + ((Number)self->width / 2));
+		AS3_NN(FlxEmitter *, self->boom)->y = (self->y + ((Number)self->height / 2));
+		FlxEmitter_restart((FlxEmitter *)self->boom);
+		return;
+	}
+	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->hitSnd, Xplor_FX_VOL, false);
+}
+
+void Drip_update(Drip *self)
+{
+	int32_t _loc1_ = 0;
+	int32_t _loc2_ = 0;
+	Bomb *_loc3_ = NULL;
+	uint32_t _i1;
+	As3List *_l1;
+	AS3_SELF(self);
+	_loc1_ = 0;
+	_loc2_ = 0;
+	_loc3_ = NULL;
+	if ((((AS3_NN(Player *, self->player)->x < (self->x - 240)) || (AS3_NN(Player *, self->player)->x > (self->x + 240))) || (AS3_NN(Player *, self->player)->y < (self->y - 180))) || (AS3_NN(Player *, self->player)->y > (self->y + 180))) {
+		return;
+	}
+	if (as3_truthy(self->reload)) {
+		self->reload -= FlxG_elapsed;
+		if (self->reload < 0) {
+			self->reload = 0;
+		}
+	}
+	_loc1_ = AS3_INT(((self->x + ((Number)self->width / 2)) - 4));
+	_loc2_ = AS3_INT((self->y + ((Number)self->height / 2)));
+	SUPER(FlxSprite_update((FlxSprite *)self));
+	if (self->reload == 0) {
+		self->reload = 1;
+		for (_l1 = self->bombs, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (!list_has_item(_l1, _i1))
+				continue;
+			_loc3_ = ((Bomb *)List_getObj(_l1, _i1));
+			if (AS3_NN(Bomb *, _loc3_)->exists == false) {
+				Bomb_shoot((Bomb *)_loc3_, _loc1_, _loc2_, 0, 100);
+				break;
+			}
+		}
+	}
+}
+
+bool Drip_inited;
+void Drip_static_init(void)
+{
+	if (Drip_inited)
+		return;
+	Drip_inited = true;
+	FlxSprite_static_init();
+}

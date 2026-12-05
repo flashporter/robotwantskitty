@@ -1,0 +1,28 @@
+/* org/flixel/data/FlxAnim.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const As3Class FlxAnim_class = {
+	"FlxAnim", NULL, NULL,
+};
+
+FlxAnim *FlxAnim_new(const char *param1, As3List *param2, Number param3, bool param4)
+{
+	FlxAnim *self = as3_alloc_obj(sizeof *self);
+	self->klass = &FlxAnim_class;
+	self->delay = NAN;
+	FlxAnim_ctor(self, param1, param2, param3, param4);
+	return self;
+}
+
+void FlxAnim_ctor(FlxAnim *self, const char *param1, As3List *param2, Number param3, bool param4)
+{
+	/* super() */ (void)0;
+	AS3_STORE_WB(const char *, self->name, param1);
+	self->delay = ((Number)1 / param3);
+	AS3_STORE_WB(As3List *, self->frames, param2);
+	self->looped = param4;
+}
+
+void FlxAnim_static_init(void)
+{
+}

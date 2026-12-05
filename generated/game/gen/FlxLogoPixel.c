@@ -1,0 +1,93 @@
+/* org/flixel/data/FlxLogoPixel.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT FlxLogoPixel_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class FlxLogoPixel_class = {
+	"FlxLogoPixel", &Sprite_class, NULL,
+	.gvt = &FlxLogoPixel_gvt,
+};
+
+FlxLogoPixel *FlxLogoPixel_new(int32_t param1, int32_t param2, uint32_t param3, uint32_t param4, uint32_t param5)
+{
+	if (!FlxLogoPixel_inited)
+		FlxLogoPixel_static_init();
+	FlxLogoPixel *self = as3_alloc_obj(sizeof *self);
+	self->klass = &FlxLogoPixel_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	FlxLogoPixel_ctor(self, param1, param2, param3, param4, param5);
+	return self;
+}
+
+void FlxLogoPixel_ctor(FlxLogoPixel *self, int32_t param1, int32_t param2, uint32_t param3, uint32_t param4, uint32_t param5)
+{
+	As3List *_loc6_ = NULL;
+	uint32_t _loc7_ = 0;
+	SUPER(Sprite_ctor((Sprite *)self));
+	self->x = param1;
+	self->y = param2;
+	AS3_STORE_WB(As3List *, self->_layers, List_new());
+	_loc6_ = LIST(any_num(4294901760u), any_num(4278255360u), any_num(4278190335u), any_num(4294967040u), any_num(4278255615u));
+	List_push(AS3_NN(As3List *, self->_layers), any_obj(DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new((int32_t)(param3), (int32_t)(param3), true, param5), "auto", false))));
+	_loc7_ = 0;
+	while (_loc7_ < AS3_NN(As3List *, _loc6_)->length) {
+		List_push(AS3_NN(As3List *, self->_layers), any_obj(DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new((int32_t)(param3), (int32_t)(param3), true, AS3_UINT(any_to_num(List_get(_loc6_, (int32_t)(param4))))), "auto", false))));
+		if (++param4 >= AS3_NN(As3List *, _loc6_)->length) {
+			param4 = 0;
+		}
+		_loc7_++;
+	}
+	self->_curLayer = (uint32_t)(((int64_t)(AS3_NN(As3List *, self->_layers)->length) - 1));
+}
+
+void FlxLogoPixel_update(FlxLogoPixel *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	AS3_SELF(self);
+	if ((int64_t)self->_curLayer == (int64_t)0) {
+		return;
+	}
+	if (any_to_num(dyn_get_site(&_ds1, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha")) >= 0.1) {
+		dyn_set_site(&_ds2, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha", any_num((any_to_num(dyn_get_site(&_ds3, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha")) - 0.1)));
+	} else {
+		dyn_set_site(&_ds4, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha", any_num(0));
+		--self->_curLayer;
+	}
+}
+
+bool FlxLogoPixel_inited;
+void FlxLogoPixel_static_init(void)
+{
+	if (FlxLogoPixel_inited)
+		return;
+	FlxLogoPixel_inited = true;
+	Sprite_static_init();
+}

@@ -1,0 +1,23 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
+  "name": "robotwantskitty",
+  "title": "Robot Wants Kitty",
+  "description": "Robot Wants Kitty (Flixel) for Nintendo 3DS",
+  "author": "Hamumu Software / FlashPorter",
+  "original_repo": "Hamumu / Mike Hommel",
+  "asset_root": "original/assets",
+  "3ds": {
+    "keys": [
+      ["LEFT", 37, null, null],
+      ["RIGHT", 39, null, null],
+      ["UP", 38, null, null],
+      ["DOWN", 40, null, null],
+      ["A", 90, null, null],
+      ["B", 88, null, null],
+      ["Y", 88, null, null],
+      ["X", 67, null, null],
+      ["R", 67, null, null],
+      ["START", 89, null, null]
+    ]
+  }
+}
