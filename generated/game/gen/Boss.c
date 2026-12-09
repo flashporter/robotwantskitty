@@ -1,6 +1,9 @@
 /* xplor/Boss.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 Number Boss_SPEED = 20;
 int32_t Boss_HEALTH = 50;
 
@@ -136,8 +139,6 @@ bool Boss_hitWall(Boss *self, FlxCore *param1)
 
 void Boss_hurt(Boss *self, Number param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	SUPER(FlxSprite_hurt((FlxSprite *)self, param1));
 	if (self->dead) {
@@ -146,7 +147,7 @@ void Boss_hurt(Boss *self, Number param1)
 			GameShedAchievement_ActivateAchievement(1889831162);
 		}
 		if (as3_streq(Version_v, "Kong")) {
-			dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("bossdead"), any_num(1)});
+			dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("bossdead"), any_num(1)});
 		}
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->dieSnd, Xplor_FX_VOL, false);
 		AS3_NN(FlxEmitter *, self->boom)->x = (self->x + ((Number)self->width / 2));

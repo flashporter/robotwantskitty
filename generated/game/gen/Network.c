@@ -1,6 +1,8 @@
 /* xplor/Network.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const As3Class Network_class = {
 	"Network", NULL, NULL,
 };
@@ -44,7 +46,6 @@ void Network_Xmit(Network *self, const char *param1)
 
 void Network_Complete(Network *self, Event *volatile param1)
 {
-	static As3DynSite _ds1;
 	Event *volatile e = NULL;
 	AS3_SELF(self);
 	e = param1;
@@ -54,7 +55,7 @@ void Network_Complete(Network *self, Event *volatile param1)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			AS3_STORE_WB(const char *, self->result, any_String(dyn_get_site(&_ds1, NULL, AS3_NN(Event *, e)->target, "data")));
+			AS3_STORE_WB(const char *, self->result, any_String(dyn_get_site(&_dx1, NULL, AS3_NN(Event *, e)->target, "data")));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &TypeError_class)) {

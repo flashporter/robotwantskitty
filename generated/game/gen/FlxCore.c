@@ -138,8 +138,8 @@ bool FlxCore_overlapsPoint(FlxCore *self, Number param1, Number param2, bool par
 	_loc4_ = self->x;
 	_loc5_ = self->y;
 	if ((self->scrollFactor->x != 1) || (self->scrollFactor->y != 1)) {
-		_loc4_ -= floor((FlxG_scroll->x * self->scrollFactor->x));
-		_loc5_ -= floor((FlxG_scroll->y * self->scrollFactor->y));
+		_loc4_ -= as3_floor((FlxG_scroll->x * self->scrollFactor->x));
+		_loc5_ -= as3_floor((FlxG_scroll->y * self->scrollFactor->y));
 	}
 	if ((((param1 <= _loc4_) || (param1 >= (_loc4_ + self->width))) || (param2 <= _loc5_)) || (param2 >= (_loc5_ + self->height))) {
 		return false;
@@ -321,8 +321,8 @@ void FlxCore_getScreenXY(FlxCore *self, Point *param1)
 	Number _t1;
 	Number _t2;
 	AS3_SELF(self);
-	param1->x = (_t1 = floor(self->x), (_t1 + floor((FlxG_scroll->x * self->scrollFactor->x))));
-	param1->y = (_t2 = floor(self->y), (_t2 + floor((FlxG_scroll->y * self->scrollFactor->y))));
+	param1->x = (_t1 = as3_floor(self->x), (_t1 + as3_floor((FlxG_scroll->x * self->scrollFactor->x))));
+	param1->y = (_t2 = as3_floor(self->y), (_t2 + as3_floor((FlxG_scroll->y * self->scrollFactor->y))));
 }
 
 bool FlxCore_hitFloor(FlxCore *self, FlxCore *param1)
@@ -349,14 +349,14 @@ bool FlxCore_overlaps(FlxCore *self, FlxCore *param1)
 	_loc2_ = self->x;
 	_loc3_ = self->y;
 	if ((self->scrollFactor->x != 1) || (self->scrollFactor->y != 1)) {
-		_loc2_ -= floor((FlxG_scroll->x * self->scrollFactor->x));
-		_loc3_ -= floor((FlxG_scroll->y * self->scrollFactor->y));
+		_loc2_ -= as3_floor((FlxG_scroll->x * self->scrollFactor->x));
+		_loc3_ -= as3_floor((FlxG_scroll->y * self->scrollFactor->y));
 	}
 	_loc4_ = AS3_NN(FlxCore *, param1)->x;
 	_loc5_ = AS3_NN(FlxCore *, param1)->y;
 	if (((AS3_NN(FlxCore *, param1)->scrollFactor)->x != 1) || ((AS3_NN(FlxCore *, param1)->scrollFactor)->y != 1)) {
-		_loc4_ -= floor((FlxG_scroll->x * (AS3_NN(FlxCore *, param1)->scrollFactor)->x));
-		_loc5_ -= floor((FlxG_scroll->y * (AS3_NN(FlxCore *, param1)->scrollFactor)->y));
+		_loc4_ -= as3_floor((FlxG_scroll->x * (AS3_NN(FlxCore *, param1)->scrollFactor)->x));
+		_loc5_ -= as3_floor((FlxG_scroll->y * (AS3_NN(FlxCore *, param1)->scrollFactor)->y));
 	}
 	if ((((_loc4_ <= (_loc2_ - AS3_NN(FlxCore *, param1)->width)) || (_loc4_ >= (_loc2_ + self->width))) || (_loc5_ <= (_loc3_ - AS3_NN(FlxCore *, param1)->height))) || (_loc5_ >= (_loc3_ + self->height))) {
 		return false;

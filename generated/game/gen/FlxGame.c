@@ -1,6 +1,11 @@
 /* org/flixel/FlxGame.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 static const GameVT FlxGame_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -93,8 +98,6 @@ void FlxGame_ctor(FlxGame *self, uint32_t param1, uint32_t param2, const void *p
 
 void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc2_ = 0;
 	Bitmap *_loc4_ = NULL;
 	uint32_t _loc5_ = 0;
@@ -205,13 +208,13 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 				AS3_NN(Bitmap *, self->_logoFade)->x = ((Number)self->_gameXOffset * self->_zoom);
 				AS3_NN(Bitmap *, self->_logoFade)->y = ((Number)self->_gameYOffset * self->_zoom);
 				if (self->_fSound != NULL) {
-					dyn_callv_site(&_ds1, &FlxGame_class, as3_newv(self->_fSound, 0, NULL), "play", 3, (Any[]){any_num(0), any_num(0), any_obj(SoundTransform_new(0.35, 0))});
+					dyn_callv_site(&_dx1, &FlxGame_class, as3_newv(self->_fSound, 0, NULL), "play", 3, (Any[]){any_num(0), any_num(0), any_obj(SoundTransform_new(0.35, 0))});
 				}
 			}
 			self->_logoTimer += self->_elapsed;
 			_loc2_ = 0;
 			while (_loc2_ < AS3_NN(As3List *, self->_f)->length) {
-				dyn_callv_site(&_ds2, &FlxGame_class, List_get(self->_f, (int32_t)(_loc2_)), "update", 0, NULL);
+				dyn_callv_site(&_dx2, &FlxGame_class, List_get(self->_f, (int32_t)(_loc2_)), "update", 0, NULL);
 				_loc2_++;
 			}
 			if (AS3_NN(Bitmap *, self->_logoFade)->alpha > 0) {
@@ -458,8 +461,6 @@ void FlxGame_pause(FlxGame *self)
 
 void FlxGame_showSoundTray(FlxGame *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
@@ -474,9 +475,9 @@ void FlxGame_showSoundTray(FlxGame *self)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_soundTrayBars)->length) {
 		if (_loc2_ < _loc1_) {
-			dyn_set_site(&_ds1, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(1));
+			dyn_set_site(&_dx3, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(1));
 		} else {
-			dyn_set_site(&_ds2, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(0.5));
+			dyn_set_site(&_dx4, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(0.5));
 		}
 		_loc2_++;
 	}

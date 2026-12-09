@@ -1,6 +1,23 @@
 /* org/flixel/FlxG.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+
 FlxKong *FlxG_kong;
 As3List *FlxG_scores;
 FlxSound *FlxG_music;
@@ -130,8 +147,6 @@ Number FlxG_get_volume(void)
 
 void FlxG_changeSounds(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	if ((FlxG_music != NULL) && AS3_NN(FlxSound *, FlxG_music)->active) {
@@ -140,8 +155,8 @@ void FlxG_changeSounds(void)
 	_loc1_ = AS3_NN(As3List *, FlxG_sounds)->length;
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
-		if (dyn_bool_site(&_ds1, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "active")) {
-			dyn_callv_site(&_ds2, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "updateTransform", 0, NULL);
+		if (dyn_bool_site(&_dx1, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "active")) {
+			dyn_callv_site(&_dx2, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "updateTransform", 0, NULL);
 		}
 		_loc2_++;
 	}
@@ -200,9 +215,6 @@ void FlxG_showSupportPanel(bool param1)
 
 BitmapData *FlxG_addBitmap(const void *param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	BitmapData *_loc6_ = NULL;
 	Matrix *_loc7_ = NULL;
 	bool _loc3_ = false;
@@ -217,13 +229,13 @@ BitmapData *FlxG_addBitmap(const void *param1, bool param2)
 	_loc3_ = false;
 	_loc4_ = any_String(any_classref(param1));
 	if (any_eq(dyn_index_in(&FlxG_class, FlxG__cache, any_str(_loc4_)), ANY_UNDEF) || any_is_null(dyn_index_in(&FlxG_class, FlxG__cache, any_str(_loc4_)))) {
-		_t1 = FlxG__cache, _t2 = _loc4_, _t3 = dyn_get_site(&_ds1, &FlxG_class, as3_newv(param1, 0, NULL), "bitmapData"), dyn_index_set_in(&FlxG_class, _t1, any_str(_t2), _t3);
+		_t1 = FlxG__cache, _t2 = _loc4_, _t3 = dyn_get_site(&_dx3, &FlxG_class, as3_newv(param1, 0, NULL), "bitmapData"), dyn_index_set_in(&FlxG_class, _t1, any_str(_t2), _t3);
 		if (param2) {
 			_loc3_ = true;
 		}
 	}
 	_loc5_ = ((BitmapData *)any_to_obj(dyn_index_in(&FlxG_class, FlxG__cache, any_str(_loc4_))));
-	if ((!_loc3_ && param2) && (_t4 = _loc5_->width, any_eq(any_num(_t4), dyn_get_site(&_ds2, &FlxG_class, dyn_get_site(&_ds3, &FlxG_class, as3_newv(param1, 0, NULL), "bitmapData"), "width")))) {
+	if ((!_loc3_ && param2) && (_t4 = _loc5_->width, any_eq(any_num(_t4), dyn_get_site(&_dx5, &FlxG_class, dyn_get_site(&_dx4, &FlxG_class, as3_newv(param1, 0, NULL), "bitmapData"), "width")))) {
 		_loc3_ = true;
 	}
 	if (_loc3_) {
@@ -256,7 +268,6 @@ void FlxG_set_mute(bool param1)
 
 FlxSound *FlxG_play(const void *param1, Number param2, bool param3)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc4_ = 0;
 	uint32_t _loc5_ = 0;
 	FlxSound *_loc6_ = NULL;
@@ -267,7 +278,7 @@ FlxSound *FlxG_play(const void *param1, Number param2, bool param3)
 	_loc5_ = AS3_NN(As3List *, FlxG_sounds)->length;
 	_loc4_ = 0;
 	while (_loc4_ < _loc5_) {
-		if (!(dyn_bool_site(&_ds1, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc4_)), "active"))) {
+		if (!(dyn_bool_site(&_dx6, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc4_)), "active"))) {
 			break;
 		}
 		_loc4_++;
@@ -600,8 +611,6 @@ void FlxG_overlapArrays(As3List *param1, As3List *param2, Any param3)
 
 void FlxG_updateSounds(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	if ((FlxG_music != NULL) && AS3_NN(FlxSound *, FlxG_music)->active) {
@@ -610,8 +619,8 @@ void FlxG_updateSounds(void)
 	_loc1_ = AS3_NN(As3List *, FlxG_sounds)->length;
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
-		if (dyn_bool_site(&_ds1, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "active")) {
-			dyn_callv_site(&_ds2, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "update", 0, NULL);
+		if (dyn_bool_site(&_dx7, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "active")) {
+			dyn_callv_site(&_dx8, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "update", 0, NULL);
 		}
 		_loc2_++;
 	}
@@ -631,7 +640,6 @@ void FlxG_updateInput(void)
 
 FlxSound *FlxG_stream(const char *param1, Number param2, bool param3)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc4_ = 0;
 	uint32_t _loc5_ = 0;
 	FlxSound *_loc6_ = NULL;
@@ -642,7 +650,7 @@ FlxSound *FlxG_stream(const char *param1, Number param2, bool param3)
 	_loc5_ = AS3_NN(As3List *, FlxG_sounds)->length;
 	_loc4_ = 0;
 	while (_loc4_ < _loc5_) {
-		if (!(dyn_bool_site(&_ds1, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc4_)), "active"))) {
+		if (!(dyn_bool_site(&_dx9, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc4_)), "active"))) {
 			break;
 		}
 		_loc4_++;
@@ -676,8 +684,6 @@ void FlxG_fade(uint32_t param1, Number param2, Any param3, bool param4)
 
 void FlxG_playSounds(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	if ((FlxG_music != NULL) && AS3_NN(FlxSound *, FlxG_music)->active) {
@@ -686,8 +692,8 @@ void FlxG_playSounds(void)
 	_loc1_ = AS3_NN(As3List *, FlxG_sounds)->length;
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
-		if (dyn_bool_site(&_ds1, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "active")) {
-			dyn_callv_site(&_ds2, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "play", 0, NULL);
+		if (dyn_bool_site(&_dx10, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "active")) {
+			dyn_callv_site(&_dx11, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "play", 0, NULL);
 		}
 		_loc2_++;
 	}
@@ -737,7 +743,6 @@ void FlxG_switchState(const void *param1)
 
 FlxCore *FlxG_getNonexist(As3List *param1)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	_loc2_ = AS3_NN(As3List *, param1)->length;
@@ -745,7 +750,7 @@ FlxCore *FlxG_getNonexist(As3List *param1)
 		return NULL;
 	}
 	_loc3_ = 0;
-	while (dyn_bool_site(&_ds1, &FlxG_class, List_get(param1, (int32_t)(_loc3_)), "exists")) {
+	while (dyn_bool_site(&_dx12, &FlxG_class, List_get(param1, (int32_t)(_loc3_)), "exists")) {
 		if (++_loc3_ >= _loc2_) {
 			return NULL;
 		}
@@ -819,8 +824,6 @@ void FlxG_quake(Number param1, Number param2)
 
 void FlxG_pauseSounds(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	if ((FlxG_music != NULL) && AS3_NN(FlxSound *, FlxG_music)->active) {
@@ -829,8 +832,8 @@ void FlxG_pauseSounds(void)
 	_loc1_ = AS3_NN(As3List *, FlxG_sounds)->length;
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
-		if (dyn_bool_site(&_ds1, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "active")) {
-			dyn_callv_site(&_ds2, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "pause", 0, NULL);
+		if (dyn_bool_site(&_dx13, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "active")) {
+			dyn_callv_site(&_dx14, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc2_)), "pause", 0, NULL);
 		}
 		_loc2_++;
 	}
@@ -844,8 +847,6 @@ void FlxG_set_seed(Number param1)
 
 void FlxG_destroySounds(bool param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	if (FlxG_sounds == NULL) {
@@ -857,8 +858,8 @@ void FlxG_destroySounds(bool param1)
 	_loc2_ = AS3_NN(As3List *, FlxG_sounds)->length;
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		if (param1 || !(dyn_bool_site(&_ds1, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc3_)), "survive"))) {
-			dyn_callv_site(&_ds2, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc3_)), "destroy", 0, NULL);
+		if (param1 || !(dyn_bool_site(&_dx15, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc3_)), "survive"))) {
+			dyn_callv_site(&_dx16, &FlxG_class, List_get(FlxG_sounds, (int32_t)(_loc3_)), "destroy", 0, NULL);
 		}
 		_loc3_++;
 	}

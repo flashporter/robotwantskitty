@@ -133,7 +133,7 @@ void FlxText_calcFrame(FlxText *self)
 	Matrix_identity((Matrix *)self->_mtx);
 	if (as3_streq(AS3_NN(TextFormat *, _loc1_)->align, "center") && (TextField_get_numLines(self->_tf) == 1)) {
 		TextField_setTextFormat((TextField *)self->_tf, TextFormat_new(AS3_NN(TextFormat *, _loc1_)->font, AS3_NN(TextFormat *, _loc1_)->size, AS3_NN(TextFormat *, _loc1_)->color, any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "left", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)), (-1), (-1));
-		_t5 = floor(((Number)((_t4 = self->width, (_t4 - AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, 0))->width))) / 2)), Matrix_translate((Matrix *)self->_mtx, _t5, 0);
+		_t5 = as3_floor(((Number)((_t4 = self->width, (_t4 - AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, 0))->width))) / 2)), Matrix_translate((Matrix *)self->_mtx, _t5, 0);
 	}
 	DisplayObject_drawOnto((DisplayObject *)self->_tf, self->_pixels, true, self->_mtx, true, self->_ct, NULL, NULL, false);
 	TextField_setTextFormat((TextField *)self->_tf, TextFormat_new(AS3_NN(TextFormat *, _loc1_)->font, AS3_NN(TextFormat *, _loc1_)->size, AS3_NN(TextFormat *, _loc1_)->color, any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, AS3_NN(TextFormat *, _loc1_)->align, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)), (-1), (-1));

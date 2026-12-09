@@ -1,6 +1,9 @@
 /* org/flixel/FlxEmitter.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static const GameVT FlxEmitter_gvt = {
 	.FlxCore_update = (void *)FlxEmitter_update,
 	.FlxCore_render = (void *)FlxCore_render,
@@ -124,7 +127,6 @@ void FlxEmitter_emit(FlxEmitter *self)
 
 void FlxEmitter_update(FlxEmitter *self)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
@@ -136,7 +138,7 @@ void FlxEmitter_update(FlxEmitter *self)
 			V_FlxCore_kill(self);
 			return;
 		}
-		if (dyn_bool_site(&_ds1, NULL, List_get(self->_sprites, 0), "exists")) {
+		if (dyn_bool_site(&_dx1, NULL, List_get(self->_sprites, 0), "exists")) {
 			return;
 		}
 		_loc1_ = AS3_NN(As3List *, self->_sprites)->length;
@@ -155,7 +157,6 @@ void FlxEmitter_update(FlxEmitter *self)
 
 void FlxEmitter_kill(FlxEmitter *self)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
@@ -163,7 +164,7 @@ void FlxEmitter_kill(FlxEmitter *self)
 	_loc1_ = AS3_NN(As3List *, self->_sprites)->length;
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
-		dyn_set_site(&_ds1, NULL, List_get(self->_sprites, (int32_t)(_loc2_)), "exists", any_bool(false));
+		dyn_set_site(&_dx2, NULL, List_get(self->_sprites, (int32_t)(_loc2_)), "exists", any_bool(false));
 		_loc2_++;
 	}
 }

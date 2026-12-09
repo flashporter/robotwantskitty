@@ -1,6 +1,13 @@
 /* xplor/WinState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 static const GameVT WinState_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -48,12 +55,6 @@ WinState *WinState_new(void)
 
 void WinState_ctor(WinState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	const char *_loc1_ = NULL;
 	const char *_loc2_ = NULL;
 	AS3_STORE_WB(const void *, self->winSnd, &WinState_winSnd_class);
@@ -70,9 +71,9 @@ void WinState_ctor(WinState *self)
 		Network_Xmit((Network *)self->network, as3_num_toString(FlxG_score, 10));
 	}
 	if (as3_streq(Version_v, "Kong")) {
-		dyn_callv_site(&_ds1, &WinState_class, dyn_get_site(&_ds2, &WinState_class, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("time"), any_num(FlxG_score)});
-		dyn_callv_site(&_ds3, &WinState_class, dyn_get_site(&_ds4, &WinState_class, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("complete"), any_num(1)});
-		dyn_callv_site(&_ds5, &WinState_class, dyn_get_site(&_ds6, &WinState_class, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("deaths"), any_num(Version_deaths)});
+		dyn_callv_site(&_dx2, &WinState_class, dyn_get_site(&_dx1, &WinState_class, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("time"), any_num(FlxG_score)});
+		dyn_callv_site(&_dx4, &WinState_class, dyn_get_site(&_dx3, &WinState_class, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("complete"), any_num(1)});
+		dyn_callv_site(&_dx6, &WinState_class, dyn_get_site(&_dx5, &WinState_class, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("deaths"), any_num(Version_deaths)});
 	}
 	_loc2_ = as3_num_toString(AS3_INT(as3_mod(FlxG_score, 60)), 10);
 	if (as3_strlen(AS3_NN(const char *, _loc2_)) < 2) {

@@ -1,6 +1,28 @@
 /* org/flixel/data/FlxKeyboard.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+
 const As3Class FlxKeyboard_class = {
 	"FlxKeyboard", NULL, (void *(*)(void))FlxKeyboard_new,
 };
@@ -70,22 +92,18 @@ void FlxKeyboard_ctor(FlxKeyboard *self)
 
 void FlxKeyboard_handleKeyUp(FlxKeyboard *self, KeyboardEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc2_ = ANY_NULL;
 	AS3_SELF(self);
 	_loc2_ = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, param1)->keyCode));
 	if (any_is_null(_loc2_)) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_ds1, NULL, _loc2_, "current")) > 0) {
-		dyn_set_site(&_ds2, NULL, _loc2_, "current", any_num((-1)));
+	if (any_to_num(dyn_get_site(&_dx1, NULL, _loc2_, "current")) > 0) {
+		dyn_set_site(&_dx2, NULL, _loc2_, "current", any_num((-1)));
 	} else {
-		dyn_set_site(&_ds3, NULL, _loc2_, "current", any_num(0));
+		dyn_set_site(&_dx3, NULL, _loc2_, "current", any_num(0));
 	}
-	dyn_index_set_in(NULL, any_obj(self), dyn_get_site(&_ds4, NULL, _loc2_, "name"), any_bool(false));
+	dyn_index_set_in(NULL, any_obj(self), dyn_get_site(&_dx4, NULL, _loc2_, "name"), any_bool(false));
 }
 
 bool FlxKeyboard_pressed(FlxKeyboard *self, const char *param1)
@@ -97,37 +115,29 @@ bool FlxKeyboard_pressed(FlxKeyboard *self, const char *param1)
 
 bool FlxKeyboard_justReleased(FlxKeyboard *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return any_eq(dyn_get_site(&_ds1, NULL, dyn_index_in(NULL, any_obj(self->_map), dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num((-1)));
+	return any_eq(dyn_get_site(&_dx5, NULL, dyn_index_in(NULL, any_obj(self->_map), dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num((-1)));
 	return false;
 }
 
 void FlxKeyboard_handleKeyDown(FlxKeyboard *self, KeyboardEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc2_ = ANY_NULL;
 	AS3_SELF(self);
 	_loc2_ = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, param1)->keyCode));
 	if (any_is_null(_loc2_)) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_ds1, NULL, _loc2_, "current")) > 0) {
-		dyn_set_site(&_ds2, NULL, _loc2_, "current", any_num(1));
+	if (any_to_num(dyn_get_site(&_dx6, NULL, _loc2_, "current")) > 0) {
+		dyn_set_site(&_dx7, NULL, _loc2_, "current", any_num(1));
 	} else {
-		dyn_set_site(&_ds3, NULL, _loc2_, "current", any_num(2));
+		dyn_set_site(&_dx8, NULL, _loc2_, "current", any_num(2));
 	}
-	dyn_index_set_in(NULL, any_obj(self), dyn_get_site(&_ds4, NULL, _loc2_, "name"), any_bool(true));
+	dyn_index_set_in(NULL, any_obj(self), dyn_get_site(&_dx9, NULL, _loc2_, "name"), any_bool(true));
 }
 
 void FlxKeyboard_reset(FlxKeyboard *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any _loc2_ = ANY_NULL;
 	uint32_t _loc1_ = 0;
 	AS3_SELF(self);
@@ -136,9 +146,9 @@ void FlxKeyboard_reset(FlxKeyboard *self)
 	while (_loc1_ < self->_t) {
 		if (!any_is_null(List_get(self->_map, (int32_t)(_loc1_)))) {
 			_loc2_ = List_get(self->_map, (int32_t)(_loc1_));
-			dyn_index_set_in(NULL, any_obj(self), dyn_get_site(&_ds1, NULL, _loc2_, "name"), any_bool(false));
-			dyn_set_site(&_ds2, NULL, _loc2_, "current", any_num(0));
-			dyn_set_site(&_ds3, NULL, _loc2_, "last", any_num(0));
+			dyn_index_set_in(NULL, any_obj(self), dyn_get_site(&_dx10, NULL, _loc2_, "name"), any_bool(false));
+			dyn_set_site(&_dx11, NULL, _loc2_, "current", any_num(0));
+			dyn_set_site(&_dx12, NULL, _loc2_, "last", any_num(0));
 		}
 		_loc1_++;
 	}
@@ -146,22 +156,13 @@ void FlxKeyboard_reset(FlxKeyboard *self)
 
 bool FlxKeyboard_justPressed(FlxKeyboard *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return any_eq(dyn_get_site(&_ds1, NULL, dyn_index_in(NULL, any_obj(self->_map), dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num(2));
+	return any_eq(dyn_get_site(&_dx13, NULL, dyn_index_in(NULL, any_obj(self->_map), dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num(2));
 	return false;
 }
 
 void FlxKeyboard_update(FlxKeyboard *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	Any _loc2_ = ANY_NULL;
 	uint32_t _loc1_ = 0;
 	AS3_SELF(self);
@@ -170,12 +171,12 @@ void FlxKeyboard_update(FlxKeyboard *self)
 	while (_loc1_ < self->_t) {
 		if (!any_is_null(List_get(self->_map, (int32_t)(_loc1_)))) {
 			_loc2_ = List_get(self->_map, (int32_t)(_loc1_));
-			if (any_eq(dyn_get_site(&_ds1, NULL, _loc2_, "last"), any_num((-1))) && any_eq(dyn_get_site(&_ds2, NULL, _loc2_, "current"), any_num((-1)))) {
-				dyn_set_site(&_ds3, NULL, _loc2_, "current", any_num(0));
-			} else if (any_eq(dyn_get_site(&_ds4, NULL, _loc2_, "last"), any_num(2)) && any_eq(dyn_get_site(&_ds5, NULL, _loc2_, "current"), any_num(2))) {
-				dyn_set_site(&_ds6, NULL, _loc2_, "current", any_num(1));
+			if (any_eq(dyn_get_site(&_dx14, NULL, _loc2_, "last"), any_num((-1))) && any_eq(dyn_get_site(&_dx15, NULL, _loc2_, "current"), any_num((-1)))) {
+				dyn_set_site(&_dx16, NULL, _loc2_, "current", any_num(0));
+			} else if (any_eq(dyn_get_site(&_dx17, NULL, _loc2_, "last"), any_num(2)) && any_eq(dyn_get_site(&_dx18, NULL, _loc2_, "current"), any_num(2))) {
+				dyn_set_site(&_dx19, NULL, _loc2_, "current", any_num(1));
 			}
-			dyn_set_site(&_ds7, NULL, _loc2_, "last", dyn_get_site(&_ds8, NULL, _loc2_, "current"));
+			dyn_set_site(&_dx21, NULL, _loc2_, "last", dyn_get_site(&_dx20, NULL, _loc2_, "current"));
 		}
 		_loc1_++;
 	}

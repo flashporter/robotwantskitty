@@ -1,6 +1,11 @@
 /* org/flixel/data/FlxKong.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 static const GameVT FlxKong_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -51,7 +56,6 @@ void FlxKong_ctor(FlxKong *self)
 
 void FlxKong_init(FlxKong *self)
 {
-	static As3DynSite _ds1;
 	Any _loc1_ = ANY_NULL;
 	const char *_loc2_ = NULL;
 	URLRequest *_loc3_ = NULL;
@@ -59,7 +63,7 @@ void FlxKong_init(FlxKong *self)
 	Any _t1;
 	AS3_SELF(self);
 	_loc1_ = AS3_NN(LoaderInfo *, ((LoaderInfo *)(void *)DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self))))->parameters;
-	_loc2_ = any_coerce_str(((_t1 = dyn_get_site(&_ds1, &FlxKong_class, _loc1_, "api_path")), any_to_bool(_t1) ? _t1 : any_str("http://www.kongregate.com/flash/API_AS3_Local.swf")));
+	_loc2_ = any_coerce_str(((_t1 = dyn_get_site(&_dx1, &FlxKong_class, _loc1_, "api_path")), any_to_bool(_t1) ? _t1 : any_str("http://www.kongregate.com/flash/API_AS3_Local.swf")));
 	_loc3_ = URLRequest_new(_loc2_);
 	_loc4_ = Loader_new();
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(_loc4_), Event_COMPLETE, any_fn(self, (void *)FlxKong_APILoaded), false, 0, false);
@@ -69,12 +73,9 @@ void FlxKong_init(FlxKong *self)
 
 void FlxKong_APILoaded(FlxKong *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
-	AS3_STORE_WB_ANY(self->API, dyn_get_site(&_ds1, &FlxKong_class, AS3_NN(Event *, param1)->target, "content"));
-	dyn_callv_site(&_ds2, &FlxKong_class, dyn_get_site(&_ds3, &FlxKong_class, self->API, "services"), "connect", 0, NULL);
+	AS3_STORE_WB_ANY(self->API, dyn_get_site(&_dx2, &FlxKong_class, AS3_NN(Event *, param1)->target, "content"));
+	dyn_callv_site(&_dx4, &FlxKong_class, dyn_get_site(&_dx3, &FlxKong_class, self->API, "services"), "connect", 0, NULL);
 }
 
 bool FlxKong_inited;

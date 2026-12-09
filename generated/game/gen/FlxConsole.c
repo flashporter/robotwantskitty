@@ -131,7 +131,7 @@ void FlxConsole_update(FlxConsole *self)
 				_loc1_ = AS3_UINT(any_to_num(any_add(any_num(_loc1_), List_get(self->_fps, (int32_t)(_loc2_)))));
 				_loc2_++;
 			}
-			TextField_set_text(self->_fpsDisplay, AS3_CAT(as3_num_str(floor(((Number)_loc1_ / (AS3_NN(As3List *, self->_fps)->length)))), " fps"));
+			TextField_set_text(self->_fpsDisplay, AS3_CAT(as3_num_str(as3_floor(((Number)_loc1_ / (AS3_NN(As3List *, self->_fps)->length)))), " fps"));
 		}
 	}
 	if (self->_Y < self->_YT) {
@@ -145,7 +145,7 @@ void FlxConsole_update(FlxConsole *self)
 		self->_Y = self->_byt;
 		self->visible = false;
 	}
-	self->y = floor(self->_Y);
+	self->y = as3_floor(self->_Y);
 }
 
 void FlxConsole_toggle(FlxConsole *self)

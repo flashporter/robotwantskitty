@@ -1,6 +1,11 @@
 /* xplor/MyKong.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 static const GameVT MyKong_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -46,7 +51,6 @@ MyKong *MyKong_new(void)
 
 void MyKong_ctor(MyKong *self)
 {
-	static As3DynSite _ds1;
 	Any _loc1_ = ANY_NULL;
 	const char *_loc2_ = NULL;
 	URLRequest *_loc3_ = NULL;
@@ -54,7 +58,7 @@ void MyKong_ctor(MyKong *self)
 	Any _t1;
 	SUPER(Sprite_ctor((Sprite *)self));
 	_loc1_ = AS3_NN(LoaderInfo *, ((LoaderInfo *)(void *)DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)FlxG__game))))->parameters;
-	_loc2_ = any_coerce_str(((_t1 = dyn_get_site(&_ds1, NULL, _loc1_, "kongregate_api_path")), any_to_bool(_t1) ? _t1 : any_str("http://www.kongregate.com/flash/API_AS3_Local.swf")));
+	_loc2_ = any_coerce_str(((_t1 = dyn_get_site(&_dx1, NULL, _loc1_, "kongregate_api_path")), any_to_bool(_t1) ? _t1 : any_str("http://www.kongregate.com/flash/API_AS3_Local.swf")));
 	Security_allowDomain(LIST(any_str(_loc2_)));
 	_loc3_ = URLRequest_new(_loc2_);
 	_loc4_ = Loader_new();
@@ -66,12 +70,9 @@ void MyKong_ctor(MyKong *self)
 
 void MyKong_loadComplete(MyKong *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
-	AS3_STORE_WB_ANY(self->kongregate, dyn_get_site(&_ds1, NULL, AS3_NN(Event *, param1)->target, "content"));
-	dyn_callv_site(&_ds2, NULL, dyn_get_site(&_ds3, NULL, self->kongregate, "services"), "connect", 0, NULL);
+	AS3_STORE_WB_ANY(self->kongregate, dyn_get_site(&_dx2, NULL, AS3_NN(Event *, param1)->target, "content"));
+	dyn_callv_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, self->kongregate, "services"), "connect", 0, NULL);
 }
 
 bool MyKong_inited;

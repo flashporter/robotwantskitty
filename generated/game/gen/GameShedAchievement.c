@@ -1,6 +1,9 @@
 /* GameShedAchievement.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const char *GameShedAchievement_NOT_INITIALIZED = "-2";
 const char *GameShedAchievement_USER_ID_NOT_FOUND = "-1";
 const char *GameShedAchievement__userId = "-2";
@@ -69,16 +72,14 @@ void GameShedAchievement_set_locked(bool param1)
 
 void GameShedAchievement_Init(DisplayObject *param1, const char *param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Any _loc3_ = ANY_NULL;
 	GameShedAchievement__crypto = param2;
 	Security_allowDomain(LIST(any_str("http://www.gameshed.com")));
 	_loc3_ = AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root(param1)))->parameters;
-	if (any_is_null(dyn_get_site(&_ds1, &GameShedAchievement_class, _loc3_, "user"))) {
+	if (any_is_null(dyn_get_site(&_dx1, &GameShedAchievement_class, _loc3_, "user"))) {
 		GameShedAchievement__userId = GameShedAchievement_USER_ID_NOT_FOUND;
 	} else {
-		GameShedAchievement__userId = any_String(dyn_get_site(&_ds2, &GameShedAchievement_class, _loc3_, "user"));
+		GameShedAchievement__userId = any_String(dyn_get_site(&_dx2, &GameShedAchievement_class, _loc3_, "user"));
 	}
 }
 

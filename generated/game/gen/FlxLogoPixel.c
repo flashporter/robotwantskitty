@@ -1,6 +1,10 @@
 /* org/flixel/data/FlxLogoPixel.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 static const GameVT FlxLogoPixel_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -67,18 +71,14 @@ void FlxLogoPixel_ctor(FlxLogoPixel *self, int32_t param1, int32_t param2, uint3
 
 void FlxLogoPixel_update(FlxLogoPixel *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	if ((int64_t)self->_curLayer == (int64_t)0) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_ds1, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha")) >= 0.1) {
-		dyn_set_site(&_ds2, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha", any_num((any_to_num(dyn_get_site(&_ds3, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha")) - 0.1)));
+	if (any_to_num(dyn_get_site(&_dx1, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha")) >= 0.1) {
+		dyn_set_site(&_dx2, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha", any_num((any_to_num(dyn_get_site(&_dx2, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha")) - 0.1)));
 	} else {
-		dyn_set_site(&_ds4, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha", any_num(0));
+		dyn_set_site(&_dx3, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha", any_num(0));
 		--self->_curLayer;
 	}
 }

@@ -1,6 +1,13 @@
 /* org/flixel/FlxTilemap.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 static const GameVT FlxTilemap_gvt = {
 	.FlxCore_update = (void *)FlxCore_update,
 	.FlxCore_render = (void *)FlxTilemap_render,
@@ -162,8 +169,8 @@ void FlxTilemap_render(FlxTilemap *self)
 	_loc6_ = 0;
 	SUPER(FlxCore_render((FlxCore *)self));
 	V_FlxCore_getScreenXY(self, self->_p);
-	_loc1_ = AS3_INT(floor(((Number)(-self->_p->x) / self->_tileSize)));
-	_loc2_ = AS3_INT(floor(((Number)(-self->_p->y) / self->_tileSize)));
+	_loc1_ = AS3_INT(as3_floor(((Number)(-self->_p->x) / self->_tileSize)));
+	_loc2_ = AS3_INT(as3_floor(((Number)(-self->_p->y) / self->_tileSize)));
 	if (_loc1_ < 0) {
 		_loc1_ = 0;
 	}
@@ -233,12 +240,6 @@ void FlxTilemap_follow(FlxTilemap *self)
 
 bool FlxTilemap_collide(FlxTilemap *self, FlxCore *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	uint32_t _loc4_ = 0;
@@ -258,8 +259,8 @@ bool FlxTilemap_collide(FlxTilemap *self, FlxCore *param1)
 	_loc5_ = 0;
 	_loc6_ = NULL;
 	_loc6_ = List_new();
-	_loc7_ = AS3_UINT(floor(((Number)((AS3_NN(FlxCore *, param1)->x - self->x)) / self->_tileSize)));
-	_loc8_ = AS3_UINT(floor(((Number)((AS3_NN(FlxCore *, param1)->y - self->y)) / self->_tileSize)));
+	_loc7_ = AS3_UINT(as3_floor(((Number)((AS3_NN(FlxCore *, param1)->x - self->x)) / self->_tileSize)));
+	_loc8_ = AS3_UINT(as3_floor(((Number)((AS3_NN(FlxCore *, param1)->y - self->y)) / self->_tileSize)));
 	_loc9_ = AS3_UINT((ceil(((Number)(AS3_NN(FlxCore *, param1)->width) / self->_tileSize)) + 1));
 	_loc10_ = AS3_UINT((ceil(((Number)(AS3_NN(FlxCore *, param1)->height) / self->_tileSize)) + 1));
 	_loc11_ = 0;
@@ -284,10 +285,10 @@ bool FlxTilemap_collide(FlxTilemap *self, FlxCore *param1)
 	_loc12_ = false;
 	_loc4_ = 0;
 	while (_loc4_ < AS3_NN(As3List *, _loc6_)->length) {
-		(AS3_NN(FlxCore *, self->_block)->last)->x = (AS3_NN(FlxCore *, self->_block)->x = any_to_num(dyn_get_site(&_ds1, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "x")));
-		(AS3_NN(FlxCore *, self->_block)->last)->y = (AS3_NN(FlxCore *, self->_block)->y = any_to_num(dyn_get_site(&_ds2, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "y")));
+		(AS3_NN(FlxCore *, self->_block)->last)->x = (AS3_NN(FlxCore *, self->_block)->x = any_to_num(dyn_get_site(&_dx1, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "x")));
+		(AS3_NN(FlxCore *, self->_block)->last)->y = (AS3_NN(FlxCore *, self->_block)->y = any_to_num(dyn_get_site(&_dx2, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "y")));
 		if (FlxCore_collideX((FlxCore *)self->_block, param1)) {
-			_loc3_ = AS3_UINT(any_to_num(dyn_get_site(&_ds3, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "data")));
+			_loc3_ = AS3_UINT(any_to_num(dyn_get_site(&_dx3, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "data")));
 			if (!any_is_null(List_get(self->_callbacks, (int32_t)(_loc3_)))) {
 				any_callv(List_get(self->_callbacks, (int32_t)(_loc3_)), 4, (Any[]){any_obj(param1), any_num(((Number)(AS3_NN(FlxCore *, self->_block)->x) / self->_tileSize)), any_num(((Number)(AS3_NN(FlxCore *, self->_block)->y) / self->_tileSize)), any_num(_loc3_)});
 			}
@@ -298,10 +299,10 @@ bool FlxTilemap_collide(FlxTilemap *self, FlxCore *param1)
 	_loc13_ = false;
 	_loc4_ = 0;
 	while (_loc4_ < AS3_NN(As3List *, _loc6_)->length) {
-		(AS3_NN(FlxCore *, self->_block)->last)->x = (AS3_NN(FlxCore *, self->_block)->x = any_to_num(dyn_get_site(&_ds4, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "x")));
-		(AS3_NN(FlxCore *, self->_block)->last)->y = (AS3_NN(FlxCore *, self->_block)->y = any_to_num(dyn_get_site(&_ds5, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "y")));
+		(AS3_NN(FlxCore *, self->_block)->last)->x = (AS3_NN(FlxCore *, self->_block)->x = any_to_num(dyn_get_site(&_dx4, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "x")));
+		(AS3_NN(FlxCore *, self->_block)->last)->y = (AS3_NN(FlxCore *, self->_block)->y = any_to_num(dyn_get_site(&_dx5, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "y")));
 		if (FlxCore_collideY((FlxCore *)self->_block, param1)) {
-			_loc3_ = AS3_UINT(any_to_num(dyn_get_site(&_ds6, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "data")));
+			_loc3_ = AS3_UINT(any_to_num(dyn_get_site(&_dx6, NULL, List_get(_loc6_, (int32_t)(_loc4_)), "data")));
 			if (!any_is_null(List_get(self->_callbacks, (int32_t)(_loc3_)))) {
 				any_callv(List_get(self->_callbacks, (int32_t)(_loc3_)), 4, (Any[]){any_obj(param1), any_num(((Number)(AS3_NN(FlxCore *, self->_block)->x) / self->_tileSize)), any_num(((Number)(AS3_NN(FlxCore *, self->_block)->y) / self->_tileSize)), any_num(_loc3_)});
 			}

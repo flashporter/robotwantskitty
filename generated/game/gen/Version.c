@@ -1,6 +1,9 @@
 /* xplor/Version.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const char *Version_v = "Plain";
 uint32_t Version_kills = 0;
 uint32_t Version_deaths = 0;
@@ -24,8 +27,6 @@ void Version_ctor(Version *self)
 
 void Version_GetKill(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	++Version_kills;
 	if (as3_streq(Version_v, "Gameshed")) {
 		if ((int64_t)Version_kills == (int64_t)30) {
@@ -33,7 +34,7 @@ void Version_GetKill(void)
 		}
 	}
 	if (as3_streq(Version_v, "Kong")) {
-		dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("kills"), any_num(Version_kills)});
+		dyn_callv_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, AS3_NN(MyKong *, TitleState_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("kills"), any_num(Version_kills)});
 	}
 }
 
