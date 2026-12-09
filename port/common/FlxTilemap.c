@@ -2,7 +2,7 @@
    ADAPTATION: Flash has no stereo picture; the left eye is the original frame. */
 #include "platform/flash/port_hooks.h"
 
-/* as2c-base: 960816fe7f7c */
+/* as2c-base: 5cc87e7f6fa8 */
 void FlxTilemap_render(FlxTilemap *self)
 {
 	float depth = 0;
