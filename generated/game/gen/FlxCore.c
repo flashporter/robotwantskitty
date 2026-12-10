@@ -41,8 +41,8 @@ void FlxCore_ctor(FlxCore *self)
 	self->height = 0;
 	self->x = 0;
 	self->y = 0;
-	AS3_STORE_WB(Point *, self->last, Point_alloc(self->x, self->y));
-	AS3_STORE_WB(Point *, self->scrollFactor, Point_alloc(1, 1));
+	AS3_STORE_FIELD(Point *, self, self->last, Point_alloc(self->x, self->y));
+	AS3_STORE_FIELD(Point *, self, self->scrollFactor, Point_alloc(1, 1));
 	self->_flicker = false;
 	self->_flickerTimer = (-1);
 }

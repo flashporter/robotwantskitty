@@ -60,14 +60,14 @@ void PlayState_ctor(PlayState *self)
 	FlxSound *_t4;
 	As3List *_t5;
 	FlxSound *_t6;
-	AS3_STORE_WB(const void *, self->song1Snd, &PlayState_song1Snd_class);
-	AS3_STORE_WB(const void *, self->mapData, &PlayState_mapData_class);
-	AS3_STORE_WB(const void *, self->song3Snd, &PlayState_song3Snd_class);
-	AS3_STORE_WB(const void *, self->LogoImage, &PlayState_LogoImage_class);
-	AS3_STORE_WB(const void *, self->song2Snd, &PlayState_song2Snd_class);
-	AS3_STORE_WB(const void *, self->TilesImage, &PlayState_TilesImage_class);
+	AS3_STORE_FIELD(const void *, self, self->song1Snd, &PlayState_song1Snd_class);
+	AS3_STORE_FIELD(const void *, self, self->mapData, &PlayState_mapData_class);
+	AS3_STORE_FIELD(const void *, self, self->song3Snd, &PlayState_song3Snd_class);
+	AS3_STORE_FIELD(const void *, self, self->LogoImage, &PlayState_LogoImage_class);
+	AS3_STORE_FIELD(const void *, self, self->song2Snd, &PlayState_song2Snd_class);
+	AS3_STORE_FIELD(const void *, self, self->TilesImage, &PlayState_TilesImage_class);
 	SUPER(FlxState_ctor((FlxState *)self));
-	AS3_STORE_WB(As3List *, self->songs, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->songs, List_new());
 	_t1 = self->songs, _t2 = FlxSound_new(), List_set(_t1, 0, any_obj(_t2));
 	FlxSound_loadEmbedded((FlxSound *)((FlxSound *)any_cast(List_get(self->songs, 0), &FlxSound_class)), self->song1Snd, true);
 	FlxSound_set_volume(((FlxSound *)any_cast(List_get(self->songs, 0), &FlxSound_class)), 1);
@@ -84,10 +84,10 @@ void PlayState_ctor(PlayState *self)
 	self->songPlaying = 0;
 	self->timeToMusicSwitch = 1;
 	self->songStarted = false;
-	AS3_STORE_WB(As3List *, self->enemies, List_new());
-	AS3_STORE_WB(As3List *, self->bullets, List_new());
-	AS3_STORE_WB(As3List *, self->bombs, List_new());
-	AS3_STORE_WB(As3List *, self->missiles, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->enemies, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->bullets, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->bombs, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->missiles, List_new());
 	self->acidTime = 0;
 	self->clock = 0;
 	self->money = 100;
@@ -97,19 +97,19 @@ void PlayState_ctor(PlayState *self)
 		List_push(AS3_NN(As3List *, self->missiles), any_obj(FlxState_add((FlxState *)self, (FlxCore *)Missile_new(self->tileMap))));
 		_loc1_++;
 	}
-	AS3_STORE_WB(FlxText *, self->timeTxt, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new(0, 0, 90, "0:00", 16777215, NULL, 8, NULL)), FlxText));
+	AS3_STORE_FIELD(FlxText *, self, self->timeTxt, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new(0, 0, 90, "0:00", 16777215, NULL, 8, NULL)), FlxText));
 	(AS3_NN(FlxText *, self->timeTxt)->scrollFactor)->x = 0;
 	(AS3_NN(FlxText *, self->timeTxt)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxText *, self->helpTxt, FlxText_new(0, 95, 320, "D-Pad to move!", 16777215, NULL, 8, "center"));
+	AS3_STORE_FIELD(FlxText *, self, self->helpTxt, FlxText_new(0, 95, 320, "D-Pad to move!", 16777215, NULL, 8, "center"));
 	(AS3_NN(FlxText *, self->helpTxt)->scrollFactor)->x = 0;
 	(AS3_NN(FlxText *, self->helpTxt)->scrollFactor)->y = 0;
 	FlxState_add((FlxState *)self, (FlxCore *)self->helpTxt);
-	AS3_STORE_WB(FlxText *, self->helpTxt2, FlxText_new(0, 140, 320, "Collect power-ups to jump, shoot, and more!", 16777215, NULL, 8, "center"));
+	AS3_STORE_FIELD(FlxText *, self, self->helpTxt2, FlxText_new(0, 140, 320, "Collect power-ups to jump, shoot, and more!", 16777215, NULL, 8, "center"));
 	(AS3_NN(FlxText *, self->helpTxt2)->scrollFactor)->x = 0;
 	(AS3_NN(FlxText *, self->helpTxt2)->scrollFactor)->y = 0;
 	FlxState_add((FlxState *)self, (FlxCore *)self->helpTxt2);
 	self->helpTime = (-2);
-	AS3_STORE_WB(Bitmap *, self->logoBitmap, AS3_AS(any_to_inst(as3_newv(self->LogoImage, 0, NULL)), Bitmap));
+	AS3_STORE_FIELD(Bitmap *, self, self->logoBitmap, AS3_AS(any_to_inst(as3_newv(self->LogoImage, 0, NULL)), Bitmap));
 	AS3_NN(Bitmap *, self->logoBitmap)->x = (Number)(((int64_t)640 - 160));
 	AS3_NN(Bitmap *, self->logoBitmap)->y = 0;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)FlxG__game, (DisplayObject *)self->logoBitmap);
@@ -144,7 +144,7 @@ void PlayState_LoadMap(PlayState *self)
 	_loc4_ = 0;
 	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(self->mapData, 0, NULL)));
 	_loc2_ = List_new();
-	AS3_STORE_WB(As3List *, self->acidList, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->acidList, List_new());
 	_loc4_ = 0;
 	while (_loc4_ < self->mapHeight) {
 		_loc3_ = 0;
@@ -154,7 +154,7 @@ void PlayState_LoadMap(PlayState *self)
 		}
 		_loc4_++;
 	}
-	AS3_STORE_WB(FlxTilemap *, self->backMap, (_t1 = FlxTilemap_arrayToCSV(_loc2_, self->mapWidth), FlxTilemap_new(_t1, self->TilesImage, 16, 50, 1)));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->backMap, (_t1 = FlxTilemap_arrayToCSV(_loc2_, self->mapWidth), FlxTilemap_new(_t1, self->TilesImage, 16, 50, 1)));
 	(AS3_NN(FlxTilemap *, self->backMap)->scrollFactor)->x = 0.5;
 	(AS3_NN(FlxTilemap *, self->backMap)->scrollFactor)->y = 0.5;
 	FlxState_add((FlxState *)self, (FlxCore *)self->backMap);
@@ -174,7 +174,7 @@ void PlayState_LoadMap(PlayState *self)
 		_t2 = _loc2_, _t3 = _loc5_, _t4 = (int32_t)(As3Bytes_readUnsignedByte(_loc1_)), List_set(_t2, _t3, any_num(_t4));
 		_loc5_++;
 	}
-	AS3_STORE_WB(FlxTilemap *, self->tileMap, (_t5 = FlxTilemap_arrayToCSV(_loc2_, self->mapWidth), FlxTilemap_new(_t5, self->TilesImage, 16, 50, 1)));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->tileMap, (_t5 = FlxTilemap_arrayToCSV(_loc2_, self->mapWidth), FlxTilemap_new(_t5, self->TilesImage, 16, 50, 1)));
 	FlxState_add((FlxState *)self, (FlxCore *)self->tileMap);
 	_loc3_ = 0;
 	_loc4_ = 0;
@@ -185,7 +185,7 @@ void PlayState_LoadMap(PlayState *self)
 			_loc4_++;
 		}
 		if (any_eq(List_get(_loc2_, _loc5_), any_num(255))) {
-			AS3_STORE_WB(Player *, self->player, Player_new(AS3_INT(as3_mod(_loc5_, self->mapWidth)), AS3_INT(((Number)_loc5_ / self->mapWidth)), self->tileMap, self->bullets, self->missiles));
+			AS3_STORE_FIELD(Player *, self, self->player, Player_new(AS3_INT(as3_mod(_loc5_, self->mapWidth)), AS3_INT(((Number)_loc5_ / self->mapWidth)), self->tileMap, self->bullets, self->missiles));
 			FlxState_add((FlxState *)self, (FlxCore *)self->player);
 			(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_follow((FlxCore *)self->player, 2.5);
 			List_set(_loc2_, _loc5_, any_num(0));
@@ -194,7 +194,7 @@ void PlayState_LoadMap(PlayState *self)
 		if (any_eq(List_get(_loc2_, _loc5_), any_num(254))) {
 			List_set(_loc2_, _loc5_, any_num(0));
 			FlxTilemap_setTileByIndex((FlxTilemap *)self->tileMap, AS3_UINT(_loc5_), 0);
-			AS3_STORE_WB(Kitty *, self->kitty, Kitty_new(AS3_INT(as3_mod(_loc5_, self->mapWidth)), AS3_INT(((Number)_loc5_ / self->mapWidth))));
+			AS3_STORE_FIELD(Kitty *, self, self->kitty, Kitty_new(AS3_INT(as3_mod(_loc5_, self->mapWidth)), AS3_INT(((Number)_loc5_ / self->mapWidth))));
 			FlxState_add((FlxState *)self, (FlxCore *)self->kitty);
 		}
 		_loc5_++;

@@ -52,15 +52,15 @@ void FlxEmitter_ctor(FlxEmitter *self, Number param1, Number param2, uint32_t pa
 	self->y = param2;
 	self->width = param3;
 	self->height = param4;
-	AS3_STORE_WB(Point *, self->minVelocity, Point_alloc(param7, param9));
-	AS3_STORE_WB(Point *, self->maxVelocity, Point_alloc(param8, param10));
+	AS3_STORE_FIELD(Point *, self, self->minVelocity, Point_alloc(param7, param9));
+	AS3_STORE_FIELD(Point *, self, self->maxVelocity, Point_alloc(param8, param10));
 	self->_minRotation = param11;
 	self->_maxRotation = param12;
 	self->_gravity = param13;
 	self->_drag = param14;
 	self->_delay = param6;
 	if (param15 != NULL) {
-		AS3_STORE_WB(As3List *, self->_sprites, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->_sprites, List_new());
 		_loc19_ = 0;
 		while (_loc19_ < param16) {
 			if (param17) {
@@ -83,7 +83,7 @@ void FlxEmitter_ctor(FlxEmitter *self, Number param1, Number param2, uint32_t pa
 			_loc19_++;
 		}
 	} else {
-		AS3_STORE_WB(As3List *, self->_sprites, param5);
+		AS3_STORE_FIELD(As3List *, self, self->_sprites, param5);
 	}
 	V_FlxCore_kill(self);
 	if (self->_delay > 0) {

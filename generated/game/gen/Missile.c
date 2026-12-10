@@ -46,15 +46,15 @@ Missile *Missile_new(FlxTilemap *param1)
 
 void Missile_ctor(Missile *self, FlxTilemap *param1)
 {
-	AS3_STORE_WB(const void *, self->shootSnd, &Missile_shootSnd_class);
-	AS3_STORE_WB(const void *, self->missileImage, &Missile_missileImage_class);
-	AS3_STORE_WB(const void *, self->hitSnd, &Missile_hitSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->shootSnd, &Missile_shootSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->missileImage, &Missile_missileImage_class);
+	AS3_STORE_FIELD(const void *, self, self->hitSnd, &Missile_hitSnd_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->missileImage, 0, 0, true, false, 0, 0, 4294967295u, false));
 	self->offset->x = 4;
 	self->offset->y = 0;
 	self->width = 8;
 	self->height = 13;
-	AS3_STORE_WB(FlxTilemap *, self->map, param1);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map, param1);
 	self->exists = false;
 	FlxSprite_addAnimation((FlxSprite *)self, "shoot", LIST(any_num(0), any_num(1)), 10, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "pop", LIST(any_num(2), any_num(3)), 30, false);

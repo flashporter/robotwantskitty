@@ -50,19 +50,19 @@ Drip *Drip_new(int32_t param1, int32_t param2, As3List *param3, As3List *param4,
 
 void Drip_ctor(Drip *self, int32_t param1, int32_t param2, As3List *param3, As3List *param4, Player *param5)
 {
-	AS3_STORE_WB(const void *, self->BlastImage, &Drip_BlastImage_class);
-	AS3_STORE_WB(const void *, self->dieSnd, &Drip_dieSnd_class);
-	AS3_STORE_WB(const void *, self->AlienImage, &Drip_AlienImage_class);
-	AS3_STORE_WB(const void *, self->hitSnd, &Drip_hitSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->BlastImage, &Drip_BlastImage_class);
+	AS3_STORE_FIELD(const void *, self, self->dieSnd, &Drip_dieSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->AlienImage, &Drip_AlienImage_class);
+	AS3_STORE_FIELD(const void *, self, self->hitSnd, &Drip_hitSnd_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->AlienImage, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), true, true, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(Player *, self->player, param5);
-	AS3_STORE_WB(As3List *, self->bombs, param4);
-	AS3_STORE_WB(As3List *, self->map, param3);
+	AS3_STORE_FIELD(Player *, self, self->player, param5);
+	AS3_STORE_FIELD(As3List *, self, self->bombs, param4);
+	AS3_STORE_FIELD(As3List *, self, self->map, param3);
 	FlxSprite_addAnimation((FlxSprite *)self, "wiggle", LIST(any_num(0), any_num(1), any_num(2), any_num(1), any_num(0), any_num(1), any_num(3), any_num(1)), 10, true);
 	FlxSprite_play((FlxSprite *)self, "wiggle", false);
 	self->health = Drip_HEALTH;
 	self->reload = 0;
-	AS3_STORE_WB(FlxEmitter *, self->boom, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 10, 10, NULL, (-1), (-60), 60, (-60), 60, (-720), 720, 10, 0, self->BlastImage, 8, true, NULL)), FlxEmitter));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->boom, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 10, 10, NULL, (-1), (-60), 60, (-60), 60, (-720), 720, 10, 0, self->BlastImage, 8, true, NULL)), FlxEmitter));
 }
 
 void Drip_hurt(Drip *self, Number param1)

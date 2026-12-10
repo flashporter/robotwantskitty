@@ -50,7 +50,7 @@ void FlxPause_ctor(FlxPause *self, uint32_t param1, uint32_t param2, uint32_t pa
 	Bitmap *_loc7_ = NULL;
 	uint32_t _loc6_ = 0;
 	TextField *_loc8_ = NULL;
-	AS3_STORE_WB(const void *, self->InstrPic, &FlxPause_InstrPic_class);
+	AS3_STORE_FIELD(const void *, self, self->InstrPic, &FlxPause_InstrPic_class);
 	_loc5_ = 0;
 	_loc7_ = NULL;
 	SUPER(Sprite_ctor((Sprite *)self));
@@ -70,8 +70,8 @@ void FlxPause_ctor(FlxPause *self, uint32_t param1, uint32_t param2, uint32_t pa
 	TextField_set_wordWrap(_loc8_, true);
 	AS3_NN(TextField *, _loc8_)->selectable = false;
 	AS3_NN(TextField *, _loc8_)->embedFonts = true;
-	AS3_STORE_WB(const char *, AS3_NN(TextField *, _loc8_)->antiAliasType, AntiAliasType_NORMAL);
-	AS3_STORE_WB(const char *, AS3_NN(TextField *, _loc8_)->gridFitType, GridFitType_PIXEL);
+	AS3_STORE_FIELD(const char *, AS3_NN(TextField *, _loc8_), AS3_NN(TextField *, _loc8_)->antiAliasType, AntiAliasType_NORMAL);
+	AS3_STORE_FIELD(const char *, AS3_NN(TextField *, _loc8_), AS3_NN(TextField *, _loc8_)->gridFitType, GridFitType_PIXEL);
 	TextField_set_defaultTextFormat(_loc8_, TextFormat_new("system", any_num(16), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "center", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 	TextField_set_text(_loc8_, "[Click or P to resume]");
 	AS3_NN(TextField *, _loc8_)->y = 460;

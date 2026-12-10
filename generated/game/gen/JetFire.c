@@ -46,9 +46,9 @@ JetFire *JetFire_new(Player *param1)
 
 void JetFire_ctor(JetFire *self, Player *param1)
 {
-	AS3_STORE_WB(const void *, self->rocketPic, &JetFire_rocketPic_class);
+	AS3_STORE_FIELD(const void *, self, self->rocketPic, &JetFire_rocketPic_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->rocketPic, 0, 0, true, true, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(Player *, self->p, param1);
+	AS3_STORE_FIELD(Player *, self, self->p, param1);
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0)), 0, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 }

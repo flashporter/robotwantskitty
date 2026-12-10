@@ -48,7 +48,7 @@ FlxState *FlxState_new(void)
 void FlxState_ctor(FlxState *self)
 {
 	SUPER(Sprite_ctor((Sprite *)self));
-	AS3_STORE_WB(FlxLayer *, self->_layer, FlxLayer_new());
+	AS3_STORE_FIELD(FlxLayer *, self, self->_layer, FlxLayer_new());
 	FlxG_state = self;
 }
 

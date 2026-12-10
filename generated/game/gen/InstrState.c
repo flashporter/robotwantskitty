@@ -51,10 +51,10 @@ void InstrState_ctor(InstrState *self)
 	int32_t _loc3_ = 0;
 	As3List *_loc1_ = NULL;
 	const char *_t1;
-	AS3_STORE_WB(const void *, self->BtnOnImage, &InstrState_BtnOnImage_class);
-	AS3_STORE_WB(const void *, self->CursorImage, &InstrState_CursorImage_class);
-	AS3_STORE_WB(const void *, self->BtnOffImage, &InstrState_BtnOffImage_class);
-	AS3_STORE_WB(const void *, self->TilesImage, &InstrState_TilesImage_class);
+	AS3_STORE_FIELD(const void *, self, self->BtnOnImage, &InstrState_BtnOnImage_class);
+	AS3_STORE_FIELD(const void *, self, self->CursorImage, &InstrState_CursorImage_class);
+	AS3_STORE_FIELD(const void *, self, self->BtnOffImage, &InstrState_BtnOffImage_class);
+	AS3_STORE_FIELD(const void *, self, self->TilesImage, &InstrState_TilesImage_class);
 	_loc2_ = 0;
 	_loc3_ = 0;
 	SUPER(FlxState_ctor((FlxState *)self));
@@ -68,7 +68,7 @@ void InstrState_ctor(InstrState *self)
 		}
 		_loc3_++;
 	}
-	AS3_STORE_WB(FlxTilemap *, self->map, (_t1 = FlxTilemap_arrayToCSV(_loc1_, 20), FlxTilemap_new(_t1, self->TilesImage, 16, 1, 1)));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map, (_t1 = FlxTilemap_arrayToCSV(_loc1_, 20), FlxTilemap_new(_t1, self->TilesImage, 16, 1, 1)));
 	FlxState_add((FlxState *)self, (FlxCore *)self->map);
 	InstrState_ItemDesc((InstrState *)self, 4, 0, 3, "Jump Jets", "Press A to jump");
 	InstrState_ItemDesc((InstrState *)self, 5, 10, 3, "Blaster", "Press B to shoot lazorz");
@@ -86,10 +86,10 @@ void InstrState_ctor(InstrState *self)
 	FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (Number)(((int64_t)30 - 16)), FlxG_width, "Collect power-ups to avoid being totally obsolete.", 4294967295u, NULL, 8, "center"));
 	FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (Number)(((int64_t)40 - 16)), FlxG_width, "Dying adds :20 to your time.  Blast aliens to subtract :01.", 4294967295u, NULL, 8, "center"));
 	AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (-16), FlxG_width, "Instructions", 4294967295u, NULL, 16, "center")), FlxText);
-	AS3_STORE_WB(FlxSprite *, self->btn_off, FlxSprite_new(self->BtnOffImage, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxSprite *, self->btn_on, FlxSprite_new(self->BtnOnImage, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxText *, self->btnText, FlxText_new(0, 4, 64, "Back", 16777215, NULL, 8, "center"));
-	AS3_STORE_WB(FlxButton *, self->btn, FlxButton_new((int32_t)(uint32_t)(((int64_t)128 - 4)), (int32_t)(uint32_t)(((int64_t)212 - 16)), self->btn_off, any_fn(self, (void *)InstrState_BtnClick), self->btn_on, self->btnText, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_off, FlxSprite_new(self->BtnOffImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_on, FlxSprite_new(self->BtnOnImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxText *, self, self->btnText, FlxText_new(0, 4, 64, "Back", 16777215, NULL, 8, "center"));
+	AS3_STORE_FIELD(FlxButton *, self, self->btn, FlxButton_new((int32_t)(uint32_t)(((int64_t)128 - 4)), (int32_t)(uint32_t)(((int64_t)212 - 16)), self->btn_off, any_fn(self, (void *)InstrState_BtnClick), self->btn_on, self->btnText, NULL));
 	FlxState_add((FlxState *)self, (FlxCore *)self->btn);
 	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_showCursor(self->CursorImage);
 }

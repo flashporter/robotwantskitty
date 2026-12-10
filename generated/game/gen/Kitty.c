@@ -46,7 +46,7 @@ Kitty *Kitty_new(int32_t param1, int32_t param2)
 
 void Kitty_ctor(Kitty *self, int32_t param1, int32_t param2)
 {
-	AS3_STORE_WB(const void *, self->KittyImage, &Kitty_KittyImage_class);
+	AS3_STORE_FIELD(const void *, self, self->KittyImage, &Kitty_KittyImage_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->KittyImage, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), true, true, 0, 0, 4294967295u, false));
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(0), any_num(2)), 4, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);

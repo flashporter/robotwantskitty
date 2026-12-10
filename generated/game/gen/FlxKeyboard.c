@@ -44,7 +44,7 @@ void FlxKeyboard_ctor(FlxKeyboard *self)
 	/* super() */ (void)0;
 	_loc1_ = 0;
 	AS3_STORE_WB_ANY(self->_lookup, any_obj(Dict_new()));
-	AS3_STORE_WB(As3List *, self->_map, List_newLength((Number)(self->_t)));
+	AS3_STORE_FIELD(As3List *, self, self->_map, List_newLength((Number)(self->_t)));
 	_loc1_ = 65;
 	while ((int64_t)_loc1_ <= (int64_t)90) {
 		_t1 = as3_fromCharCode((int32_t)(_loc1_)), FlxKeyboard_addKey((FlxKeyboard *)self, _t1, _loc1_);

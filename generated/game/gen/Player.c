@@ -66,15 +66,15 @@ Player *Player_new(int32_t param1, int32_t param2, FlxTilemap *param3, As3List *
 
 void Player_ctor(Player *self, int32_t param1, int32_t param2, FlxTilemap *param3, As3List *param4, As3List *param5)
 {
-	AS3_STORE_WB(const void *, self->dieSnd, &Player_dieSnd_class);
-	AS3_STORE_WB(const void *, self->jumpSnd, &Player_jumpSnd_class);
-	AS3_STORE_WB(const void *, self->PlayerImage, &Player_PlayerImage_class);
-	AS3_STORE_WB(const void *, self->powerupSnd, &Player_powerupSnd_class);
-	AS3_STORE_WB(const void *, self->doorSnd, &Player_doorSnd_class);
-	AS3_STORE_WB(const void *, self->rocketSnd, &Player_rocketSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->dieSnd, &Player_dieSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->jumpSnd, &Player_jumpSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->PlayerImage, &Player_PlayerImage_class);
+	AS3_STORE_FIELD(const void *, self, self->powerupSnd, &Player_powerupSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->doorSnd, &Player_doorSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->rocketSnd, &Player_rocketSnd_class);
 	self->startx = AS3_INT(((Number)param1 * 16));
 	self->starty = AS3_INT(((Number)param2 * 16));
-	AS3_STORE_WB(FlxTilemap *, self->map, param3);
+	AS3_STORE_FIELD(FlxTilemap *, self, self->map, param3);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->PlayerImage, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), true, true, 0, 0, 4294967295u, false));
 	self->offset->x = 4;
 	self->offset->y = 2;
@@ -90,16 +90,16 @@ void Player_ctor(Player *self, int32_t param1, int32_t param2, FlxTilemap *param
 	FlxSprite_addAnimation((FlxSprite *)self, "duck", LIST(any_num(4)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "dash", LIST(any_num(5)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "rocket", LIST(any_num(6)), 0, true);
-	AS3_STORE_WB(As3List *, self->powers, List_new());
-	AS3_STORE_WB(As3List *, self->bullets, param4);
-	AS3_STORE_WB(As3List *, self->missiles, param5);
+	AS3_STORE_FIELD(As3List *, self, self->powers, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->bullets, param4);
+	AS3_STORE_FIELD(As3List *, self, self->missiles, param5);
 	self->reload = 0;
 	self->airjump = 0;
 	self->timeToDoubleTap = 0;
 	self->dashTime = 0;
 	self->dashed = false;
 	self->rocketTime = 0;
-	AS3_STORE_WB(JetFire *, self->jet, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)JetFire_new(self)), JetFire));
+	AS3_STORE_FIELD(JetFire *, self, self->jet, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)JetFire_new(self)), JetFire));
 	AS3_NN(JetFire *, self->jet)->visible = false;
 }
 

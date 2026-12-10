@@ -43,7 +43,7 @@ Xplor *Xplor_new(void)
 	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
 	Sprite_fields((Sprite *)self);
 	self->_elapsed = NAN;
-	AS3_STORE_WB(const char *, self->junk, "FlxGame_junk");
+	AS3_STORE_FIELD(const char *, self, self->junk, "FlxGame_junk");
 	self->MAX_ELAPSED = 0.0333;
 	self->_bgColor = NAN;
 	self->_logoTimer = NAN;

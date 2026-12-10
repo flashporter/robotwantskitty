@@ -306,7 +306,7 @@ void FlxG_hideCursor(void)
 		return;
 	}
 	DisplayObjectContainer_removeChild((DisplayObjectContainer *)(AS3_NN(FlxGame *, FlxG__game)->_buffer), (DisplayObject *)AS3_NN(FlxGame *, FlxG__game)->_cursor);
-	AS3_STORE_WB(Bitmap *, AS3_NN(FlxGame *, FlxG__game)->_cursor, NULL);
+	AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxGame *, FlxG__game), AS3_NN(FlxGame *, FlxG__game)->_cursor, NULL);
 }
 
 void FlxG_set_volume(Number param1)
@@ -716,9 +716,9 @@ void FlxG_follow(FlxCore *param1, Number param2)
 void FlxG_showCursor(const void *param1)
 {
 	if (param1 == NULL) {
-		AS3_STORE_WB(Bitmap *, AS3_NN(FlxGame *, FlxG__game)->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_NN(FlxGame *, FlxG__game)->_buffer), ((DisplayObject *)any_to_obj(as3_newv(FlxG_ImgDefaultCursor_, 0, NULL)))), Bitmap));
+		AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxGame *, FlxG__game), AS3_NN(FlxGame *, FlxG__game)->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_NN(FlxGame *, FlxG__game)->_buffer), ((DisplayObject *)any_to_obj(as3_newv(FlxG_ImgDefaultCursor_, 0, NULL)))), Bitmap));
 	} else {
-		AS3_STORE_WB(Bitmap *, AS3_NN(FlxGame *, FlxG__game)->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_NN(FlxGame *, FlxG__game)->_buffer), ((DisplayObject *)any_to_obj(as3_newv(param1, 0, NULL)))), Bitmap));
+		AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxGame *, FlxG__game), AS3_NN(FlxGame *, FlxG__game)->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_NN(FlxGame *, FlxG__game)->_buffer), ((DisplayObject *)any_to_obj(as3_newv(param1, 0, NULL)))), Bitmap));
 	}
 }
 

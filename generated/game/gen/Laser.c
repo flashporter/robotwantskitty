@@ -46,9 +46,9 @@ Laser *Laser_new(void)
 
 void Laser_ctor(Laser *self)
 {
-	AS3_STORE_WB(const void *, self->LaserImage, &Laser_LaserImage_class);
-	AS3_STORE_WB(const void *, self->shootSnd, &Laser_shootSnd_class);
-	AS3_STORE_WB(const void *, self->hitSnd, &Laser_hitSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->LaserImage, &Laser_LaserImage_class);
+	AS3_STORE_FIELD(const void *, self, self->shootSnd, &Laser_shootSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->hitSnd, &Laser_hitSnd_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->LaserImage, 0, 0, true, true, 0, 0, 4294967295u, false));
 	self->exists = false;
 	FlxSprite_addAnimation((FlxSprite *)self, "shoot", LIST(any_num(0)), 0, true);

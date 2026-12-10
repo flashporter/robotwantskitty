@@ -52,7 +52,7 @@ void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, 
 	if (param4 == NULL) {
 		param4 = "";
 	}
-	AS3_STORE_WB(TextField *, self->_tf, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->_tf, TextField_new());
 	V_DisplayObject_set_width(self->_tf, (Number)(param3));
 	V_DisplayObject_set_height(self->_tf, 1);
 	AS3_NN(TextField *, self->_tf)->embedFonts = true;
@@ -121,10 +121,10 @@ void FlxText_calcFrame(FlxText *self)
 			_loc3_++;
 		}
 		_t3 = ((int64_t)self->height + 4), self->height = AS3_UINT(_t3), _t3;
-		AS3_STORE_WB(BitmapData *, self->_pixels, BitmapData_new((int32_t)(self->width), (int32_t)(self->height), true, 0));
+		AS3_STORE_FIELD(BitmapData *, self, self->_pixels, BitmapData_new((int32_t)(self->width), (int32_t)(self->height), true, 0));
 		self->_bh = self->height;
 		V_DisplayObject_set_height(self->_tf, (Number)(self->height));
-		AS3_STORE_WB(Rectangle *, self->_r, Rectangle_alloc(0, 0, (Number)(self->width), (Number)(self->height)));
+		AS3_STORE_FIELD(Rectangle *, self, self->_r, Rectangle_alloc(0, 0, (Number)(self->width), (Number)(self->height)));
 		self->_regen = false;
 	} else {
 		BitmapData_fillRect((BitmapData *)self->_pixels, (*self->_r), 0);

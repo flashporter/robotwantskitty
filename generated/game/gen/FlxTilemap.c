@@ -51,7 +51,7 @@ void FlxTilemap_ctor(FlxTilemap *self, const char *param1, const void *param2, u
 	self->_di = param5;
 	self->widthInTiles = 0;
 	self->heightInTiles = 0;
-	AS3_STORE_WB(As3List *, self->_data, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_data, List_new());
 	_loc8_ = as3_str_split(AS3_NN(const char *, param1), "\n", 0x7fffffff);
 	self->heightInTiles = AS3_NN(As3List *, _loc8_)->length;
 	_loc9_ = 0;
@@ -75,19 +75,19 @@ void FlxTilemap_ctor(FlxTilemap *self, const char *param1, const void *param2, u
 		}
 		_loc9_++;
 	}
-	AS3_STORE_WB(Point *, self->_p, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->_p, Point_alloc(0, 0));
 	self->_tileSize = param3;
 	self->width = AS3_UINT(((Number)self->widthInTiles * self->_tileSize));
 	self->height = AS3_UINT(((Number)self->heightInTiles * self->_tileSize));
-	AS3_STORE_WB(BitmapData *, self->_pixels, ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_addBitmap(param2, false)));
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_addBitmap(param2, false)));
 	_loc10_ = AS3_UINT(((Number)self->widthInTiles * self->heightInTiles));
-	AS3_STORE_WB(As3List *, self->_rects, List_newLength((Number)(_loc10_)));
+	AS3_STORE_FIELD(As3List *, self, self->_rects, List_newLength((Number)(_loc10_)));
 	_loc11_ = 0;
 	while (_loc11_ < _loc10_) {
 		FlxTilemap_setTileByIndex((FlxTilemap *)self, _loc11_, AS3_UINT(any_to_num(List_get(self->_data, (int32_t)(_loc11_)))));
 		_loc11_++;
 	}
-	AS3_STORE_WB(FlxCore *, self->_block, FlxCore_new());
+	AS3_STORE_FIELD(FlxCore *, self, self->_block, FlxCore_new());
 	AS3_NN(FlxCore *, self->_block)->width = self->_tileSize;
 	AS3_NN(FlxCore *, self->_block)->height = self->_tileSize;
 	AS3_NN(FlxCore *, self->_block)->fixed = true;
@@ -99,7 +99,7 @@ void FlxTilemap_ctor(FlxTilemap *self, const char *param1, const void *param2, u
 	if (self->_screenCols > self->widthInTiles) {
 		self->_screenCols = self->widthInTiles;
 	}
-	AS3_STORE_WB(As3List *, self->_callbacks, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_callbacks, List_new());
 }
 
 const char *FlxTilemap_arrayToCSV(As3List *param1, int32_t param2)

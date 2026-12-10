@@ -49,17 +49,17 @@ Alien2 *Alien2_new(int32_t param1, int32_t param2, As3List *param3)
 
 void Alien2_ctor(Alien2 *self, int32_t param1, int32_t param2, As3List *param3)
 {
-	AS3_STORE_WB(const void *, self->BlastImage, &Alien2_BlastImage_class);
-	AS3_STORE_WB(const void *, self->dieSnd, &Alien2_dieSnd_class);
-	AS3_STORE_WB(const void *, self->AlienImage, &Alien2_AlienImage_class);
-	AS3_STORE_WB(const void *, self->hitSnd, &Alien2_hitSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->BlastImage, &Alien2_BlastImage_class);
+	AS3_STORE_FIELD(const void *, self, self->dieSnd, &Alien2_dieSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->AlienImage, &Alien2_AlienImage_class);
+	AS3_STORE_FIELD(const void *, self, self->hitSnd, &Alien2_hitSnd_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->AlienImage, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), true, true, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(As3List *, self->map, param3);
+	AS3_STORE_FIELD(As3List *, self, self->map, param3);
 	FlxSprite_addAnimation((FlxSprite *)self, "float", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 16, true);
 	FlxSprite_play((FlxSprite *)self, "float", false);
 	self->health = Alien2_HEALTH;
 	self->velocity->y = Alien2_SPEED;
-	AS3_STORE_WB(FlxEmitter *, self->boom, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 10, 10, NULL, (-1), (-60), 60, (-60), 60, (-720), 720, 10, 0, self->BlastImage, 8, true, NULL)), FlxEmitter));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->boom, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 10, 10, NULL, (-1), (-60), 60, (-60), 60, (-720), 720, 10, 0, self->BlastImage, 8, true, NULL)), FlxEmitter));
 }
 
 bool Alien2_hitCeiling(Alien2 *self, FlxCore *param1)

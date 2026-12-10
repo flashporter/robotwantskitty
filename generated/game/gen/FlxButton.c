@@ -35,27 +35,27 @@ void FlxButton_ctor(FlxButton *self, int32_t param1, int32_t param2, FlxSprite *
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	self->x = param1;
 	self->y = param2;
-	AS3_STORE_WB(FlxSprite *, self->_off, param3);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_off, param3);
 	if (param5 == NULL) {
-		AS3_STORE_WB(FlxSprite *, self->_on, self->_off);
+		AS3_STORE_FIELD(FlxSprite *, self, self->_on, self->_off);
 	} else {
-		AS3_STORE_WB(FlxSprite *, self->_on, param5);
+		AS3_STORE_FIELD(FlxSprite *, self, self->_on, param5);
 	}
 	self->width = AS3_NN(FlxSprite *, self->_off)->width;
 	self->height = AS3_NN(FlxSprite *, self->_off)->height;
 	if (param6 != NULL) {
-		AS3_STORE_WB(FlxText *, self->_offT, param6);
+		AS3_STORE_FIELD(FlxText *, self, self->_offT, param6);
 	}
 	if (param7 == NULL) {
-		AS3_STORE_WB(FlxText *, self->_onT, self->_offT);
+		AS3_STORE_FIELD(FlxText *, self, self->_onT, self->_offT);
 	} else {
-		AS3_STORE_WB(FlxText *, self->_onT, param7);
+		AS3_STORE_FIELD(FlxText *, self, self->_onT, param7);
 	}
 	if (self->_offT != NULL) {
-		AS3_STORE_WB(Point *, self->_offTO, Point_alloc(AS3_NN(FlxText *, self->_offT)->x, AS3_NN(FlxText *, self->_offT)->y));
+		AS3_STORE_FIELD(Point *, self, self->_offTO, Point_alloc(AS3_NN(FlxText *, self->_offT)->x, AS3_NN(FlxText *, self->_offT)->y));
 	}
 	if (self->_onT != NULL) {
-		AS3_STORE_WB(Point *, self->_onTO, Point_alloc(AS3_NN(FlxText *, self->_onT)->x, AS3_NN(FlxText *, self->_onT)->y));
+		AS3_STORE_FIELD(Point *, self, self->_onTO, Point_alloc(AS3_NN(FlxText *, self->_onT)->x, AS3_NN(FlxText *, self->_onT)->y));
 	}
 	AS3_STORE_WB(Point *, AS3_NN(FlxSprite *, self->_off)->scrollFactor, self->scrollFactor);
 	AS3_STORE_WB(Point *, AS3_NN(FlxSprite *, self->_on)->scrollFactor, self->scrollFactor);

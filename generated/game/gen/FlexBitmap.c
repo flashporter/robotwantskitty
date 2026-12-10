@@ -58,7 +58,7 @@ void FlexBitmap_ctor(FlexBitmap *self, BitmapData *volatile param1, const char *
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			AS3_STORE_WB(const char *, self->name, NameUtil_createUniqueName(any_obj(self)));
+			AS3_STORE_FIELD(const char *, self, self->name, NameUtil_createUniqueName(any_obj(self)));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {

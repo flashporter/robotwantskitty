@@ -60,7 +60,7 @@ void GameShedAchievement_SendStuff(Number param1)
 	_loc6_ = URLVariables_new(AS3_CAT(_loc2_, "&", _loc3_, "&", _loc5_));
 	_loc7_ = URLRequest_new(GameShedAchievement_GAME_SHED_ACHIEVEMENT_URL);
 	AS3_STORE_WB_ANY(AS3_NN(URLRequest *, _loc7_)->data, any_obj(_loc6_));
-	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, _loc7_)->method, URLRequestMethod_POST);
+	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, _loc7_), AS3_NN(URLRequest *, _loc7_)->method, URLRequestMethod_POST);
 	_loc8_ = URLLoader_new(NULL);
 	URLLoader_load((URLLoader *)_loc8_, _loc7_);
 }

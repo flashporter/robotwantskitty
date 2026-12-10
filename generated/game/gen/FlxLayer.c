@@ -40,7 +40,7 @@ FlxLayer *FlxLayer_new(void)
 void FlxLayer_ctor(FlxLayer *self)
 {
 	SUPER(FlxCore_ctor((FlxCore *)self));
-	AS3_STORE_WB(As3List *, self->_children, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_children, List_new());
 }
 
 FlxCore *FlxLayer_add(FlxLayer *self, FlxCore *param1)

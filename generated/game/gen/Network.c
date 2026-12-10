@@ -18,13 +18,13 @@ Network *Network_new(Any param1)
 void Network_ctor(Network *self, Any param1)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->conn, "");
+	AS3_STORE_FIELD(const char *, self, self->conn, "");
 	self->complete = false;
 	self->fail = false;
 	if (any_eq(dyn_index_in(NULL, param1, any_str("conn")), ANY_UNDEF) || any_eq(dyn_index_in(NULL, param1, any_str("conn")), any_num(0))) {
 		self->myID = 0;
 	} else {
-		AS3_STORE_WB(const char *, self->conn, any_coerce_str(dyn_index_in(NULL, param1, any_str("conn"))));
+		AS3_STORE_FIELD(const char *, self, self->conn, any_coerce_str(dyn_index_in(NULL, param1, any_str("conn"))));
 		self->myID = AS3_INT(any_to_num(dyn_index_in(NULL, param1, any_str("id"))));
 	}
 }
@@ -34,11 +34,11 @@ void Network_Xmit(Network *self, const char *param1)
 	URLRequest *_loc2_ = NULL;
 	URLLoader *_loc3_ = NULL;
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->result, "Saving...");
+	AS3_STORE_FIELD(const char *, self, self->result, "Saving...");
 	_loc2_ = URLRequest_new("http://hamumu.com/kittycall.php");
 	AS3_STORE_WB_ANY(AS3_NN(URLRequest *, _loc2_)->data, any_str(AS3_CAT(self->conn, "\n", as3_num_str(self->myID), "\n", param1)));
-	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, _loc2_)->contentType, "text/plain");
-	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, _loc2_)->method, URLRequestMethod_POST);
+	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, _loc2_), AS3_NN(URLRequest *, _loc2_)->contentType, "text/plain");
+	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, _loc2_), AS3_NN(URLRequest *, _loc2_)->method, URLRequestMethod_POST);
 	_loc3_ = URLLoader_new(NULL);
 	V_EventDispatcher_addEventListener(_loc3_, Event_COMPLETE, any_fn(self, (void *)Network_Complete), false, 0, false);
 	URLLoader_load((URLLoader *)_loc3_, _loc2_);
@@ -55,13 +55,13 @@ void Network_Complete(Network *self, Event *volatile param1)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			AS3_STORE_WB(const char *, self->result, any_String(dyn_get_site(&_dx1, NULL, AS3_NN(Event *, e)->target, "data")));
+			AS3_STORE_FIELD(const char *, self, self->result, any_String(dyn_get_site(&_dx1, NULL, AS3_NN(Event *, e)->target, "data")));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &TypeError_class)) {
 			TypeError *e = ((TypeError *)any_to_obj(_try1.error));
 			(void)e;
-			AS3_STORE_WB(const char *, self->result, "Connection failed!");
+			AS3_STORE_FIELD(const char *, self, self->result, "Connection failed!");
 			self->fail = true;
 		}
 		else

@@ -21,9 +21,9 @@ void AccessibilityProperties_ctor(AccessibilityProperties *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void AccessibilityProperties_fields(AccessibilityProperties *self)
 {
-	AS3_STORE_WB(const char *, self->name, "");
-	AS3_STORE_WB(const char *, self->description, "");
-	AS3_STORE_WB(const char *, self->shortcut, "");
+	AS3_STORE_FIELD(const char *, self, self->name, "");
+	AS3_STORE_FIELD(const char *, self, self->description, "");
+	AS3_STORE_FIELD(const char *, self, self->shortcut, "");
 	self->silent = false;
 	self->forceSimple = false;
 	self->noAutoLabeling = false;

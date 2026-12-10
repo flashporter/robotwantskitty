@@ -57,17 +57,17 @@ void WinState_ctor(WinState *self)
 {
 	const char *_loc1_ = NULL;
 	const char *_loc2_ = NULL;
-	AS3_STORE_WB(const void *, self->winSnd, &WinState_winSnd_class);
-	AS3_STORE_WB(const void *, self->LogoImage, &WinState_LogoImage_class);
-	AS3_STORE_WB(const void *, self->winPic, &WinState_winPic_class);
+	AS3_STORE_FIELD(const void *, self, self->winSnd, &WinState_winSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->LogoImage, &WinState_LogoImage_class);
+	AS3_STORE_FIELD(const void *, self, self->winPic, &WinState_winPic_class);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
 	SUPER(FlxState_ctor((FlxState *)self));
-	AS3_STORE_WB(FlxSprite *, self->pic, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxSprite_new(self->winPic, 0, 0, false, false, 0, 0, 4294967295u, false)), FlxSprite));
+	AS3_STORE_FIELD(FlxSprite *, self, self->pic, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxSprite_new(self->winPic, 0, 0, false, false, 0, 0, 4294967295u, false)), FlxSprite));
 	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->winSnd, 1, false);
 	if (as3_streq(Version_v, "Hamumu")) {
 		AS3_STORE_WB_ANY(self->paramObj, AS3_NN(LoaderInfo *, ((LoaderInfo *)(void *)DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)FlxG__game))))->parameters);
-		AS3_STORE_WB(Network *, self->network, Network_new(self->paramObj));
+		AS3_STORE_FIELD(Network *, self, self->network, Network_new(self->paramObj));
 		Network_Xmit((Network *)self->network, as3_num_toString(FlxG_score, 10));
 	}
 	if (as3_streq(Version_v, "Kong")) {
@@ -80,8 +80,8 @@ void WinState_ctor(WinState *self)
 		_loc2_ = AS3_CAT("0", _loc2_);
 	}
 	_loc1_ = AS3_CAT("Total time: ", as3_num_toString(AS3_INT(((Number)FlxG_score / 60)), 10), ":", _loc2_, "!");
-	AS3_STORE_WB(FlxText *, self->txt, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new(160, 0, 160, _loc1_, 4294967295u, NULL, 8, "right")), FlxText));
-	AS3_STORE_WB(Bitmap *, self->logoBitmap, AS3_AS(any_to_inst(as3_newv(self->LogoImage, 0, NULL)), Bitmap));
+	AS3_STORE_FIELD(FlxText *, self, self->txt, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new(160, 0, 160, _loc1_, 4294967295u, NULL, 8, "right")), FlxText));
+	AS3_STORE_FIELD(Bitmap *, self, self->logoBitmap, AS3_AS(any_to_inst(as3_newv(self->LogoImage, 0, NULL)), Bitmap));
 	AS3_NN(Bitmap *, self->logoBitmap)->x = 2;
 	AS3_NN(Bitmap *, self->logoBitmap)->y = (Number)(((int64_t)480 - 55));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)FlxG__game, (DisplayObject *)self->logoBitmap);

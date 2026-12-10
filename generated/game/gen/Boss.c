@@ -54,14 +54,14 @@ Boss *Boss_new(int32_t param1, int32_t param2, As3List *param3, As3List *param4,
 
 void Boss_ctor(Boss *self, int32_t param1, int32_t param2, As3List *param3, As3List *param4, Player *param5)
 {
-	AS3_STORE_WB(const void *, self->BlastImage, &Boss_BlastImage_class);
-	AS3_STORE_WB(const void *, self->dieSnd, &Boss_dieSnd_class);
-	AS3_STORE_WB(const void *, self->AlienImage, &Boss_AlienImage_class);
-	AS3_STORE_WB(const void *, self->hitSnd, &Boss_hitSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->BlastImage, &Boss_BlastImage_class);
+	AS3_STORE_FIELD(const void *, self, self->dieSnd, &Boss_dieSnd_class);
+	AS3_STORE_FIELD(const void *, self, self->AlienImage, &Boss_AlienImage_class);
+	AS3_STORE_FIELD(const void *, self, self->hitSnd, &Boss_hitSnd_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->AlienImage, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), true, true, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(Player *, self->player, param5);
-	AS3_STORE_WB(As3List *, self->bombs, param4);
-	AS3_STORE_WB(As3List *, self->map, param3);
+	AS3_STORE_FIELD(Player *, self, self->player, param5);
+	AS3_STORE_FIELD(As3List *, self, self->bombs, param4);
+	AS3_STORE_FIELD(As3List *, self, self->map, param3);
 	FlxSprite_addAnimation((FlxSprite *)self, "chomp", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(2), any_num(1)), 5, true);
 	FlxSprite_play((FlxSprite *)self, "chomp", false);
 	self->health = Boss_HEALTH;
@@ -73,7 +73,7 @@ void Boss_ctor(Boss *self, int32_t param1, int32_t param2, As3List *param3, As3L
 	self->height = 34;
 	self->reload = 0;
 	self->maxReload = 1;
-	AS3_STORE_WB(FlxEmitter *, self->boom, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 28, 64, 34, NULL, (-3), (-60), 60, (-60), 60, (-720), 720, 10, 0, self->BlastImage, 30, true, NULL)), FlxEmitter));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->boom, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 28, 64, 34, NULL, (-3), (-60), 60, (-60), 60, (-720), 720, 10, 0, self->BlastImage, 30, true, NULL)), FlxEmitter));
 }
 
 void Boss_update(Boss *self)

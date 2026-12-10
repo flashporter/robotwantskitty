@@ -56,9 +56,9 @@ void FlxSprite_ctor(FlxSprite *self, const void *param1, int32_t param2, int32_t
 {
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	if (param1 == NULL) {
-		AS3_STORE_WB(BitmapData *, self->pixels, ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_createBitmap(AS3_UINT((((int64_t)param6 <= (int64_t)0) ? 1 : (Number)(param6))), AS3_UINT((((int64_t)param7 <= (int64_t)0) ? 1 : (Number)(param7))), param8, param9)));
+		AS3_STORE_FIELD(BitmapData *, self, self->pixels, ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_createBitmap(AS3_UINT((((int64_t)param6 <= (int64_t)0) ? 1 : (Number)(param6))), AS3_UINT((((int64_t)param7 <= (int64_t)0) ? 1 : (Number)(param7))), param8, param9)));
 	} else {
-		AS3_STORE_WB(BitmapData *, self->pixels, ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_addBitmap(param1, param5)));
+		AS3_STORE_FIELD(BitmapData *, self, self->pixels, ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_addBitmap(param1, param5)));
 	}
 	self->last->x = (self->x = param2);
 	self->last->y = (self->y = param3);
@@ -78,39 +78,39 @@ void FlxSprite_ctor(FlxSprite *self, const void *param1, int32_t param2, int32_t
 		}
 	}
 	self->height = (self->_bh = param7);
-	AS3_STORE_WB(Point *, self->offset, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->velocity, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->acceleration, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->drag, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->maxVelocity, Point_alloc(10000, 10000));
+	AS3_STORE_FIELD(Point *, self, self->offset, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->velocity, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->acceleration, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->drag, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->maxVelocity, Point_alloc(10000, 10000));
 	self->angle = 0;
 	self->angularVelocity = 0;
 	self->angularAcceleration = 0;
 	self->angularDrag = 0;
 	self->maxAngular = 10000;
 	self->thrust = 0;
-	AS3_STORE_WB(Point *, self->scale, Point_alloc(1, 1));
+	AS3_STORE_FIELD(Point *, self, self->scale, Point_alloc(1, 1));
 	self->finished = false;
 	self->_facing = FlxSprite_RIGHT;
-	AS3_STORE_WB(As3List *, self->_animations, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_animations, List_new());
 	if (param5) {
 		self->_flipped = AS3_UINT(AS3_SAR(self->pixels->width, 1));
 	} else {
 		self->_flipped = 0;
 	}
-	AS3_STORE_WB(FlxAnim *, self->_curAnim, NULL);
+	AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, NULL);
 	self->_curFrame = 0;
 	self->_caf = 0;
 	self->_frameTimer = 0;
-	AS3_STORE_WB(Point *, self->_p, Point_alloc(self->x, self->y));
-	AS3_STORE_WB(Rectangle *, self->_r, Rectangle_alloc(0, 0, (Number)(self->_bw), (Number)(self->_bh)));
-	AS3_STORE_WB(BitmapData *, self->_pixels, BitmapData_new((int32_t)(self->width), (int32_t)(self->height), true, 4294967295));
+	AS3_STORE_FIELD(Point *, self, self->_p, Point_alloc(self->x, self->y));
+	AS3_STORE_FIELD(Rectangle *, self, self->_r, Rectangle_alloc(0, 0, (Number)(self->_bw), (Number)(self->_bh)));
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, BitmapData_new((int32_t)(self->width), (int32_t)(self->height), true, 4294967295));
 	BitmapData_copyPixels((BitmapData *)self->_pixels, (const BitmapData *)self->pixels, (*self->_r), (*FlxSprite__pZero), false);
-	AS3_STORE_WB(Matrix *, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
+	AS3_STORE_FIELD(Matrix *, self, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
 	self->health = 1;
 	self->_alpha = 1;
 	self->_color = 16777215;
-	AS3_STORE_WB(const char *, self->blend, NULL);
+	AS3_STORE_FIELD(const char *, self, self->blend, NULL);
 	AS3_STORE_WB_ANY(self->_callback, any_obj(NULL));
 }
 
@@ -155,7 +155,7 @@ void FlxSprite_render(FlxSprite *self)
 void FlxSprite_randomFrame(FlxSprite *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxAnim *, self->_curAnim, NULL);
+	AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, NULL);
 	self->_caf = AS3_UINT(AS3_INT((((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_random(true)) * (((Number)self->pixels->width / self->_bw)))));
 	V_FlxSprite_calcFrame(self);
 }
@@ -249,7 +249,7 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2)
 	while (_loc4_ < _loc3_) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx1, &FlxSprite_class, List_get(self->_animations, (int32_t)(_loc4_)), "name")), param1)) {
 			self->finished = false;
-			AS3_STORE_WB(FlxAnim *, self->_curAnim, ((FlxAnim *)List_getObj(self->_animations, (int32_t)(_loc4_))));
+			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, ((FlxAnim *)List_getObj(self->_animations, (int32_t)(_loc4_))));
 			self->_caf = AS3_UINT(any_to_num(List_get(AS3_NN(FlxAnim *, self->_curAnim)->frames, (int32_t)(self->_curFrame))));
 			V_FlxSprite_calcFrame(self);
 			return;
@@ -289,9 +289,9 @@ void FlxSprite_set_color(FlxSprite *self, uint32_t param1)
 	AS3_SELF(self);
 	self->_color = AS3_UINT(((int32_t)(param1) & 0xFFFFFF));
 	if ((self->_alpha != 1) || ((int64_t)self->_color != (int64_t)16777215)) {
-		AS3_STORE_WB(ColorTransform *, self->_ct, as3_copy((ColorTransform[]){{((Number)(AS3_SAR((int32_t)(self->_color), 16)) / 255), ((Number)(AS3_SAR((int32_t)(self->_color), 8) & 0xFF) / 255), ((Number)((int32_t)(self->_color) & 0xFF) / 255), self->_alpha, 0, 0, 0, 0}}, sizeof(ColorTransform)));
+		AS3_STORE_FIELD(ColorTransform *, self, self->_ct, as3_copy((ColorTransform[]){{((Number)(AS3_SAR((int32_t)(self->_color), 16)) / 255), ((Number)(AS3_SAR((int32_t)(self->_color), 8) & 0xFF) / 255), ((Number)((int32_t)(self->_color) & 0xFF) / 255), self->_alpha, 0, 0, 0, 0}}, sizeof(ColorTransform)));
 	} else {
-		AS3_STORE_WB(ColorTransform *, self->_ct, NULL);
+		AS3_STORE_FIELD(ColorTransform *, self, self->_ct, NULL);
 	}
 	V_FlxSprite_calcFrame(self);
 }
@@ -356,9 +356,9 @@ void FlxSprite_set_alpha(FlxSprite *self, Number param1)
 	}
 	self->_alpha = param1;
 	if ((self->_alpha != 1) || ((int64_t)self->_color != (int64_t)16777215)) {
-		AS3_STORE_WB(ColorTransform *, self->_ct, as3_copy((ColorTransform[]){{((Number)(AS3_SAR((int32_t)(self->_color), 16)) / 255), ((Number)(AS3_SAR((int32_t)(self->_color), 8) & 0xFF) / 255), ((Number)((int32_t)(self->_color) & 0xFF) / 255), self->_alpha, 0, 0, 0, 0}}, sizeof(ColorTransform)));
+		AS3_STORE_FIELD(ColorTransform *, self, self->_ct, as3_copy((ColorTransform[]){{((Number)(AS3_SAR((int32_t)(self->_color), 16)) / 255), ((Number)(AS3_SAR((int32_t)(self->_color), 8) & 0xFF) / 255), ((Number)((int32_t)(self->_color) & 0xFF) / 255), self->_alpha, 0, 0, 0, 0}}, sizeof(ColorTransform)));
 	} else {
-		AS3_STORE_WB(ColorTransform *, self->_ct, NULL);
+		AS3_STORE_FIELD(ColorTransform *, self, self->_ct, NULL);
 	}
 	V_FlxSprite_calcFrame(self);
 }
@@ -388,7 +388,7 @@ void FlxSprite_addAnimationCallback(FlxSprite *self, Any param1)
 void FlxSprite_specificFrame(FlxSprite *self, uint32_t param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxAnim *, self->_curAnim, NULL);
+	AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, NULL);
 	self->_caf = param1;
 	V_FlxSprite_calcFrame(self);
 }

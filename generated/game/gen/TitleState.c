@@ -54,18 +54,18 @@ TitleState *TitleState_new(void)
 
 void TitleState_ctor(TitleState *self)
 {
-	AS3_STORE_WB(const void *, self->TitleImage, &TitleState_TitleImage_class);
-	AS3_STORE_WB(const void *, self->CursorImage, &TitleState_CursorImage_class);
-	AS3_STORE_WB(const void *, self->BtnOffImage, &TitleState_BtnOffImage_class);
-	AS3_STORE_WB(const void *, self->titleSong, &TitleState_titleSong_class);
-	AS3_STORE_WB(const void *, self->BtnOnBigImage, &TitleState_BtnOnBigImage_class);
-	AS3_STORE_WB(const void *, self->InvisBtn2Image, &TitleState_InvisBtn2Image_class);
-	AS3_STORE_WB(const void *, self->InvisBtnImage, &TitleState_InvisBtnImage_class);
-	AS3_STORE_WB(const void *, self->PlayerImage, &TitleState_PlayerImage_class);
-	AS3_STORE_WB(const void *, self->KittyImage, &TitleState_KittyImage_class);
-	AS3_STORE_WB(const void *, self->BtnOnImage, &TitleState_BtnOnImage_class);
-	AS3_STORE_WB(const void *, self->BtnOffBigImage, &TitleState_BtnOffBigImage_class);
-	AS3_STORE_WB(const void *, self->TilesImage, &TitleState_TilesImage_class);
+	AS3_STORE_FIELD(const void *, self, self->TitleImage, &TitleState_TitleImage_class);
+	AS3_STORE_FIELD(const void *, self, self->CursorImage, &TitleState_CursorImage_class);
+	AS3_STORE_FIELD(const void *, self, self->BtnOffImage, &TitleState_BtnOffImage_class);
+	AS3_STORE_FIELD(const void *, self, self->titleSong, &TitleState_titleSong_class);
+	AS3_STORE_FIELD(const void *, self, self->BtnOnBigImage, &TitleState_BtnOnBigImage_class);
+	AS3_STORE_FIELD(const void *, self, self->InvisBtn2Image, &TitleState_InvisBtn2Image_class);
+	AS3_STORE_FIELD(const void *, self, self->InvisBtnImage, &TitleState_InvisBtnImage_class);
+	AS3_STORE_FIELD(const void *, self, self->PlayerImage, &TitleState_PlayerImage_class);
+	AS3_STORE_FIELD(const void *, self, self->KittyImage, &TitleState_KittyImage_class);
+	AS3_STORE_FIELD(const void *, self, self->BtnOnImage, &TitleState_BtnOnImage_class);
+	AS3_STORE_FIELD(const void *, self, self->BtnOffBigImage, &TitleState_BtnOffBigImage_class);
+	AS3_STORE_FIELD(const void *, self, self->TilesImage, &TitleState_TilesImage_class);
 	SUPER(FlxState_ctor((FlxState *)self));
 	if (as3_streq(Version_v, "Kong")) {
 		TitleState_kong = NULL;
@@ -77,45 +77,45 @@ void TitleState_ctor(TitleState *self)
 	if ((FlxG_music == NULL) || !(AS3_NN(FlxSound *, FlxG_music)->active)) {
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_playMusic(self->titleSong, 1);
 	}
-	AS3_STORE_WB(FlxSprite *, self->title, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxSprite_new(self->TitleImage, AS3_INT((160 - ((Number)164 / 2))), 10, false, false, 0, 0, 4294967295u, false)), FlxSprite));
+	AS3_STORE_FIELD(FlxSprite *, self, self->title, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxSprite_new(self->TitleImage, AS3_INT((160 - ((Number)164 / 2))), 10, false, false, 0, 0, 4294967295u, false)), FlxSprite));
 	(AS3_NN(FlxSprite *, self->title)->scrollFactor)->x = 0;
-	AS3_STORE_WB(FlxSprite *, self->robot, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxSprite_new(self->PlayerImage, 20, 208, true, false, 0, 0, 4294967295u, false)), FlxSprite));
+	AS3_STORE_FIELD(FlxSprite *, self, self->robot, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxSprite_new(self->PlayerImage, 20, 208, true, false, 0, 0, 4294967295u, false)), FlxSprite));
 	(AS3_NN(FlxSprite *, self->robot)->scrollFactor)->x = 0;
 	FlxSprite_addAnimation((FlxSprite *)self->robot, "go", LIST(any_num(1), any_num(2)), 10, true);
 	FlxSprite_play((FlxSprite *)self->robot, "go", false);
-	AS3_STORE_WB(FlxSprite *, self->kitty, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxSprite_new(self->KittyImage, 280, 188, false, false, 0, 0, 4294967295u, false)), FlxSprite));
+	AS3_STORE_FIELD(FlxSprite *, self, self->kitty, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxSprite_new(self->KittyImage, 280, 188, false, false, 0, 0, 4294967295u, false)), FlxSprite));
 	(AS3_NN(FlxSprite *, self->kitty)->scrollFactor)->x = 0;
 	self->kx = 280;
 	self->ky = 188;
 	self->kdx = 0;
 	self->kdy = 0;
-	AS3_STORE_WB(FlxSprite *, self->btn_off, FlxSprite_new(self->BtnOffImage, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxSprite *, self->btn_on, FlxSprite_new(self->BtnOnImage, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxSprite *, self->btn_off2, FlxSprite_new(self->BtnOffImage, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxSprite *, self->btn_on2, FlxSprite_new(self->BtnOnImage, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxSprite *, self->btn_offbig, FlxSprite_new(self->BtnOffBigImage, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxSprite *, self->btn_onbig, FlxSprite_new(self->BtnOnBigImage, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxSprite *, self->btn_invis1, FlxSprite_new(self->InvisBtnImage, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxSprite *, self->btn_invis2, FlxSprite_new(self->InvisBtn2Image, 0, 0, false, false, 0, 0, 4294967295u, false));
-	AS3_STORE_WB(FlxText *, self->btn1Txt, FlxText_new(0, 5, 64, "Play Game", 16777215, NULL, 8, "center"));
-	AS3_STORE_WB(FlxText *, self->btn2Txt, FlxText_new(0, 5, 64, "Huh!?", 16777215, NULL, 8, "center"));
-	AS3_STORE_WB(FlxText *, self->moreText, FlxText_new((-1), 5, 184, "Play More Games at Maxgames.com", 16777215, NULL, 8, "center"));
-	AS3_STORE_WB(FlxButton *, self->stBtn, FlxButton_new(48, 140, self->btn_off, any_fn(self, (void *)TitleState_StartClick), self->btn_on, self->btn1Txt, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_off, FlxSprite_new(self->BtnOffImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_on, FlxSprite_new(self->BtnOnImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_off2, FlxSprite_new(self->BtnOffImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_on2, FlxSprite_new(self->BtnOnImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_offbig, FlxSprite_new(self->BtnOffBigImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_onbig, FlxSprite_new(self->BtnOnBigImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_invis1, FlxSprite_new(self->InvisBtnImage, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->btn_invis2, FlxSprite_new(self->InvisBtn2Image, 0, 0, false, false, 0, 0, 4294967295u, false));
+	AS3_STORE_FIELD(FlxText *, self, self->btn1Txt, FlxText_new(0, 5, 64, "Play Game", 16777215, NULL, 8, "center"));
+	AS3_STORE_FIELD(FlxText *, self, self->btn2Txt, FlxText_new(0, 5, 64, "Huh!?", 16777215, NULL, 8, "center"));
+	AS3_STORE_FIELD(FlxText *, self, self->moreText, FlxText_new((-1), 5, 184, "Play More Games at Maxgames.com", 16777215, NULL, 8, "center"));
+	AS3_STORE_FIELD(FlxButton *, self, self->stBtn, FlxButton_new(48, 140, self->btn_off, any_fn(self, (void *)TitleState_StartClick), self->btn_on, self->btn1Txt, NULL));
 	(AS3_NN(FlxButton *, self->stBtn)->scrollFactor)->x = 0;
 	FlxState_add((FlxState *)self, (FlxCore *)self->stBtn);
-	AS3_STORE_WB(FlxButton *, self->insBtn, FlxButton_new(208, 140, self->btn_off2, any_fn(self, (void *)TitleState_InsClick), self->btn_on2, self->btn2Txt, NULL));
+	AS3_STORE_FIELD(FlxButton *, self, self->insBtn, FlxButton_new(208, 140, self->btn_off2, any_fn(self, (void *)TitleState_InsClick), self->btn_on2, self->btn2Txt, NULL));
 	(AS3_NN(FlxButton *, self->insBtn)->scrollFactor)->x = 0;
 	FlxState_add((FlxState *)self, (FlxCore *)self->insBtn);
-	AS3_STORE_WB(FlxButton *, self->moreGamesBtn, FlxButton_new(68, 180, self->btn_offbig, any_fn(self, (void *)TitleState_MoreClick), self->btn_onbig, self->moreText, NULL));
+	AS3_STORE_FIELD(FlxButton *, self, self->moreGamesBtn, FlxButton_new(68, 180, self->btn_offbig, any_fn(self, (void *)TitleState_MoreClick), self->btn_onbig, self->moreText, NULL));
 	(AS3_NN(FlxButton *, self->moreGamesBtn)->scrollFactor)->x = 0;
 	FlxState_add((FlxState *)self, (FlxCore *)self->moreGamesBtn);
 	self->ticker = 0;
-	AS3_STORE_WB(FlxText *, self->copyText, FlxText_new(0, 0, 171, "Copyright 2010, Hamumu Software", 16777215, NULL, 8, "left"));
-	AS3_STORE_WB(FlxButton *, self->hamumuBtn, FlxButton_new(0, 228, self->btn_invis1, any_fn(self, (void *)TitleState_HamumuClick), NULL, self->copyText, NULL));
+	AS3_STORE_FIELD(FlxText *, self, self->copyText, FlxText_new(0, 0, 171, "Copyright 2010, Hamumu Software", 16777215, NULL, 8, "left"));
+	AS3_STORE_FIELD(FlxButton *, self, self->hamumuBtn, FlxButton_new(0, 228, self->btn_invis1, any_fn(self, (void *)TitleState_HamumuClick), NULL, self->copyText, NULL));
 	(AS3_NN(FlxButton *, self->hamumuBtn)->scrollFactor)->x = 0;
 	FlxState_add((FlxState *)self, (FlxCore *)self->hamumuBtn);
-	AS3_STORE_WB(FlxText *, self->petterText, FlxText_new(0, 0, 90, "Music by DrPetter", 16777215, NULL, 8, "right"));
-	AS3_STORE_WB(FlxButton *, self->petterBtn, FlxButton_new(230, 228, self->btn_invis2, any_fn(self, (void *)TitleState_PetterClick), NULL, self->petterText, NULL));
+	AS3_STORE_FIELD(FlxText *, self, self->petterText, FlxText_new(0, 0, 90, "Music by DrPetter", 16777215, NULL, 8, "right"));
+	AS3_STORE_FIELD(FlxButton *, self, self->petterBtn, FlxButton_new(230, 228, self->btn_invis2, any_fn(self, (void *)TitleState_PetterClick), NULL, self->petterText, NULL));
 	(AS3_NN(FlxButton *, self->petterBtn)->scrollFactor)->x = 0;
 	FlxState_add((FlxState *)self, (FlxCore *)self->petterBtn);
 	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_showCursor(self->CursorImage);
@@ -168,7 +168,7 @@ void TitleState_LoadTitleMap(TitleState *self)
 		}
 		_loc3_++;
 	}
-	AS3_STORE_WB(FlxTilemap *, self->tileMap, (_t5 = FlxTilemap_arrayToCSV(_loc1_, 22), FlxTilemap_new(_t5, self->TilesImage, 16, 50, 1)));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->tileMap, (_t5 = FlxTilemap_arrayToCSV(_loc1_, 22), FlxTilemap_new(_t5, self->TilesImage, 16, 50, 1)));
 	FlxState_add((FlxState *)self, (FlxCore *)self->tileMap);
 	FlxG_scroll->x = 0;
 	FlxG_scroll->y = 0;

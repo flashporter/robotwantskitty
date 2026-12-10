@@ -17,9 +17,9 @@ FlxAnim *FlxAnim_new(const char *param1, As3List *param2, Number param3, bool pa
 void FlxAnim_ctor(FlxAnim *self, const char *param1, As3List *param2, Number param3, bool param4)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->name, param1);
+	AS3_STORE_FIELD(const char *, self, self->name, param1);
 	self->delay = ((Number)1 / param3);
-	AS3_STORE_WB(As3List *, self->frames, param2);
+	AS3_STORE_FIELD(As3List *, self, self->frames, param2);
 	self->looped = param4;
 }
 
