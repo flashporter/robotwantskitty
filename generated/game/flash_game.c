@@ -13,4 +13,5 @@ static const FlashKey keys[] = {
 	{PORT_BTN_R, 67, NULL, NULL},
 	{PORT_BTN_START, 89, NULL, NULL},
 	{0, 0, NULL, NULL}};
-const FlashGame Flash_game = {"Robot Wants Kitty", "Xplor", 640, 480, 0x000000, 30.0, keys, {NULL, NULL, 0}, NULL, false, false, NULL};
+static const char *const languages[] = {"en", "English", NULL};
+const FlashGame Flash_game = {"Robot Wants Kitty", "Xplor", 640, 480, 0x000000, 30.0, keys, {NULL, NULL, 0}, NULL, false, false, languages};

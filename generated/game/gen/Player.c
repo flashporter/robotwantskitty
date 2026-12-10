@@ -180,9 +180,27 @@ void Player_update(Player *self)
 	As3List *_l1;
 	uint32_t _i2;
 	As3List *_l2;
-	uint32_t _t3;
-	uint32_t _t4;
-	uint32_t _t5;
+	PlayState *_t3;
+	Number _t4;
+	Number _t5;
+	PlayState *_t6;
+	Number _t7;
+	Number _t8;
+	PlayState *_t9;
+	Number _t10;
+	Number _t11;
+	PlayState *_t12;
+	Number _t13;
+	Number _t14;
+	PlayState *_t15;
+	Number _t16;
+	Number _t17;
+	PlayState *_t18;
+	Number _t19;
+	Number _t20;
+	uint32_t _t21;
+	uint32_t _t22;
+	uint32_t _t23;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -322,13 +340,13 @@ void Player_update(Player *self)
 		FlxTilemap_setTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_), 0);
 		List_set(self->powers, Player_POWER_JUMP, any_num(1));
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->powerupSnd, Xplor_FX_VOL, false);
-		PlayState_SetHelp((PlayState *)((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), self->x, self->y, "Press A to jump!");
+		_t3 = ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), _t4 = self->x, _t5 = self->y, PlayState_SetHelp((PlayState *)_t3, _t4, _t5, NativeText_lang("Player.update#13", "Press Z to jump!"));
 	}
 	if ((int64_t)(FlxTilemap_getTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_))) == (int64_t)5) {
 		FlxTilemap_setTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_), 0);
 		List_set(self->powers, Player_POWER_SHOOT, any_num(1));
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->powerupSnd, Xplor_FX_VOL, false);
-		PlayState_SetHelp((PlayState *)((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), self->x, self->y, "Press B to fire deadly lazorz!");
+		_t6 = ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), _t7 = self->x, _t8 = self->y, PlayState_SetHelp((PlayState *)_t6, _t7, _t8, NativeText_lang("Player.update#14", "Press X to fire deadly lazorz!"));
 	}
 	if (((int64_t)(FlxTilemap_getTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_))) >= (int64_t)16) && ((int64_t)(FlxTilemap_getTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_))) <= (int64_t)23)) {
 		Player_Die((Player *)self);
@@ -343,13 +361,13 @@ void Player_update(Player *self)
 		FlxTilemap_setTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_), 0);
 		List_set(self->powers, Player_POWER_ROCKET, any_num(1));
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->powerupSnd, Xplor_FX_VOL, false);
-		PlayState_SetHelp((PlayState *)((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), self->x, self->y, "Hold down and press X to rocket skyward!");
+		_t9 = ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), _t10 = self->x, _t11 = self->y, PlayState_SetHelp((PlayState *)_t9, _t10, _t11, NativeText_lang("Player.update#16", "Hold down and press C to rocket skyward!"));
 	}
 	if ((int64_t)(FlxTilemap_getTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_))) == (int64_t)9) {
 		FlxTilemap_setTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_), 0);
 		List_set(self->powers, Player_POWER_DASH, any_num(1));
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->powerupSnd, Xplor_FX_VOL, false);
-		PlayState_SetHelp((PlayState *)((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), self->x, self->y, "Press X to rocket at ludicrous speed!");
+		_t12 = ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), _t13 = self->x, _t14 = self->y, PlayState_SetHelp((PlayState *)_t12, _t13, _t14, NativeText_lang("Player.update#17", "Press C to rocket at ludicrous speed!"));
 	}
 	if ((int64_t)(FlxTilemap_getTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_))) == (int64_t)11) {
 		FlxTilemap_setTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_), 0);
@@ -373,17 +391,17 @@ void Player_update(Player *self)
 		FlxTilemap_setTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_), 0);
 		List_set(self->powers, Player_POWER_RAPID, any_num(1));
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->powerupSnd, Xplor_FX_VOL, false);
-		PlayState_SetHelp((PlayState *)((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), self->x, self->y, "Hold B to ANNIHILATE.");
+		_t15 = ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), _t16 = self->x, _t17 = self->y, PlayState_SetHelp((PlayState *)_t15, _t16, _t17, NativeText_lang("Player.update#21", "Hold X to ANNIHILATE."));
 	}
 	if ((int64_t)(FlxTilemap_getTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_))) == (int64_t)25) {
 		FlxTilemap_setTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_), 0);
 		List_set(self->powers, Player_POWER_MISSILE, any_num(1));
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->powerupSnd, Xplor_FX_VOL, false);
-		PlayState_SetHelp((PlayState *)((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), self->x, self->y, "Press B while ducking to fire missiles that smash red bricks.");
+		_t18 = ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), _t19 = self->x, _t20 = self->y, PlayState_SetHelp((PlayState *)_t18, _t19, _t20, NativeText_lang("Player.update#22", "Press X while ducking to fire missiles that smash red bricks."));
 	}
 	if ((int64_t)(FlxTilemap_getTile((FlxTilemap *)self->map, AS3_UINT(_loc2_), AS3_UINT(_loc3_))) == (int64_t)30) {
-		if ((int64_t)(_t3 = AS3_UINT(AS3_INT(((Number)self->startx / 16))), FlxTilemap_getTile((FlxTilemap *)self->map, _t3, AS3_UINT(AS3_INT(((Number)self->starty / 16))))) == (int64_t)31) {
-			_t4 = AS3_UINT(AS3_INT(((Number)self->startx / 16))), _t5 = AS3_UINT(AS3_INT(((Number)self->starty / 16))), FlxTilemap_setTile((FlxTilemap *)self->map, _t4, _t5, 30);
+		if ((int64_t)(_t21 = AS3_UINT(AS3_INT(((Number)self->startx / 16))), FlxTilemap_getTile((FlxTilemap *)self->map, _t21, AS3_UINT(AS3_INT(((Number)self->starty / 16))))) == (int64_t)31) {
+			_t22 = AS3_UINT(AS3_INT(((Number)self->startx / 16))), _t23 = AS3_UINT(AS3_INT(((Number)self->starty / 16))), FlxTilemap_setTile((FlxTilemap *)self->map, _t22, _t23, 30);
 		}
 		self->startx = AS3_INT(((Number)_loc2_ * 16));
 		self->starty = AS3_INT(((Number)_loc3_ * 16));

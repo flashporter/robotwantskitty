@@ -60,6 +60,7 @@ void PlayState_ctor(PlayState *self)
 	FlxSound *_t4;
 	As3List *_t5;
 	FlxSound *_t6;
+	const char *_t7;
 	AS3_STORE_FIELD(const void *, self, self->song1Snd, &PlayState_song1Snd_class);
 	AS3_STORE_FIELD(const void *, self, self->mapData, &PlayState_mapData_class);
 	AS3_STORE_FIELD(const void *, self, self->song3Snd, &PlayState_song3Snd_class);
@@ -100,7 +101,7 @@ void PlayState_ctor(PlayState *self)
 	AS3_STORE_FIELD(FlxText *, self, self->timeTxt, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new(0, 0, 90, "0:00", 16777215, NULL, 8, NULL)), FlxText));
 	(AS3_NN(FlxText *, self->timeTxt)->scrollFactor)->x = 0;
 	(AS3_NN(FlxText *, self->timeTxt)->scrollFactor)->y = 0;
-	AS3_STORE_FIELD(FlxText *, self, self->helpTxt, FlxText_new(0, 95, 320, "D-Pad to move!", 16777215, NULL, 8, "center"));
+	AS3_STORE_FIELD(FlxText *, self, self->helpTxt, (_t7 = NativeText_lang("PlayState.PlayState#2", "Arrow keys to move!"), FlxText_new(0, 95, 320, _t7, 16777215, NULL, 8, "center")));
 	(AS3_NN(FlxText *, self->helpTxt)->scrollFactor)->x = 0;
 	(AS3_NN(FlxText *, self->helpTxt)->scrollFactor)->y = 0;
 	FlxState_add((FlxState *)self, (FlxCore *)self->helpTxt);

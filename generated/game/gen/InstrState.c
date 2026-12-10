@@ -51,6 +51,10 @@ void InstrState_ctor(InstrState *self)
 	int32_t _loc3_ = 0;
 	As3List *_loc1_ = NULL;
 	const char *_t1;
+	Number _t2;
+	Number _t3;
+	uint32_t _t4;
+	const char *_t5;
 	AS3_STORE_FIELD(const void *, self, self->BtnOnImage, &InstrState_BtnOnImage_class);
 	AS3_STORE_FIELD(const void *, self, self->CursorImage, &InstrState_CursorImage_class);
 	AS3_STORE_FIELD(const void *, self, self->BtnOffImage, &InstrState_BtnOffImage_class);
@@ -70,19 +74,19 @@ void InstrState_ctor(InstrState *self)
 	}
 	AS3_STORE_FIELD(FlxTilemap *, self, self->map, (_t1 = FlxTilemap_arrayToCSV(_loc1_, 20), FlxTilemap_new(_t1, self->TilesImage, 16, 1, 1)));
 	FlxState_add((FlxState *)self, (FlxCore *)self->map);
-	InstrState_ItemDesc((InstrState *)self, 4, 0, 3, "Jump Jets", "Press A to jump");
-	InstrState_ItemDesc((InstrState *)self, 5, 10, 3, "Blaster", "Press B to shoot lazorz");
+	InstrState_ItemDesc((InstrState *)self, 4, 0, 3, "Jump Jets", NativeText_lang("InstrState.InstrState#2", "Press Z to jump"));
+	InstrState_ItemDesc((InstrState *)self, 5, 10, 3, "Blaster", NativeText_lang("InstrState.InstrState#4", "Press X to shoot lazorz"));
 	InstrState_ItemDesc((InstrState *)self, 7, 0, 5, "Super Jump Jets", "Jump again in midair");
-	InstrState_ItemDesc((InstrState *)self, 15, 10, 5, "Super Blaster", "Hold B for insane blasting");
-	InstrState_ItemDesc((InstrState *)self, 8, 0, 7, "Rocket Riser", "Down+A to rocket upwards");
+	InstrState_ItemDesc((InstrState *)self, 15, 10, 5, "Super Blaster", NativeText_lang("InstrState.InstrState#8", "Hold X for insane blasting"));
+	InstrState_ItemDesc((InstrState *)self, 8, 0, 7, "Rocket Riser", NativeText_lang("InstrState.InstrState#10", "Down+Z to rocket upwards"));
 	InstrState_ItemDesc((InstrState *)self, 9, 10, 7, "Dash Rocket", "Double-tap forward to zip");
-	InstrState_ItemDesc((InstrState *)self, 25, 0, 9, "Mega Missile", "Down+B to fire missiles");
+	InstrState_ItemDesc((InstrState *)self, 25, 0, 9, "Mega Missile", NativeText_lang("InstrState.InstrState#14", "Down+X to fire missiles"));
 	InstrState_ItemDesc((InstrState *)self, 11, 10, 9, "Red Key", "Not a boxing glove");
 	InstrState_ItemDesc((InstrState *)self, 12, 0, 11, "Green Key", "Opens green gates");
 	InstrState_ItemDesc((InstrState *)self, 13, 10, 11, "Blue Key", "MYSTERY EFFECT!!!");
 	FlxG_scroll->x = 4;
 	FlxG_scroll->y = 16;
-	FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (Number)(((int64_t)20 - 16)), FlxG_width, "Find the kitty!  The D-Pad steers your robot.", 4294967295u, NULL, 8, "center"));
+	FlxState_add((FlxState *)self, (FlxCore *)(_t2 = (-4), _t3 = (Number)(((int64_t)20 - 16)), _t4 = FlxG_width, _t5 = NativeText_lang("InstrState.InstrState#21", "Find the kitty!  Arrow keys steer your robot."), FlxText_new(_t2, _t3, _t4, _t5, 4294967295u, NULL, 8, "center")));
 	FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (Number)(((int64_t)30 - 16)), FlxG_width, "Collect power-ups to avoid being totally obsolete.", 4294967295u, NULL, 8, "center"));
 	FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (Number)(((int64_t)40 - 16)), FlxG_width, "Dying adds :20 to your time.  Blast aliens to subtract :01.", 4294967295u, NULL, 8, "center"));
 	AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((-4), (-16), FlxG_width, "Instructions", 4294967295u, NULL, 16, "center")), FlxText);
