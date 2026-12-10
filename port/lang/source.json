@@ -1,0 +1,18 @@
+{
+ "why": "the code's text of each id the tables name, written by port.py lang-scan: do not edit",
+ "code": {
+  "InstrState.InstrState#10": "Down+Z to rocket upwards",
+  "InstrState.InstrState#14": "Down+X to fire missiles",
+  "InstrState.InstrState#2": "Press Z to jump",
+  "InstrState.InstrState#21": "Find the kitty!  Arrow keys steer your robot.",
+  "InstrState.InstrState#4": "Press X to shoot lazorz",
+  "InstrState.InstrState#8": "Hold X for insane blasting",
+  "PlayState.PlayState#2": "Arrow keys to move!",
+  "Player.update#13": "Press Z to jump!",
+  "Player.update#14": "Press X to fire deadly lazorz!",
+  "Player.update#16": "Hold down and press C to rocket skyward!",
+  "Player.update#17": "Press C to rocket at ludicrous speed!",
+  "Player.update#21": "Hold X to ANNIHILATE.",
+  "Player.update#22": "Press X while ducking to fire missiles that smash red bricks."
+ }
+}
