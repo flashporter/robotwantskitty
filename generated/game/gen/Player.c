@@ -262,7 +262,7 @@ void Player_update(Player *self)
 			for (_l1 = self->missiles, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 				if (!list_has_item(_l1, _i1))
 					continue;
-				_loc4_ = ((Missile *)List_getObj(_l1, _i1));
+				_loc4_ = AS3_ITEM_TO(Missile *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Missile_class);
 				if (AS3_NN(Missile *, _loc4_)->exists == false) {
 					Missile_shoot((Missile *)_loc4_, AS3_INT(self->x), AS3_INT((self->y - 8)), 0, (-80));
 					break;
@@ -306,7 +306,7 @@ void Player_update(Player *self)
 				for (_l2 = self->bullets, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 					if (!list_has_item(_l2, _i2))
 						continue;
-					_loc6_ = ((Laser *)List_getObj(_l2, _i2));
+					_loc6_ = AS3_ITEM_TO(Laser *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Laser_class);
 					if (AS3_NN(Laser *, _loc6_)->exists == false) {
 						Laser_shoot((Laser *)_loc6_, AS3_INT(self->x), AS3_INT(self->y), _loc5_, 0);
 						break;

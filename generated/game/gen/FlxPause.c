@@ -60,7 +60,7 @@ void FlxPause_ctor(FlxPause *self, uint32_t param1, uint32_t param2, uint32_t pa
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new(640, 480, true, 4278190080u), "auto", false));
 	self->x = 0;
 	self->y = 0;
-	_loc7_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self, ((DisplayObject *)any_to_obj(as3_newv(self->InstrPic, 0, NULL)))), Bitmap);
+	_loc7_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self, AS3_ANY_TO(DisplayObject *, as3_newv(self->InstrPic, 0, NULL), &DisplayObject_class)), Bitmap);
 	AS3_NN(Bitmap *, _loc7_)->x = 4;
 	AS3_NN(Bitmap *, _loc7_)->y = 4;
 	_loc8_ = TextField_new();

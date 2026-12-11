@@ -90,7 +90,7 @@ void FlxSound_loadEmbedded(FlxSound *self, const void *param1, bool param2)
 	AS3_SELF(self);
 	FlxSound_stop((FlxSound *)self);
 	FlxSound_init((FlxSound *)self);
-	AS3_STORE_FIELD(Sound *, self, self->_sound, ((Sound *)any_to_obj(as3_newv(param1, 0, NULL))));
+	AS3_STORE_FIELD(Sound *, self, self->_sound, AS3_ANY_TO(Sound *, as3_newv(param1, 0, NULL), &Sound_class));
 	self->_looped = param2;
 	FlxSound_updateTransform((FlxSound *)self);
 	self->active = true;

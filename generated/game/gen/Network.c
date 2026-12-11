@@ -59,7 +59,7 @@ void Network_Complete(Network *self, Event *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &TypeError_class)) {
-			TypeError *e = ((TypeError *)any_to_obj(_try1.error));
+			TypeError *e = AS3_ANY_TO(TypeError *, _try1.error, &TypeError_class);
 			(void)e;
 			AS3_STORE_FIELD(const char *, self, self->result, "Connection failed!");
 			self->fail = true;

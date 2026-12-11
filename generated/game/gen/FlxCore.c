@@ -80,7 +80,7 @@ void FlxCore_collideArrayY(FlxCore *self, As3List *param1)
 	_loc3_ = AS3_NN(As3List *, param1)->length;
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
-		_loc2_ = ((FlxCore *)List_getObj(param1, (int32_t)(_loc4_)));
+		_loc2_ = AS3_ITEM_TO(FlxCore *, List_get(param1, (int32_t)(_loc4_)), List_getObj(param1, (int32_t)(_loc4_)), &FlxCore_class);
 		if (!(((((_loc2_ == self) || (_loc2_ == NULL)) || !(AS3_NN(FlxCore *, _loc2_)->exists)) || AS3_NN(FlxCore *, _loc2_)->dead))) {
 			FlxCore_collideY((FlxCore *)self, _loc2_);
 		}
@@ -390,7 +390,7 @@ void FlxCore_collideArray(FlxCore *self, As3List *param1)
 	_loc3_ = AS3_NN(As3List *, param1)->length;
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
-		_loc2_ = ((FlxCore *)List_getObj(param1, (int32_t)(_loc4_)));
+		_loc2_ = AS3_ITEM_TO(FlxCore *, List_get(param1, (int32_t)(_loc4_)), List_getObj(param1, (int32_t)(_loc4_)), &FlxCore_class);
 		if (!(((((_loc2_ == self) || (_loc2_ == NULL)) || !(AS3_NN(FlxCore *, _loc2_)->exists)) || AS3_NN(FlxCore *, _loc2_)->dead))) {
 			V_FlxCore_collide(self, _loc2_);
 		}
@@ -411,7 +411,7 @@ void FlxCore_collideArrayX(FlxCore *self, As3List *param1)
 	_loc3_ = AS3_NN(As3List *, param1)->length;
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
-		_loc2_ = ((FlxCore *)List_getObj(param1, (int32_t)(_loc4_)));
+		_loc2_ = AS3_ITEM_TO(FlxCore *, List_get(param1, (int32_t)(_loc4_)), List_getObj(param1, (int32_t)(_loc4_)), &FlxCore_class);
 		if (!(((((_loc2_ == self) || (_loc2_ == NULL)) || !(AS3_NN(FlxCore *, _loc2_)->exists)) || AS3_NN(FlxCore *, _loc2_)->dead))) {
 			FlxCore_collideX((FlxCore *)self, _loc2_);
 		}

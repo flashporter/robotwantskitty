@@ -106,7 +106,7 @@ void Boss_update(Boss *self)
 		for (_l1 = self->bombs, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			_loc3_ = ((Bomb *)List_getObj(_l1, _i1));
+			_loc3_ = AS3_ITEM_TO(Bomb *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Bomb_class);
 			if (AS3_NN(Bomb *, _loc3_)->exists == false) {
 				Bomb_shoot((Bomb *)_loc3_, _loc1_, _loc2_, (-120), (-200));
 				break;
@@ -115,7 +115,7 @@ void Boss_update(Boss *self)
 		for (_l2 = self->bombs, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
-			_loc3_ = ((Bomb *)List_getObj(_l2, _i2));
+			_loc3_ = AS3_ITEM_TO(Bomb *, List_get(_l2, _i2), List_getObj(_l2, _i2), &Bomb_class);
 			if (AS3_NN(Bomb *, _loc3_)->exists == false) {
 				Bomb_shoot((Bomb *)_loc3_, _loc1_, _loc2_, 120, (-200));
 				break;

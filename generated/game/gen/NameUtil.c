@@ -57,7 +57,7 @@ const char *NameUtil_displayObjectToString(DisplayObject *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-			SecurityError *e = ((SecurityError *)any_to_obj(_try1.error));
+			SecurityError *e = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 			(void)e;
 		}
 		else

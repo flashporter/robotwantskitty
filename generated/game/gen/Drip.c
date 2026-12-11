@@ -108,7 +108,7 @@ void Drip_update(Drip *self)
 		for (_l1 = self->bombs, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			_loc3_ = ((Bomb *)List_getObj(_l1, _i1));
+			_loc3_ = AS3_ITEM_TO(Bomb *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Bomb_class);
 			if (AS3_NN(Bomb *, _loc3_)->exists == false) {
 				Bomb_shoot((Bomb *)_loc3_, _loc1_, _loc2_, 0, 100);
 				break;
