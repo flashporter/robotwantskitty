@@ -8,6 +8,7 @@ static const GameVT TitleState_gvt = {
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.FlxState_update = (void *)TitleState_update,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,

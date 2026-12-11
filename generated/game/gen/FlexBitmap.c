@@ -7,6 +7,7 @@ static const GameVT FlexBitmap_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
+	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
