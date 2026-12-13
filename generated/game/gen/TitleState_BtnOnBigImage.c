@@ -50,6 +50,7 @@ static const GameVT TitleState_BtnOnBigImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef TitleState_BtnOnBigImage_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, scale9Grid), 0},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _cacheBd), 0},
-	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _cacheM), 0},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _ct), 0},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, bitmapData), 0},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class TitleState_BtnOnBigImage_class = {
 	"TitleState_BtnOnBigImage", &BitmapAsset_class, (void *(*)(void))TitleState_BtnOnBigImage_new,
 	.gvt = &TitleState_BtnOnBigImage_gvt,
 	.gcRefs = TitleState_BtnOnBigImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 TitleState_BtnOnBigImage *TitleState_BtnOnBigImage_new(void)

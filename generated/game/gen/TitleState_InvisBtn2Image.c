@@ -50,6 +50,7 @@ static const GameVT TitleState_InvisBtn2Image_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef TitleState_InvisBtn2Image_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, scale9Grid), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _cacheBd), 0},
-	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _cacheM), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _ct), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, bitmapData), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class TitleState_InvisBtn2Image_class = {
 	"TitleState_InvisBtn2Image", &BitmapAsset_class, (void *(*)(void))TitleState_InvisBtn2Image_new,
 	.gvt = &TitleState_InvisBtn2Image_gvt,
 	.gcRefs = TitleState_InvisBtn2Image_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 TitleState_InvisBtn2Image *TitleState_InvisBtn2Image_new(void)

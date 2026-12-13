@@ -24,6 +24,7 @@ static const GameVT TitleState_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -46,7 +47,6 @@ static const As3GcRef TitleState_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState, scale9Grid), 0},
 	{(uint16_t)offsetof(TitleState, _cacheBd), 0},
-	{(uint16_t)offsetof(TitleState, _cacheM), 0},
 	{(uint16_t)offsetof(TitleState, _ct), 0},
 	{(uint16_t)offsetof(TitleState, focusRect), 1},
 	{(uint16_t)offsetof(TitleState, contextMenu), 1},
@@ -94,7 +94,7 @@ const As3Class TitleState_class = {
 	"TitleState", &FlxState_class, (void *(*)(void))TitleState_new,
 	.gvt = &TitleState_gvt,
 	.gcRefs = TitleState_gcRefs,
-	.gcRefCount = 57,
+	.gcRefCount = 56,
 };
 
 TitleState *TitleState_new(void)

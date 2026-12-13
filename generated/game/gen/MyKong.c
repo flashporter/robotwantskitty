@@ -26,6 +26,7 @@ static const GameVT MyKong_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -48,7 +49,6 @@ static const As3GcRef MyKong_gcRefs[] = {
 	{(uint16_t)offsetof(MyKong, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MyKong, scale9Grid), 0},
 	{(uint16_t)offsetof(MyKong, _cacheBd), 0},
-	{(uint16_t)offsetof(MyKong, _cacheM), 0},
 	{(uint16_t)offsetof(MyKong, _ct), 0},
 	{(uint16_t)offsetof(MyKong, focusRect), 1},
 	{(uint16_t)offsetof(MyKong, contextMenu), 1},
@@ -62,7 +62,7 @@ const As3Class MyKong_class = {
 	"MyKong", &Sprite_class, (void *(*)(void))MyKong_new,
 	.gvt = &MyKong_gvt,
 	.gcRefs = MyKong_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 22,
 };
 
 MyKong *MyKong_new(void)

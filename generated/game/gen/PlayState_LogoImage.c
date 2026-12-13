@@ -50,6 +50,7 @@ static const GameVT PlayState_LogoImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef PlayState_LogoImage_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_LogoImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_LogoImage, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_LogoImage, _cacheBd), 0},
-	{(uint16_t)offsetof(PlayState_LogoImage, _cacheM), 0},
 	{(uint16_t)offsetof(PlayState_LogoImage, _ct), 0},
 	{(uint16_t)offsetof(PlayState_LogoImage, bitmapData), 0},
 	{(uint16_t)offsetof(PlayState_LogoImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class PlayState_LogoImage_class = {
 	"PlayState_LogoImage", &BitmapAsset_class, (void *(*)(void))PlayState_LogoImage_new,
 	.gvt = &PlayState_LogoImage_gvt,
 	.gcRefs = PlayState_LogoImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 PlayState_LogoImage *PlayState_LogoImage_new(void)

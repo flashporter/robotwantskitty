@@ -23,6 +23,7 @@ static const GameVT Xplor_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -45,7 +46,6 @@ static const As3GcRef Xplor_gcRefs[] = {
 	{(uint16_t)offsetof(Xplor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Xplor, scale9Grid), 0},
 	{(uint16_t)offsetof(Xplor, _cacheBd), 0},
-	{(uint16_t)offsetof(Xplor, _cacheM), 0},
 	{(uint16_t)offsetof(Xplor, _ct), 0},
 	{(uint16_t)offsetof(Xplor, focusRect), 1},
 	{(uint16_t)offsetof(Xplor, contextMenu), 1},
@@ -82,7 +82,7 @@ const As3Class Xplor_class = {
 	"Xplor", &FlxGame_class, (void *(*)(void))Xplor_new,
 	.gvt = &Xplor_gvt,
 	.gcRefs = Xplor_gcRefs,
-	.gcRefCount = 46,
+	.gcRefCount = 45,
 };
 
 Xplor *Xplor_new(void)

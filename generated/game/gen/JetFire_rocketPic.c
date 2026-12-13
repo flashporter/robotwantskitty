@@ -50,6 +50,7 @@ static const GameVT JetFire_rocketPic_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef JetFire_rocketPic_gcRefs[] = {
 	{(uint16_t)offsetof(JetFire_rocketPic, accessibilityProperties), 1},
 	{(uint16_t)offsetof(JetFire_rocketPic, scale9Grid), 0},
 	{(uint16_t)offsetof(JetFire_rocketPic, _cacheBd), 0},
-	{(uint16_t)offsetof(JetFire_rocketPic, _cacheM), 0},
 	{(uint16_t)offsetof(JetFire_rocketPic, _ct), 0},
 	{(uint16_t)offsetof(JetFire_rocketPic, bitmapData), 0},
 	{(uint16_t)offsetof(JetFire_rocketPic, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class JetFire_rocketPic_class = {
 	"JetFire_rocketPic", &BitmapAsset_class, (void *(*)(void))JetFire_rocketPic_new,
 	.gvt = &JetFire_rocketPic_gvt,
 	.gcRefs = JetFire_rocketPic_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 JetFire_rocketPic *JetFire_rocketPic_new(void)

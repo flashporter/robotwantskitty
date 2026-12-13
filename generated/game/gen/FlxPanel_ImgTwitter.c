@@ -50,6 +50,7 @@ static const GameVT FlxPanel_ImgTwitter_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef FlxPanel_ImgTwitter_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _cacheM), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _ct), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, bitmapData), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class FlxPanel_ImgTwitter_class = {
 	"FlxPanel_ImgTwitter", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgTwitter_new,
 	.gvt = &FlxPanel_ImgTwitter_gvt,
 	.gcRefs = FlxPanel_ImgTwitter_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 FlxPanel_ImgTwitter *FlxPanel_ImgTwitter_new(void)

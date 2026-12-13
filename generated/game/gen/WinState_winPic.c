@@ -50,6 +50,7 @@ static const GameVT WinState_winPic_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef WinState_winPic_gcRefs[] = {
 	{(uint16_t)offsetof(WinState_winPic, accessibilityProperties), 1},
 	{(uint16_t)offsetof(WinState_winPic, scale9Grid), 0},
 	{(uint16_t)offsetof(WinState_winPic, _cacheBd), 0},
-	{(uint16_t)offsetof(WinState_winPic, _cacheM), 0},
 	{(uint16_t)offsetof(WinState_winPic, _ct), 0},
 	{(uint16_t)offsetof(WinState_winPic, bitmapData), 0},
 	{(uint16_t)offsetof(WinState_winPic, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class WinState_winPic_class = {
 	"WinState_winPic", &BitmapAsset_class, (void *(*)(void))WinState_winPic_new,
 	.gvt = &WinState_winPic_gvt,
 	.gcRefs = WinState_winPic_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 WinState_winPic *WinState_winPic_new(void)

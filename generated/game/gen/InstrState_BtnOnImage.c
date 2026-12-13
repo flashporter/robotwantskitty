@@ -50,6 +50,7 @@ static const GameVT InstrState_BtnOnImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef InstrState_BtnOnImage_gcRefs[] = {
 	{(uint16_t)offsetof(InstrState_BtnOnImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(InstrState_BtnOnImage, scale9Grid), 0},
 	{(uint16_t)offsetof(InstrState_BtnOnImage, _cacheBd), 0},
-	{(uint16_t)offsetof(InstrState_BtnOnImage, _cacheM), 0},
 	{(uint16_t)offsetof(InstrState_BtnOnImage, _ct), 0},
 	{(uint16_t)offsetof(InstrState_BtnOnImage, bitmapData), 0},
 	{(uint16_t)offsetof(InstrState_BtnOnImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class InstrState_BtnOnImage_class = {
 	"InstrState_BtnOnImage", &BitmapAsset_class, (void *(*)(void))InstrState_BtnOnImage_new,
 	.gvt = &InstrState_BtnOnImage_gvt,
 	.gcRefs = InstrState_BtnOnImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 InstrState_BtnOnImage *InstrState_BtnOnImage_new(void)

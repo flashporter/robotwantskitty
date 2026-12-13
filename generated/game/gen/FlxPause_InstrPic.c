@@ -50,6 +50,7 @@ static const GameVT FlxPause_InstrPic_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef FlxPause_InstrPic_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPause_InstrPic, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPause_InstrPic, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPause_InstrPic, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxPause_InstrPic, _cacheM), 0},
 	{(uint16_t)offsetof(FlxPause_InstrPic, _ct), 0},
 	{(uint16_t)offsetof(FlxPause_InstrPic, bitmapData), 0},
 	{(uint16_t)offsetof(FlxPause_InstrPic, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class FlxPause_InstrPic_class = {
 	"FlxPause_InstrPic", &BitmapAsset_class, (void *(*)(void))FlxPause_InstrPic_new,
 	.gvt = &FlxPause_InstrPic_gvt,
 	.gcRefs = FlxPause_InstrPic_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 FlxPause_InstrPic *FlxPause_InstrPic_new(void)

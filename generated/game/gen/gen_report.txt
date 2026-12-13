@@ -155,5 +155,5 @@ texts by id (port/lang): 13 of 13 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 100
-  A ALT B BACKSLASH C CAPSLOCK COMMA CONTROL DELETE DOWN EIGHT ENTER ESC F FIVE FOUR GET HEAD L LBRACKET LEFT MINUS NINE ONE OPTIONS PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT SEMICOLON SEVEN SHIFT SIX SLASH SPACE T THREE TWO UP Y Z ZERO active alpha api_path apply bitmapData cancel clear close complete conn connect content current data deaths destroy enterFrame exists id3 index init input keyDown kills kongregate_api_path last length m mouseDown mouseMove mouseUp name open pause play render run scroll services shoot stats submit survive text unload update updateTransform user v visible w width x y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 101
+  A ALT B BACKSLASH C CAPSLOCK COMMA CONTROL DELETE DOWN EIGHT ENTER ESC F FIVE FOUR GET HEAD L LBRACKET LEFT MINUS NINE ONE OPTIONS PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT SEMICOLON SEVEN SHIFT SIX SLASH SPACE T THREE TWO UP Y Z ZERO active alpha api_path apply bitmapData cancel clear close complete conn connect content current data deaths destroy enterFrame exists id3 index init input keyDown kills kongregate_api_path last length m mouseDown mouseMove mouseUp name open pause play render run scroll services shoot slice stats submit survive text unload update updateTransform user v visible w width x y

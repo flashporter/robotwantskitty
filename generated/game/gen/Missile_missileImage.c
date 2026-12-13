@@ -50,6 +50,7 @@ static const GameVT Missile_missileImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Missile_missileImage_gcRefs[] = {
 	{(uint16_t)offsetof(Missile_missileImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Missile_missileImage, scale9Grid), 0},
 	{(uint16_t)offsetof(Missile_missileImage, _cacheBd), 0},
-	{(uint16_t)offsetof(Missile_missileImage, _cacheM), 0},
 	{(uint16_t)offsetof(Missile_missileImage, _ct), 0},
 	{(uint16_t)offsetof(Missile_missileImage, bitmapData), 0},
 	{(uint16_t)offsetof(Missile_missileImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Missile_missileImage_class = {
 	"Missile_missileImage", &BitmapAsset_class, (void *(*)(void))Missile_missileImage_new,
 	.gvt = &Missile_missileImage_gvt,
 	.gcRefs = Missile_missileImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Missile_missileImage *Missile_missileImage_new(void)

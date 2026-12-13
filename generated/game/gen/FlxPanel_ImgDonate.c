@@ -50,6 +50,7 @@ static const GameVT FlxPanel_ImgDonate_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef FlxPanel_ImgDonate_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPanel_ImgDonate, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgDonate, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDonate, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxPanel_ImgDonate, _cacheM), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDonate, _ct), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDonate, bitmapData), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDonate, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class FlxPanel_ImgDonate_class = {
 	"FlxPanel_ImgDonate", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgDonate_new,
 	.gvt = &FlxPanel_ImgDonate_gvt,
 	.gcRefs = FlxPanel_ImgDonate_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 FlxPanel_ImgDonate *FlxPanel_ImgDonate_new(void)

@@ -26,6 +26,7 @@ static const GameVT FlxKong_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -48,7 +49,6 @@ static const As3GcRef FlxKong_gcRefs[] = {
 	{(uint16_t)offsetof(FlxKong, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxKong, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxKong, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxKong, _cacheM), 0},
 	{(uint16_t)offsetof(FlxKong, _ct), 0},
 	{(uint16_t)offsetof(FlxKong, focusRect), 1},
 	{(uint16_t)offsetof(FlxKong, contextMenu), 1},
@@ -62,7 +62,7 @@ const As3Class FlxKong_class = {
 	"FlxKong", &Sprite_class, (void *(*)(void))FlxKong_new,
 	.gvt = &FlxKong_gvt,
 	.gcRefs = FlxKong_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 22,
 };
 
 FlxKong *FlxKong_new(void)

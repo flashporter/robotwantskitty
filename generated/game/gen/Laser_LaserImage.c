@@ -50,6 +50,7 @@ static const GameVT Laser_LaserImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Laser_LaserImage_gcRefs[] = {
 	{(uint16_t)offsetof(Laser_LaserImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Laser_LaserImage, scale9Grid), 0},
 	{(uint16_t)offsetof(Laser_LaserImage, _cacheBd), 0},
-	{(uint16_t)offsetof(Laser_LaserImage, _cacheM), 0},
 	{(uint16_t)offsetof(Laser_LaserImage, _ct), 0},
 	{(uint16_t)offsetof(Laser_LaserImage, bitmapData), 0},
 	{(uint16_t)offsetof(Laser_LaserImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Laser_LaserImage_class = {
 	"Laser_LaserImage", &BitmapAsset_class, (void *(*)(void))Laser_LaserImage_new,
 	.gvt = &Laser_LaserImage_gvt,
 	.gcRefs = Laser_LaserImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Laser_LaserImage *Laser_LaserImage_new(void)

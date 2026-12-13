@@ -25,6 +25,7 @@ static const GameVT FlxLogoPixel_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -47,7 +48,6 @@ static const As3GcRef FlxLogoPixel_gcRefs[] = {
 	{(uint16_t)offsetof(FlxLogoPixel, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxLogoPixel, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxLogoPixel, _cacheM), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, _ct), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, focusRect), 1},
 	{(uint16_t)offsetof(FlxLogoPixel, contextMenu), 1},
@@ -61,7 +61,7 @@ const As3Class FlxLogoPixel_class = {
 	"FlxLogoPixel", &Sprite_class, NULL,
 	.gvt = &FlxLogoPixel_gvt,
 	.gcRefs = FlxLogoPixel_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 22,
 };
 
 FlxLogoPixel *FlxLogoPixel_new(int32_t param1, int32_t param2, uint32_t param3, uint32_t param4, uint32_t param5)

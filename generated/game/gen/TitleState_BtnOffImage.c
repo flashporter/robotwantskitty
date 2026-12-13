@@ -50,6 +50,7 @@ static const GameVT TitleState_BtnOffImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef TitleState_BtnOffImage_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_BtnOffImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, scale9Grid), 0},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, _cacheBd), 0},
-	{(uint16_t)offsetof(TitleState_BtnOffImage, _cacheM), 0},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, _ct), 0},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, bitmapData), 0},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class TitleState_BtnOffImage_class = {
 	"TitleState_BtnOffImage", &BitmapAsset_class, (void *(*)(void))TitleState_BtnOffImage_new,
 	.gvt = &TitleState_BtnOffImage_gvt,
 	.gcRefs = TitleState_BtnOffImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 TitleState_BtnOffImage *TitleState_BtnOffImage_new(void)

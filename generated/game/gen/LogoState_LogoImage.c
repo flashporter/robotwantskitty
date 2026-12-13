@@ -50,6 +50,7 @@ static const GameVT LogoState_LogoImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef LogoState_LogoImage_gcRefs[] = {
 	{(uint16_t)offsetof(LogoState_LogoImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LogoState_LogoImage, scale9Grid), 0},
 	{(uint16_t)offsetof(LogoState_LogoImage, _cacheBd), 0},
-	{(uint16_t)offsetof(LogoState_LogoImage, _cacheM), 0},
 	{(uint16_t)offsetof(LogoState_LogoImage, _ct), 0},
 	{(uint16_t)offsetof(LogoState_LogoImage, bitmapData), 0},
 	{(uint16_t)offsetof(LogoState_LogoImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class LogoState_LogoImage_class = {
 	"LogoState_LogoImage", &BitmapAsset_class, (void *(*)(void))LogoState_LogoImage_new,
 	.gvt = &LogoState_LogoImage_gvt,
 	.gcRefs = LogoState_LogoImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 LogoState_LogoImage *LogoState_LogoImage_new(void)

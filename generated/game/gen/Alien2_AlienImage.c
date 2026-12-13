@@ -50,6 +50,7 @@ static const GameVT Alien2_AlienImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Alien2_AlienImage_gcRefs[] = {
 	{(uint16_t)offsetof(Alien2_AlienImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Alien2_AlienImage, scale9Grid), 0},
 	{(uint16_t)offsetof(Alien2_AlienImage, _cacheBd), 0},
-	{(uint16_t)offsetof(Alien2_AlienImage, _cacheM), 0},
 	{(uint16_t)offsetof(Alien2_AlienImage, _ct), 0},
 	{(uint16_t)offsetof(Alien2_AlienImage, bitmapData), 0},
 	{(uint16_t)offsetof(Alien2_AlienImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Alien2_AlienImage_class = {
 	"Alien2_AlienImage", &BitmapAsset_class, (void *(*)(void))Alien2_AlienImage_new,
 	.gvt = &Alien2_AlienImage_gvt,
 	.gcRefs = Alien2_AlienImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Alien2_AlienImage *Alien2_AlienImage_new(void)

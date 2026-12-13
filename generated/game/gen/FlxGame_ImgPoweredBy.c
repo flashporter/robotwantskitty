@@ -50,6 +50,7 @@ static const GameVT FlxGame_ImgPoweredBy_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef FlxGame_ImgPoweredBy_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _cacheM), 0},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _ct), 0},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, bitmapData), 0},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class FlxGame_ImgPoweredBy_class = {
 	"FlxGame_ImgPoweredBy", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgPoweredBy_new,
 	.gvt = &FlxGame_ImgPoweredBy_gvt,
 	.gcRefs = FlxGame_ImgPoweredBy_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 FlxGame_ImgPoweredBy *FlxGame_ImgPoweredBy_new(void)

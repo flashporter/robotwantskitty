@@ -50,6 +50,7 @@ static const GameVT FlxG_ImgDefaultCursor_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef FlxG_ImgDefaultCursor_gcRefs[] = {
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _cacheM), 0},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _ct), 0},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, bitmapData), 0},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class FlxG_ImgDefaultCursor_class = {
 	"FlxG_ImgDefaultCursor", &BitmapAsset_class, (void *(*)(void))FlxG_ImgDefaultCursor_new,
 	.gvt = &FlxG_ImgDefaultCursor_gvt,
 	.gcRefs = FlxG_ImgDefaultCursor_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 FlxG_ImgDefaultCursor *FlxG_ImgDefaultCursor_new(void)

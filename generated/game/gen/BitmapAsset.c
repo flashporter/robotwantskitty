@@ -52,6 +52,7 @@ static const GameVT BitmapAsset_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -128,7 +129,6 @@ static const As3GcRef BitmapAsset_gcRefs[] = {
 	{(uint16_t)offsetof(BitmapAsset, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BitmapAsset, scale9Grid), 0},
 	{(uint16_t)offsetof(BitmapAsset, _cacheBd), 0},
-	{(uint16_t)offsetof(BitmapAsset, _cacheM), 0},
 	{(uint16_t)offsetof(BitmapAsset, _ct), 0},
 	{(uint16_t)offsetof(BitmapAsset, bitmapData), 0},
 	{(uint16_t)offsetof(BitmapAsset, pixelSnapping), 0},
@@ -137,7 +137,7 @@ const As3Class BitmapAsset_class = {
 	"BitmapAsset", &FlexBitmap_class, NULL,
 	.gvt = &BitmapAsset_gvt,
 	.gcRefs = BitmapAsset_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 BitmapAsset *BitmapAsset_new(BitmapData *param1, const char *param2, bool param3)

@@ -50,6 +50,7 @@ static const GameVT Drip_AlienImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Drip_AlienImage_gcRefs[] = {
 	{(uint16_t)offsetof(Drip_AlienImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Drip_AlienImage, scale9Grid), 0},
 	{(uint16_t)offsetof(Drip_AlienImage, _cacheBd), 0},
-	{(uint16_t)offsetof(Drip_AlienImage, _cacheM), 0},
 	{(uint16_t)offsetof(Drip_AlienImage, _ct), 0},
 	{(uint16_t)offsetof(Drip_AlienImage, bitmapData), 0},
 	{(uint16_t)offsetof(Drip_AlienImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Drip_AlienImage_class = {
 	"Drip_AlienImage", &BitmapAsset_class, (void *(*)(void))Drip_AlienImage_new,
 	.gvt = &Drip_AlienImage_gvt,
 	.gcRefs = Drip_AlienImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Drip_AlienImage *Drip_AlienImage_new(void)

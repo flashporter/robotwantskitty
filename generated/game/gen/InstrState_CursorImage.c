@@ -50,6 +50,7 @@ static const GameVT InstrState_CursorImage_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef InstrState_CursorImage_gcRefs[] = {
 	{(uint16_t)offsetof(InstrState_CursorImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(InstrState_CursorImage, scale9Grid), 0},
 	{(uint16_t)offsetof(InstrState_CursorImage, _cacheBd), 0},
-	{(uint16_t)offsetof(InstrState_CursorImage, _cacheM), 0},
 	{(uint16_t)offsetof(InstrState_CursorImage, _ct), 0},
 	{(uint16_t)offsetof(InstrState_CursorImage, bitmapData), 0},
 	{(uint16_t)offsetof(InstrState_CursorImage, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class InstrState_CursorImage_class = {
 	"InstrState_CursorImage", &BitmapAsset_class, (void *(*)(void))InstrState_CursorImage_new,
 	.gvt = &InstrState_CursorImage_gvt,
 	.gcRefs = InstrState_CursorImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 InstrState_CursorImage *InstrState_CursorImage_new(void)

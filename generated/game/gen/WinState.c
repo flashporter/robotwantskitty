@@ -29,6 +29,7 @@ static const GameVT WinState_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -51,7 +52,6 @@ static const As3GcRef WinState_gcRefs[] = {
 	{(uint16_t)offsetof(WinState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(WinState, scale9Grid), 0},
 	{(uint16_t)offsetof(WinState, _cacheBd), 0},
-	{(uint16_t)offsetof(WinState, _cacheM), 0},
 	{(uint16_t)offsetof(WinState, _ct), 0},
 	{(uint16_t)offsetof(WinState, focusRect), 1},
 	{(uint16_t)offsetof(WinState, contextMenu), 1},
@@ -73,7 +73,7 @@ const As3Class WinState_class = {
 	"WinState", &FlxState_class, (void *(*)(void))WinState_new,
 	.gvt = &WinState_gvt,
 	.gcRefs = WinState_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 30,
 };
 
 WinState *WinState_new(void)
