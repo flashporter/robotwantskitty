@@ -19,6 +19,8 @@ static const GameVT FlxKong_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -31,16 +33,43 @@ static const GameVT FlxKong_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlxKong_gcRefs[] = {
+	{(uint16_t)offsetof(FlxKong, _listeners), 1},
+	{(uint16_t)offsetof(FlxKong, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxKong, name), 0},
+	{(uint16_t)offsetof(FlxKong, _mask), 0},
+	{(uint16_t)offsetof(FlxKong, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxKong, _parent), 0},
+	{(uint16_t)offsetof(FlxKong, loadedBy), 0},
+	{(uint16_t)offsetof(FlxKong, blendMode), 0},
+	{(uint16_t)offsetof(FlxKong, filters), 0},
+	{(uint16_t)offsetof(FlxKong, scrollRect), 0},
+	{(uint16_t)offsetof(FlxKong, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxKong, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxKong, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxKong, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxKong, _cacheM), 0},
+	{(uint16_t)offsetof(FlxKong, _ct), 0},
+	{(uint16_t)offsetof(FlxKong, focusRect), 1},
+	{(uint16_t)offsetof(FlxKong, contextMenu), 1},
+	{(uint16_t)offsetof(FlxKong, _children), 0},
+	{(uint16_t)offsetof(FlxKong, hitArea), 0},
+	{(uint16_t)offsetof(FlxKong, soundTransform), 1},
+	{(uint16_t)offsetof(FlxKong, _graphics), 0},
+	{(uint16_t)offsetof(FlxKong, API), 1},
+};
 const As3Class FlxKong_class = {
 	"FlxKong", &Sprite_class, (void *(*)(void))FlxKong_new,
 	.gvt = &FlxKong_gvt,
+	.gcRefs = FlxKong_gcRefs,
+	.gcRefCount = 23,
 };
 
 FlxKong *FlxKong_new(void)
 {
 	if (!FlxKong_inited)
 		FlxKong_static_init();
-	FlxKong *self = as3_alloc_obj(sizeof *self);
+	FlxKong *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxKong_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

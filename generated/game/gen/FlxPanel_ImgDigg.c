@@ -43,6 +43,8 @@ static const GameVT FlxPanel_ImgDigg_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxPanel_ImgDigg_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxPanel_ImgDigg_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, _listeners), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, name), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, _mask), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, _parent), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, blendMode), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, filters), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, _ct), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, pixelSnapping), 0},
+};
 const As3Class FlxPanel_ImgDigg_class = {
 	"FlxPanel_ImgDigg", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgDigg_new,
 	.gvt = &FlxPanel_ImgDigg_gvt,
+	.gcRefs = FlxPanel_ImgDigg_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxPanel_ImgDigg *FlxPanel_ImgDigg_new(void)
 {
 	if (!FlxPanel_ImgDigg_inited)
 		FlxPanel_ImgDigg_static_init();
-	FlxPanel_ImgDigg *self = as3_alloc_obj(sizeof *self);
+	FlxPanel_ImgDigg *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPanel_ImgDigg_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

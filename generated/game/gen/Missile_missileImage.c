@@ -43,6 +43,8 @@ static const GameVT Missile_missileImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Missile_missileImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Missile_missileImage_gcRefs[] = {
+	{(uint16_t)offsetof(Missile_missileImage, _listeners), 1},
+	{(uint16_t)offsetof(Missile_missileImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Missile_missileImage, name), 0},
+	{(uint16_t)offsetof(Missile_missileImage, _mask), 0},
+	{(uint16_t)offsetof(Missile_missileImage, _maskOwner), 0},
+	{(uint16_t)offsetof(Missile_missileImage, _parent), 0},
+	{(uint16_t)offsetof(Missile_missileImage, loadedBy), 0},
+	{(uint16_t)offsetof(Missile_missileImage, blendMode), 0},
+	{(uint16_t)offsetof(Missile_missileImage, filters), 0},
+	{(uint16_t)offsetof(Missile_missileImage, scrollRect), 0},
+	{(uint16_t)offsetof(Missile_missileImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(Missile_missileImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Missile_missileImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Missile_missileImage, _cacheBd), 0},
+	{(uint16_t)offsetof(Missile_missileImage, _cacheM), 0},
+	{(uint16_t)offsetof(Missile_missileImage, _ct), 0},
+	{(uint16_t)offsetof(Missile_missileImage, bitmapData), 0},
+	{(uint16_t)offsetof(Missile_missileImage, pixelSnapping), 0},
+};
 const As3Class Missile_missileImage_class = {
 	"Missile_missileImage", &BitmapAsset_class, (void *(*)(void))Missile_missileImage_new,
 	.gvt = &Missile_missileImage_gvt,
+	.gcRefs = Missile_missileImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 Missile_missileImage *Missile_missileImage_new(void)
 {
 	if (!Missile_missileImage_inited)
 		Missile_missileImage_static_init();
-	Missile_missileImage *self = as3_alloc_obj(sizeof *self);
+	Missile_missileImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Missile_missileImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -12,16 +12,25 @@ static const GameVT Boss_hitSnd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Boss_hitSnd_gcRefs[] = {
+	{(uint16_t)offsetof(Boss_hitSnd, _listeners), 1},
+	{(uint16_t)offsetof(Boss_hitSnd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Boss_hitSnd, _pcm), 0},
+	{(uint16_t)offsetof(Boss_hitSnd, url), 0},
+	{(uint16_t)offsetof(Boss_hitSnd, id3), 1},
+};
 const As3Class Boss_hitSnd_class = {
 	"Boss_hitSnd", &SoundAsset_class, (void *(*)(void))Boss_hitSnd_new,
 	.gvt = &Boss_hitSnd_gvt,
+	.gcRefs = Boss_hitSnd_gcRefs,
+	.gcRefCount = 5,
 };
 
 Boss_hitSnd *Boss_hitSnd_new(void)
 {
 	if (!Boss_hitSnd_inited)
 		Boss_hitSnd_static_init();
-	Boss_hitSnd *self = as3_alloc_obj(sizeof *self);
+	Boss_hitSnd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss_hitSnd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

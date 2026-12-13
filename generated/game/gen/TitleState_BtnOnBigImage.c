@@ -43,6 +43,8 @@ static const GameVT TitleState_BtnOnBigImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT TitleState_BtnOnBigImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef TitleState_BtnOnBigImage_gcRefs[] = {
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _listeners), 1},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, name), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _mask), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _maskOwner), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _parent), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, loadedBy), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, blendMode), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, filters), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, scrollRect), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, scale9Grid), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _cacheBd), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _cacheM), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _ct), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, bitmapData), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, pixelSnapping), 0},
+};
 const As3Class TitleState_BtnOnBigImage_class = {
 	"TitleState_BtnOnBigImage", &BitmapAsset_class, (void *(*)(void))TitleState_BtnOnBigImage_new,
 	.gvt = &TitleState_BtnOnBigImage_gvt,
+	.gcRefs = TitleState_BtnOnBigImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 TitleState_BtnOnBigImage *TitleState_BtnOnBigImage_new(void)
 {
 	if (!TitleState_BtnOnBigImage_inited)
 		TitleState_BtnOnBigImage_static_init();
-	TitleState_BtnOnBigImage *self = as3_alloc_obj(sizeof *self);
+	TitleState_BtnOnBigImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TitleState_BtnOnBigImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -43,6 +43,8 @@ static const GameVT FlxG_ImgDefaultCursor_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxG_ImgDefaultCursor_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxG_ImgDefaultCursor_gcRefs[] = {
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _listeners), 1},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, name), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _mask), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _parent), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, loadedBy), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, blendMode), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, filters), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, scrollRect), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _cacheM), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _ct), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, bitmapData), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, pixelSnapping), 0},
+};
 const As3Class FlxG_ImgDefaultCursor_class = {
 	"FlxG_ImgDefaultCursor", &BitmapAsset_class, (void *(*)(void))FlxG_ImgDefaultCursor_new,
 	.gvt = &FlxG_ImgDefaultCursor_gvt,
+	.gcRefs = FlxG_ImgDefaultCursor_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxG_ImgDefaultCursor *FlxG_ImgDefaultCursor_new(void)
 {
 	if (!FlxG_ImgDefaultCursor_inited)
 		FlxG_ImgDefaultCursor_static_init();
-	FlxG_ImgDefaultCursor *self = as3_alloc_obj(sizeof *self);
+	FlxG_ImgDefaultCursor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxG_ImgDefaultCursor_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -3,13 +3,19 @@
 
 static As3DynSite _dx1; /* a dynamic access's site */
 
+static const As3GcRef Network_gcRefs[] = {
+	{(uint16_t)offsetof(Network, conn), 0},
+	{(uint16_t)offsetof(Network, result), 0},
+};
 const As3Class Network_class = {
 	"Network", NULL, NULL,
+	.gcRefs = Network_gcRefs,
+	.gcRefCount = 2,
 };
 
 Network *Network_new(Any param1)
 {
-	Network *self = as3_alloc_obj(sizeof *self);
+	Network *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Network_class;
 	Network_ctor(self, param1);
 	return self;

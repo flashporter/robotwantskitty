@@ -43,6 +43,8 @@ static const GameVT FlxPause_InstrPic_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxPause_InstrPic_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxPause_InstrPic_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPause_InstrPic, _listeners), 1},
+	{(uint16_t)offsetof(FlxPause_InstrPic, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPause_InstrPic, name), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, _mask), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, _parent), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, blendMode), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, filters), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPause_InstrPic, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPause_InstrPic, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, _ct), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, pixelSnapping), 0},
+};
 const As3Class FlxPause_InstrPic_class = {
 	"FlxPause_InstrPic", &BitmapAsset_class, (void *(*)(void))FlxPause_InstrPic_new,
 	.gvt = &FlxPause_InstrPic_gvt,
+	.gcRefs = FlxPause_InstrPic_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxPause_InstrPic *FlxPause_InstrPic_new(void)
 {
 	if (!FlxPause_InstrPic_inited)
 		FlxPause_InstrPic_static_init();
-	FlxPause_InstrPic *self = as3_alloc_obj(sizeof *self);
+	FlxPause_InstrPic *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPause_InstrPic_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -43,6 +43,8 @@ static const GameVT FlxPanel_ImgStumble_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxPanel_ImgStumble_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxPanel_ImgStumble_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, _listeners), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, name), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, _mask), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, _parent), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, blendMode), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, filters), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, _ct), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, pixelSnapping), 0},
+};
 const As3Class FlxPanel_ImgStumble_class = {
 	"FlxPanel_ImgStumble", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgStumble_new,
 	.gvt = &FlxPanel_ImgStumble_gvt,
+	.gcRefs = FlxPanel_ImgStumble_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxPanel_ImgStumble *FlxPanel_ImgStumble_new(void)
 {
 	if (!FlxPanel_ImgStumble_inited)
 		FlxPanel_ImgStumble_static_init();
-	FlxPanel_ImgStumble *self = as3_alloc_obj(sizeof *self);
+	FlxPanel_ImgStumble *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPanel_ImgStumble_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

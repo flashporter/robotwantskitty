@@ -43,6 +43,8 @@ static const GameVT FlxPanel_ImgDelicious_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxPanel_ImgDelicious_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxPanel_ImgDelicious_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _listeners), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, name), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _mask), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _parent), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, blendMode), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, filters), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _ct), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, pixelSnapping), 0},
+};
 const As3Class FlxPanel_ImgDelicious_class = {
 	"FlxPanel_ImgDelicious", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgDelicious_new,
 	.gvt = &FlxPanel_ImgDelicious_gvt,
+	.gcRefs = FlxPanel_ImgDelicious_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxPanel_ImgDelicious *FlxPanel_ImgDelicious_new(void)
 {
 	if (!FlxPanel_ImgDelicious_inited)
 		FlxPanel_ImgDelicious_static_init();
-	FlxPanel_ImgDelicious *self = as3_alloc_obj(sizeof *self);
+	FlxPanel_ImgDelicious *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPanel_ImgDelicious_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -10,11 +10,13 @@ uint32_t Version_deaths = 0;
 
 const As3Class Version_class = {
 	"Version", NULL, (void *(*)(void))Version_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Version *Version_new(void)
 {
-	Version *self = as3_alloc_obj(sizeof *self);
+	Version *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Version_class;
 	Version_ctor(self);
 	return self;

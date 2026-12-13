@@ -3,11 +3,13 @@
 
 const As3Class FlxMouse_class = {
 	"FlxMouse", NULL, (void *(*)(void))FlxMouse_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FlxMouse *FlxMouse_new(void)
 {
-	FlxMouse *self = as3_alloc_obj(sizeof *self);
+	FlxMouse *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxMouse_class;
 	FlxMouse_ctor(self);
 	return self;

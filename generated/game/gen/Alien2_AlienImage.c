@@ -43,6 +43,8 @@ static const GameVT Alien2_AlienImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Alien2_AlienImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Alien2_AlienImage_gcRefs[] = {
+	{(uint16_t)offsetof(Alien2_AlienImage, _listeners), 1},
+	{(uint16_t)offsetof(Alien2_AlienImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Alien2_AlienImage, name), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, _mask), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, _maskOwner), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, _parent), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, loadedBy), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, blendMode), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, filters), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, scrollRect), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(Alien2_AlienImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Alien2_AlienImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, _cacheBd), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, _cacheM), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, _ct), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, bitmapData), 0},
+	{(uint16_t)offsetof(Alien2_AlienImage, pixelSnapping), 0},
+};
 const As3Class Alien2_AlienImage_class = {
 	"Alien2_AlienImage", &BitmapAsset_class, (void *(*)(void))Alien2_AlienImage_new,
 	.gvt = &Alien2_AlienImage_gvt,
+	.gcRefs = Alien2_AlienImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 Alien2_AlienImage *Alien2_AlienImage_new(void)
 {
 	if (!Alien2_AlienImage_inited)
 		Alien2_AlienImage_static_init();
-	Alien2_AlienImage *self = as3_alloc_obj(sizeof *self);
+	Alien2_AlienImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Alien2_AlienImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

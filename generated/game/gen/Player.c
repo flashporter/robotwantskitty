@@ -29,16 +29,49 @@ static const GameVT Player_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Player_gcRefs[] = {
+	{(uint16_t)offsetof(Player, last), 0},
+	{(uint16_t)offsetof(Player, scrollFactor), 0},
+	{(uint16_t)offsetof(Player, acceleration), 0},
+	{(uint16_t)offsetof(Player, _animations), 0},
+	{(uint16_t)offsetof(Player, _ct), 0},
+	{(uint16_t)offsetof(Player, offset), 0},
+	{(uint16_t)offsetof(Player, _mtx), 0},
+	{(uint16_t)offsetof(Player, _callback), 1},
+	{(uint16_t)offsetof(Player, _curAnim), 0},
+	{(uint16_t)offsetof(Player, drag), 0},
+	{(uint16_t)offsetof(Player, pixels), 0},
+	{(uint16_t)offsetof(Player, scale), 0},
+	{(uint16_t)offsetof(Player, _pixels), 0},
+	{(uint16_t)offsetof(Player, blend), 0},
+	{(uint16_t)offsetof(Player, velocity), 0},
+	{(uint16_t)offsetof(Player, maxVelocity), 0},
+	{(uint16_t)offsetof(Player, _p), 0},
+	{(uint16_t)offsetof(Player, _r), 0},
+	{(uint16_t)offsetof(Player, dieSnd), 0},
+	{(uint16_t)offsetof(Player, missiles), 0},
+	{(uint16_t)offsetof(Player, powers), 0},
+	{(uint16_t)offsetof(Player, jumpSnd), 0},
+	{(uint16_t)offsetof(Player, map), 0},
+	{(uint16_t)offsetof(Player, PlayerImage), 0},
+	{(uint16_t)offsetof(Player, powerupSnd), 0},
+	{(uint16_t)offsetof(Player, bullets), 0},
+	{(uint16_t)offsetof(Player, doorSnd), 0},
+	{(uint16_t)offsetof(Player, rocketSnd), 0},
+	{(uint16_t)offsetof(Player, jet), 0},
+};
 const As3Class Player_class = {
 	"Player", &FlxSprite_class, NULL,
 	.gvt = &Player_gvt,
+	.gcRefs = Player_gcRefs,
+	.gcRefCount = 29,
 };
 
 Player *Player_new(int32_t param1, int32_t param2, FlxTilemap *param3, As3List *param4, As3List *param5)
 {
 	if (!Player_inited)
 		Player_static_init();
-	Player *self = as3_alloc_obj(sizeof *self);
+	Player *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Player_class;
 	self->y = NAN;
 	self->x = NAN;

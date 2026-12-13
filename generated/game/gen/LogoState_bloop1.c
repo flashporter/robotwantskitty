@@ -12,16 +12,25 @@ static const GameVT LogoState_bloop1_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef LogoState_bloop1_gcRefs[] = {
+	{(uint16_t)offsetof(LogoState_bloop1, _listeners), 1},
+	{(uint16_t)offsetof(LogoState_bloop1, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LogoState_bloop1, _pcm), 0},
+	{(uint16_t)offsetof(LogoState_bloop1, url), 0},
+	{(uint16_t)offsetof(LogoState_bloop1, id3), 1},
+};
 const As3Class LogoState_bloop1_class = {
 	"LogoState_bloop1", &SoundAsset_class, (void *(*)(void))LogoState_bloop1_new,
 	.gvt = &LogoState_bloop1_gvt,
+	.gcRefs = LogoState_bloop1_gcRefs,
+	.gcRefCount = 5,
 };
 
 LogoState_bloop1 *LogoState_bloop1_new(void)
 {
 	if (!LogoState_bloop1_inited)
 		LogoState_bloop1_static_init();
-	LogoState_bloop1 *self = as3_alloc_obj(sizeof *self);
+	LogoState_bloop1 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LogoState_bloop1_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

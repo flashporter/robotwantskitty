@@ -43,6 +43,8 @@ static const GameVT FlxPanel_ImgDonate_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxPanel_ImgDonate_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxPanel_ImgDonate_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, _listeners), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, name), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, _mask), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, _parent), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, blendMode), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, filters), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, _ct), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDonate, pixelSnapping), 0},
+};
 const As3Class FlxPanel_ImgDonate_class = {
 	"FlxPanel_ImgDonate", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgDonate_new,
 	.gvt = &FlxPanel_ImgDonate_gvt,
+	.gcRefs = FlxPanel_ImgDonate_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxPanel_ImgDonate *FlxPanel_ImgDonate_new(void)
 {
 	if (!FlxPanel_ImgDonate_inited)
 		FlxPanel_ImgDonate_static_init();
-	FlxPanel_ImgDonate *self = as3_alloc_obj(sizeof *self);
+	FlxPanel_ImgDonate *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPanel_ImgDonate_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

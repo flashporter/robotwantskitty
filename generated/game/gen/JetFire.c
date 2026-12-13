@@ -15,16 +15,40 @@ static const GameVT JetFire_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef JetFire_gcRefs[] = {
+	{(uint16_t)offsetof(JetFire, last), 0},
+	{(uint16_t)offsetof(JetFire, scrollFactor), 0},
+	{(uint16_t)offsetof(JetFire, acceleration), 0},
+	{(uint16_t)offsetof(JetFire, _animations), 0},
+	{(uint16_t)offsetof(JetFire, _ct), 0},
+	{(uint16_t)offsetof(JetFire, offset), 0},
+	{(uint16_t)offsetof(JetFire, _mtx), 0},
+	{(uint16_t)offsetof(JetFire, _callback), 1},
+	{(uint16_t)offsetof(JetFire, _curAnim), 0},
+	{(uint16_t)offsetof(JetFire, drag), 0},
+	{(uint16_t)offsetof(JetFire, pixels), 0},
+	{(uint16_t)offsetof(JetFire, scale), 0},
+	{(uint16_t)offsetof(JetFire, _pixels), 0},
+	{(uint16_t)offsetof(JetFire, blend), 0},
+	{(uint16_t)offsetof(JetFire, velocity), 0},
+	{(uint16_t)offsetof(JetFire, maxVelocity), 0},
+	{(uint16_t)offsetof(JetFire, _p), 0},
+	{(uint16_t)offsetof(JetFire, _r), 0},
+	{(uint16_t)offsetof(JetFire, p), 0},
+	{(uint16_t)offsetof(JetFire, rocketPic), 0},
+};
 const As3Class JetFire_class = {
 	"JetFire", &FlxSprite_class, NULL,
 	.gvt = &JetFire_gvt,
+	.gcRefs = JetFire_gcRefs,
+	.gcRefCount = 20,
 };
 
 JetFire *JetFire_new(Player *param1)
 {
 	if (!JetFire_inited)
 		JetFire_static_init();
-	JetFire *self = as3_alloc_obj(sizeof *self);
+	JetFire *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JetFire_class;
 	self->y = NAN;
 	self->x = NAN;

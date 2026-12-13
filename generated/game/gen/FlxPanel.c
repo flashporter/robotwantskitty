@@ -13,14 +13,41 @@ static const GameVT FlxPanel_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxCore_hitCeiling,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef FlxPanel_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPanel, last), 0},
+	{(uint16_t)offsetof(FlxPanel, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxPanel, _close), 0},
+	{(uint16_t)offsetof(FlxPanel, _digg), 0},
+	{(uint16_t)offsetof(FlxPanel, _gameTitle), 0},
+	{(uint16_t)offsetof(FlxPanel, _payPalID), 0},
+	{(uint16_t)offsetof(FlxPanel, _donate), 0},
+	{(uint16_t)offsetof(FlxPanel, ImgClose), 0},
+	{(uint16_t)offsetof(FlxPanel, _topBar), 0},
+	{(uint16_t)offsetof(FlxPanel, _caption), 0},
+	{(uint16_t)offsetof(FlxPanel, _twitter), 0},
+	{(uint16_t)offsetof(FlxPanel, _delicious), 0},
+	{(uint16_t)offsetof(FlxPanel, _stumble), 0},
+	{(uint16_t)offsetof(FlxPanel, ImgDelicious), 0},
+	{(uint16_t)offsetof(FlxPanel, ImgTwitter), 0},
+	{(uint16_t)offsetof(FlxPanel, _mainBar), 0},
+	{(uint16_t)offsetof(FlxPanel, _gameURL), 0},
+	{(uint16_t)offsetof(FlxPanel, ImgStumble), 0},
+	{(uint16_t)offsetof(FlxPanel, ImgReddit), 0},
+	{(uint16_t)offsetof(FlxPanel, ImgDigg), 0},
+	{(uint16_t)offsetof(FlxPanel, _bottomBar), 0},
+	{(uint16_t)offsetof(FlxPanel, ImgDonate), 0},
+	{(uint16_t)offsetof(FlxPanel, _reddit), 0},
+};
 const As3Class FlxPanel_class = {
 	"FlxPanel", &FlxCore_class, (void *(*)(void))FlxPanel_new,
 	.gvt = &FlxPanel_gvt,
+	.gcRefs = FlxPanel_gcRefs,
+	.gcRefCount = 23,
 };
 
 FlxPanel *FlxPanel_new(void)
 {
-	FlxPanel *self = as3_alloc_obj(sizeof *self);
+	FlxPanel *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPanel_class;
 	self->y = NAN;
 	self->x = NAN;

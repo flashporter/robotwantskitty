@@ -43,6 +43,8 @@ static const GameVT WinState_LogoImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT WinState_LogoImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef WinState_LogoImage_gcRefs[] = {
+	{(uint16_t)offsetof(WinState_LogoImage, _listeners), 1},
+	{(uint16_t)offsetof(WinState_LogoImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(WinState_LogoImage, name), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, _mask), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, _maskOwner), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, _parent), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, loadedBy), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, blendMode), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, filters), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, scrollRect), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(WinState_LogoImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(WinState_LogoImage, scale9Grid), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, _cacheBd), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, _cacheM), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, _ct), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, bitmapData), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, pixelSnapping), 0},
+};
 const As3Class WinState_LogoImage_class = {
 	"WinState_LogoImage", &BitmapAsset_class, (void *(*)(void))WinState_LogoImage_new,
 	.gvt = &WinState_LogoImage_gvt,
+	.gcRefs = WinState_LogoImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 WinState_LogoImage *WinState_LogoImage_new(void)
 {
 	if (!WinState_LogoImage_inited)
 		WinState_LogoImage_static_init();
-	WinState_LogoImage *self = as3_alloc_obj(sizeof *self);
+	WinState_LogoImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &WinState_LogoImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

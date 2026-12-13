@@ -8,11 +8,13 @@ bool Mouse__hidden = false;
 
 const As3Class Mouse_class = {
 	"Mouse", NULL, (void *(*)(void))Mouse_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Mouse *Mouse_new(void)
 {
-	Mouse *self = as3_alloc_obj(sizeof *self);
+	Mouse *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Mouse_class;
 	Mouse_fields((Mouse *)self);
 	Mouse_ctor(self);

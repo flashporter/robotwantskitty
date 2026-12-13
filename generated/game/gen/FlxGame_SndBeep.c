@@ -12,16 +12,25 @@ static const GameVT FlxGame_SndBeep_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlxGame_SndBeep_gcRefs[] = {
+	{(uint16_t)offsetof(FlxGame_SndBeep, _listeners), 1},
+	{(uint16_t)offsetof(FlxGame_SndBeep, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxGame_SndBeep, _pcm), 0},
+	{(uint16_t)offsetof(FlxGame_SndBeep, url), 0},
+	{(uint16_t)offsetof(FlxGame_SndBeep, id3), 1},
+};
 const As3Class FlxGame_SndBeep_class = {
 	"FlxGame_SndBeep", &SoundAsset_class, (void *(*)(void))FlxGame_SndBeep_new,
 	.gvt = &FlxGame_SndBeep_gvt,
+	.gcRefs = FlxGame_SndBeep_gcRefs,
+	.gcRefCount = 5,
 };
 
 FlxGame_SndBeep *FlxGame_SndBeep_new(void)
 {
 	if (!FlxGame_SndBeep_inited)
 		FlxGame_SndBeep_static_init();
-	FlxGame_SndBeep *self = as3_alloc_obj(sizeof *self);
+	FlxGame_SndBeep *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGame_SndBeep_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

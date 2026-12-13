@@ -43,6 +43,8 @@ static const GameVT LogoState_KittyImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT LogoState_KittyImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef LogoState_KittyImage_gcRefs[] = {
+	{(uint16_t)offsetof(LogoState_KittyImage, _listeners), 1},
+	{(uint16_t)offsetof(LogoState_KittyImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LogoState_KittyImage, name), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, _mask), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, _maskOwner), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, _parent), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, loadedBy), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, blendMode), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, filters), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, scrollRect), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(LogoState_KittyImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(LogoState_KittyImage, scale9Grid), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, _cacheBd), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, _cacheM), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, _ct), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, bitmapData), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, pixelSnapping), 0},
+};
 const As3Class LogoState_KittyImage_class = {
 	"LogoState_KittyImage", &BitmapAsset_class, (void *(*)(void))LogoState_KittyImage_new,
 	.gvt = &LogoState_KittyImage_gvt,
+	.gcRefs = LogoState_KittyImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 LogoState_KittyImage *LogoState_KittyImage_new(void)
 {
 	if (!LogoState_KittyImage_inited)
 		LogoState_KittyImage_static_init();
-	LogoState_KittyImage *self = as3_alloc_obj(sizeof *self);
+	LogoState_KittyImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LogoState_KittyImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

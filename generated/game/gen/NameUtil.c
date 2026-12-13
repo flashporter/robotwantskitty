@@ -6,11 +6,13 @@ int32_t NameUtil_counter = 0;
 
 const As3Class NameUtil_class = {
 	"NameUtil", NULL, (void *(*)(void))NameUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 NameUtil *NameUtil_new(void)
 {
-	NameUtil *self = as3_alloc_obj(sizeof *self);
+	NameUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NameUtil_class;
 	NameUtil_ctor(self);
 	return self;

@@ -19,6 +19,8 @@ static const GameVT MyKong_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -31,16 +33,43 @@ static const GameVT MyKong_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef MyKong_gcRefs[] = {
+	{(uint16_t)offsetof(MyKong, _listeners), 1},
+	{(uint16_t)offsetof(MyKong, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MyKong, name), 0},
+	{(uint16_t)offsetof(MyKong, _mask), 0},
+	{(uint16_t)offsetof(MyKong, _maskOwner), 0},
+	{(uint16_t)offsetof(MyKong, _parent), 0},
+	{(uint16_t)offsetof(MyKong, loadedBy), 0},
+	{(uint16_t)offsetof(MyKong, blendMode), 0},
+	{(uint16_t)offsetof(MyKong, filters), 0},
+	{(uint16_t)offsetof(MyKong, scrollRect), 0},
+	{(uint16_t)offsetof(MyKong, opaqueBackground), 1},
+	{(uint16_t)offsetof(MyKong, accessibilityProperties), 1},
+	{(uint16_t)offsetof(MyKong, scale9Grid), 0},
+	{(uint16_t)offsetof(MyKong, _cacheBd), 0},
+	{(uint16_t)offsetof(MyKong, _cacheM), 0},
+	{(uint16_t)offsetof(MyKong, _ct), 0},
+	{(uint16_t)offsetof(MyKong, focusRect), 1},
+	{(uint16_t)offsetof(MyKong, contextMenu), 1},
+	{(uint16_t)offsetof(MyKong, _children), 0},
+	{(uint16_t)offsetof(MyKong, hitArea), 0},
+	{(uint16_t)offsetof(MyKong, soundTransform), 1},
+	{(uint16_t)offsetof(MyKong, _graphics), 0},
+	{(uint16_t)offsetof(MyKong, kongregate), 1},
+};
 const As3Class MyKong_class = {
 	"MyKong", &Sprite_class, (void *(*)(void))MyKong_new,
 	.gvt = &MyKong_gvt,
+	.gcRefs = MyKong_gcRefs,
+	.gcRefCount = 23,
 };
 
 MyKong *MyKong_new(void)
 {
 	if (!MyKong_inited)
 		MyKong_static_init();
-	MyKong *self = as3_alloc_obj(sizeof *self);
+	MyKong *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MyKong_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

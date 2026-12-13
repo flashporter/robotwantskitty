@@ -15,16 +15,39 @@ static const GameVT Kitty_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Kitty_gcRefs[] = {
+	{(uint16_t)offsetof(Kitty, last), 0},
+	{(uint16_t)offsetof(Kitty, scrollFactor), 0},
+	{(uint16_t)offsetof(Kitty, acceleration), 0},
+	{(uint16_t)offsetof(Kitty, _animations), 0},
+	{(uint16_t)offsetof(Kitty, _ct), 0},
+	{(uint16_t)offsetof(Kitty, offset), 0},
+	{(uint16_t)offsetof(Kitty, _mtx), 0},
+	{(uint16_t)offsetof(Kitty, _callback), 1},
+	{(uint16_t)offsetof(Kitty, _curAnim), 0},
+	{(uint16_t)offsetof(Kitty, drag), 0},
+	{(uint16_t)offsetof(Kitty, pixels), 0},
+	{(uint16_t)offsetof(Kitty, scale), 0},
+	{(uint16_t)offsetof(Kitty, _pixels), 0},
+	{(uint16_t)offsetof(Kitty, blend), 0},
+	{(uint16_t)offsetof(Kitty, velocity), 0},
+	{(uint16_t)offsetof(Kitty, maxVelocity), 0},
+	{(uint16_t)offsetof(Kitty, _p), 0},
+	{(uint16_t)offsetof(Kitty, _r), 0},
+	{(uint16_t)offsetof(Kitty, KittyImage), 0},
+};
 const As3Class Kitty_class = {
 	"Kitty", &FlxSprite_class, NULL,
 	.gvt = &Kitty_gvt,
+	.gcRefs = Kitty_gcRefs,
+	.gcRefCount = 19,
 };
 
 Kitty *Kitty_new(int32_t param1, int32_t param2)
 {
 	if (!Kitty_inited)
 		Kitty_static_init();
-	Kitty *self = as3_alloc_obj(sizeof *self);
+	Kitty *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Kitty_class;
 	self->y = NAN;
 	self->x = NAN;

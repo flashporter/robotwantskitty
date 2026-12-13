@@ -43,6 +43,8 @@ static const GameVT WinState_winPic_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT WinState_winPic_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef WinState_winPic_gcRefs[] = {
+	{(uint16_t)offsetof(WinState_winPic, _listeners), 1},
+	{(uint16_t)offsetof(WinState_winPic, _dispatchTarget), 1},
+	{(uint16_t)offsetof(WinState_winPic, name), 0},
+	{(uint16_t)offsetof(WinState_winPic, _mask), 0},
+	{(uint16_t)offsetof(WinState_winPic, _maskOwner), 0},
+	{(uint16_t)offsetof(WinState_winPic, _parent), 0},
+	{(uint16_t)offsetof(WinState_winPic, loadedBy), 0},
+	{(uint16_t)offsetof(WinState_winPic, blendMode), 0},
+	{(uint16_t)offsetof(WinState_winPic, filters), 0},
+	{(uint16_t)offsetof(WinState_winPic, scrollRect), 0},
+	{(uint16_t)offsetof(WinState_winPic, opaqueBackground), 1},
+	{(uint16_t)offsetof(WinState_winPic, accessibilityProperties), 1},
+	{(uint16_t)offsetof(WinState_winPic, scale9Grid), 0},
+	{(uint16_t)offsetof(WinState_winPic, _cacheBd), 0},
+	{(uint16_t)offsetof(WinState_winPic, _cacheM), 0},
+	{(uint16_t)offsetof(WinState_winPic, _ct), 0},
+	{(uint16_t)offsetof(WinState_winPic, bitmapData), 0},
+	{(uint16_t)offsetof(WinState_winPic, pixelSnapping), 0},
+};
 const As3Class WinState_winPic_class = {
 	"WinState_winPic", &BitmapAsset_class, (void *(*)(void))WinState_winPic_new,
 	.gvt = &WinState_winPic_gvt,
+	.gcRefs = WinState_winPic_gcRefs,
+	.gcRefCount = 18,
 };
 
 WinState_winPic *WinState_winPic_new(void)
 {
 	if (!WinState_winPic_inited)
 		WinState_winPic_static_init();
-	WinState_winPic *self = as3_alloc_obj(sizeof *self);
+	WinState_winPic *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &WinState_winPic_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

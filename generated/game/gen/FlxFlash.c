@@ -15,16 +15,39 @@ static const GameVT FlxFlash_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef FlxFlash_gcRefs[] = {
+	{(uint16_t)offsetof(FlxFlash, last), 0},
+	{(uint16_t)offsetof(FlxFlash, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxFlash, acceleration), 0},
+	{(uint16_t)offsetof(FlxFlash, _animations), 0},
+	{(uint16_t)offsetof(FlxFlash, _ct), 0},
+	{(uint16_t)offsetof(FlxFlash, offset), 0},
+	{(uint16_t)offsetof(FlxFlash, _mtx), 0},
+	{(uint16_t)offsetof(FlxFlash, _callback), 1},
+	{(uint16_t)offsetof(FlxFlash, _curAnim), 0},
+	{(uint16_t)offsetof(FlxFlash, drag), 0},
+	{(uint16_t)offsetof(FlxFlash, pixels), 0},
+	{(uint16_t)offsetof(FlxFlash, scale), 0},
+	{(uint16_t)offsetof(FlxFlash, _pixels), 0},
+	{(uint16_t)offsetof(FlxFlash, blend), 0},
+	{(uint16_t)offsetof(FlxFlash, velocity), 0},
+	{(uint16_t)offsetof(FlxFlash, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxFlash, _p), 0},
+	{(uint16_t)offsetof(FlxFlash, _r), 0},
+	{(uint16_t)offsetof(FlxFlash, _complete), 1},
+};
 const As3Class FlxFlash_class = {
 	"FlxFlash", &FlxSprite_class, (void *(*)(void))FlxFlash_new,
 	.gvt = &FlxFlash_gvt,
+	.gcRefs = FlxFlash_gcRefs,
+	.gcRefCount = 19,
 };
 
 FlxFlash *FlxFlash_new(void)
 {
 	if (!FlxFlash_inited)
 		FlxFlash_static_init();
-	FlxFlash *self = as3_alloc_obj(sizeof *self);
+	FlxFlash *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxFlash_class;
 	self->y = NAN;
 	self->x = NAN;

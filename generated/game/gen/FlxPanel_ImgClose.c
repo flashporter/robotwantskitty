@@ -43,6 +43,8 @@ static const GameVT FlxPanel_ImgClose_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxPanel_ImgClose_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxPanel_ImgClose_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPanel_ImgClose, _listeners), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, name), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, _mask), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, _parent), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, blendMode), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, filters), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, _ct), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, pixelSnapping), 0},
+};
 const As3Class FlxPanel_ImgClose_class = {
 	"FlxPanel_ImgClose", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgClose_new,
 	.gvt = &FlxPanel_ImgClose_gvt,
+	.gcRefs = FlxPanel_ImgClose_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxPanel_ImgClose *FlxPanel_ImgClose_new(void)
 {
 	if (!FlxPanel_ImgClose_inited)
 		FlxPanel_ImgClose_static_init();
-	FlxPanel_ImgClose *self = as3_alloc_obj(sizeof *self);
+	FlxPanel_ImgClose *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPanel_ImgClose_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

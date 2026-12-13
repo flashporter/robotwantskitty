@@ -12,16 +12,25 @@ static const GameVT Drip_hitSnd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Drip_hitSnd_gcRefs[] = {
+	{(uint16_t)offsetof(Drip_hitSnd, _listeners), 1},
+	{(uint16_t)offsetof(Drip_hitSnd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Drip_hitSnd, _pcm), 0},
+	{(uint16_t)offsetof(Drip_hitSnd, url), 0},
+	{(uint16_t)offsetof(Drip_hitSnd, id3), 1},
+};
 const As3Class Drip_hitSnd_class = {
 	"Drip_hitSnd", &SoundAsset_class, (void *(*)(void))Drip_hitSnd_new,
 	.gvt = &Drip_hitSnd_gvt,
+	.gcRefs = Drip_hitSnd_gcRefs,
+	.gcRefCount = 5,
 };
 
 Drip_hitSnd *Drip_hitSnd_new(void)
 {
 	if (!Drip_hitSnd_inited)
 		Drip_hitSnd_static_init();
-	Drip_hitSnd *self = as3_alloc_obj(sizeof *self);
+	Drip_hitSnd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Drip_hitSnd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

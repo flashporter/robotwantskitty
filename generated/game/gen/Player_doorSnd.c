@@ -12,16 +12,25 @@ static const GameVT Player_doorSnd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Player_doorSnd_gcRefs[] = {
+	{(uint16_t)offsetof(Player_doorSnd, _listeners), 1},
+	{(uint16_t)offsetof(Player_doorSnd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Player_doorSnd, _pcm), 0},
+	{(uint16_t)offsetof(Player_doorSnd, url), 0},
+	{(uint16_t)offsetof(Player_doorSnd, id3), 1},
+};
 const As3Class Player_doorSnd_class = {
 	"Player_doorSnd", &SoundAsset_class, (void *(*)(void))Player_doorSnd_new,
 	.gvt = &Player_doorSnd_gvt,
+	.gcRefs = Player_doorSnd_gcRefs,
+	.gcRefCount = 5,
 };
 
 Player_doorSnd *Player_doorSnd_new(void)
 {
 	if (!Player_doorSnd_inited)
 		Player_doorSnd_static_init();
-	Player_doorSnd *self = as3_alloc_obj(sizeof *self);
+	Player_doorSnd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Player_doorSnd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

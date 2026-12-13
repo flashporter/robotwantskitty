@@ -43,6 +43,8 @@ static const GameVT Kitty_KittyImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Kitty_KittyImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Kitty_KittyImage_gcRefs[] = {
+	{(uint16_t)offsetof(Kitty_KittyImage, _listeners), 1},
+	{(uint16_t)offsetof(Kitty_KittyImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Kitty_KittyImage, name), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, _mask), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, _maskOwner), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, _parent), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, loadedBy), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, blendMode), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, filters), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, scrollRect), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(Kitty_KittyImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Kitty_KittyImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, _cacheBd), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, _cacheM), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, _ct), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, bitmapData), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, pixelSnapping), 0},
+};
 const As3Class Kitty_KittyImage_class = {
 	"Kitty_KittyImage", &BitmapAsset_class, (void *(*)(void))Kitty_KittyImage_new,
 	.gvt = &Kitty_KittyImage_gvt,
+	.gcRefs = Kitty_KittyImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 Kitty_KittyImage *Kitty_KittyImage_new(void)
 {
 	if (!Kitty_KittyImage_inited)
 		Kitty_KittyImage_static_init();
-	Kitty_KittyImage *self = as3_alloc_obj(sizeof *self);
+	Kitty_KittyImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Kitty_KittyImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

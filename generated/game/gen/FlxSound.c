@@ -13,14 +13,24 @@ static const GameVT FlxSound_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxCore_hitCeiling,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef FlxSound_gcRefs[] = {
+	{(uint16_t)offsetof(FlxSound, last), 0},
+	{(uint16_t)offsetof(FlxSound, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxSound, _channel), 0},
+	{(uint16_t)offsetof(FlxSound, _sound), 0},
+	{(uint16_t)offsetof(FlxSound, _transform), 0},
+	{(uint16_t)offsetof(FlxSound, _core), 0},
+};
 const As3Class FlxSound_class = {
 	"FlxSound", &FlxCore_class, (void *(*)(void))FlxSound_new,
 	.gvt = &FlxSound_gvt,
+	.gcRefs = FlxSound_gcRefs,
+	.gcRefCount = 6,
 };
 
 FlxSound *FlxSound_new(void)
 {
-	FlxSound *self = as3_alloc_obj(sizeof *self);
+	FlxSound *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxSound_class;
 	self->y = NAN;
 	self->x = NAN;

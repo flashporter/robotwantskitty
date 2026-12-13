@@ -16,14 +16,23 @@ static const GameVT FlxEmitter_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxCore_hitCeiling,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef FlxEmitter_gcRefs[] = {
+	{(uint16_t)offsetof(FlxEmitter, last), 0},
+	{(uint16_t)offsetof(FlxEmitter, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxEmitter, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxEmitter, _sprites), 0},
+	{(uint16_t)offsetof(FlxEmitter, minVelocity), 0},
+};
 const As3Class FlxEmitter_class = {
 	"FlxEmitter", &FlxCore_class, NULL,
 	.gvt = &FlxEmitter_gvt,
+	.gcRefs = FlxEmitter_gcRefs,
+	.gcRefCount = 5,
 };
 
 FlxEmitter *FlxEmitter_new(Number param1, Number param2, uint32_t param3, uint32_t param4, As3List *param5, Number param6, Number param7, Number param8, Number param9, Number param10, Number param11, Number param12, Number param13, Number param14, const void *param15, uint32_t param16, bool param17, FlxLayer *param18)
 {
-	FlxEmitter *self = as3_alloc_obj(sizeof *self);
+	FlxEmitter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxEmitter_class;
 	self->y = NAN;
 	self->x = NAN;

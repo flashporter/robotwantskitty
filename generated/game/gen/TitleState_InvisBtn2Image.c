@@ -43,6 +43,8 @@ static const GameVT TitleState_InvisBtn2Image_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT TitleState_InvisBtn2Image_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef TitleState_InvisBtn2Image_gcRefs[] = {
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _listeners), 1},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _dispatchTarget), 1},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, name), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _mask), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _maskOwner), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _parent), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, loadedBy), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, blendMode), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, filters), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, scrollRect), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, opaqueBackground), 1},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, accessibilityProperties), 1},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, scale9Grid), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _cacheBd), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _cacheM), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _ct), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, bitmapData), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, pixelSnapping), 0},
+};
 const As3Class TitleState_InvisBtn2Image_class = {
 	"TitleState_InvisBtn2Image", &BitmapAsset_class, (void *(*)(void))TitleState_InvisBtn2Image_new,
 	.gvt = &TitleState_InvisBtn2Image_gvt,
+	.gcRefs = TitleState_InvisBtn2Image_gcRefs,
+	.gcRefCount = 18,
 };
 
 TitleState_InvisBtn2Image *TitleState_InvisBtn2Image_new(void)
 {
 	if (!TitleState_InvisBtn2Image_inited)
 		TitleState_InvisBtn2Image_static_init();
-	TitleState_InvisBtn2Image *self = as3_alloc_obj(sizeof *self);
+	TitleState_InvisBtn2Image *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TitleState_InvisBtn2Image_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

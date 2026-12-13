@@ -43,6 +43,8 @@ static const GameVT InstrState_CursorImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT InstrState_CursorImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef InstrState_CursorImage_gcRefs[] = {
+	{(uint16_t)offsetof(InstrState_CursorImage, _listeners), 1},
+	{(uint16_t)offsetof(InstrState_CursorImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(InstrState_CursorImage, name), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, _mask), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, _maskOwner), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, _parent), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, loadedBy), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, blendMode), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, filters), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, scrollRect), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(InstrState_CursorImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(InstrState_CursorImage, scale9Grid), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, _cacheBd), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, _cacheM), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, _ct), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, bitmapData), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, pixelSnapping), 0},
+};
 const As3Class InstrState_CursorImage_class = {
 	"InstrState_CursorImage", &BitmapAsset_class, (void *(*)(void))InstrState_CursorImage_new,
 	.gvt = &InstrState_CursorImage_gvt,
+	.gcRefs = InstrState_CursorImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 InstrState_CursorImage *InstrState_CursorImage_new(void)
 {
 	if (!InstrState_CursorImage_inited)
 		InstrState_CursorImage_static_init();
-	InstrState_CursorImage *self = as3_alloc_obj(sizeof *self);
+	InstrState_CursorImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &InstrState_CursorImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

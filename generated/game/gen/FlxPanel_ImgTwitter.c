@@ -43,6 +43,8 @@ static const GameVT FlxPanel_ImgTwitter_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxPanel_ImgTwitter_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxPanel_ImgTwitter_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _listeners), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, name), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _mask), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _parent), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, blendMode), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, filters), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _ct), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, pixelSnapping), 0},
+};
 const As3Class FlxPanel_ImgTwitter_class = {
 	"FlxPanel_ImgTwitter", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgTwitter_new,
 	.gvt = &FlxPanel_ImgTwitter_gvt,
+	.gcRefs = FlxPanel_ImgTwitter_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxPanel_ImgTwitter *FlxPanel_ImgTwitter_new(void)
 {
 	if (!FlxPanel_ImgTwitter_inited)
 		FlxPanel_ImgTwitter_static_init();
-	FlxPanel_ImgTwitter *self = as3_alloc_obj(sizeof *self);
+	FlxPanel_ImgTwitter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPanel_ImgTwitter_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

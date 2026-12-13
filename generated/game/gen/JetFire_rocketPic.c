@@ -43,6 +43,8 @@ static const GameVT JetFire_rocketPic_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT JetFire_rocketPic_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef JetFire_rocketPic_gcRefs[] = {
+	{(uint16_t)offsetof(JetFire_rocketPic, _listeners), 1},
+	{(uint16_t)offsetof(JetFire_rocketPic, _dispatchTarget), 1},
+	{(uint16_t)offsetof(JetFire_rocketPic, name), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, _mask), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, _maskOwner), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, _parent), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, loadedBy), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, blendMode), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, filters), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, scrollRect), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, opaqueBackground), 1},
+	{(uint16_t)offsetof(JetFire_rocketPic, accessibilityProperties), 1},
+	{(uint16_t)offsetof(JetFire_rocketPic, scale9Grid), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, _cacheBd), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, _cacheM), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, _ct), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, bitmapData), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, pixelSnapping), 0},
+};
 const As3Class JetFire_rocketPic_class = {
 	"JetFire_rocketPic", &BitmapAsset_class, (void *(*)(void))JetFire_rocketPic_new,
 	.gvt = &JetFire_rocketPic_gvt,
+	.gcRefs = JetFire_rocketPic_gcRefs,
+	.gcRefCount = 18,
 };
 
 JetFire_rocketPic *JetFire_rocketPic_new(void)
 {
 	if (!JetFire_rocketPic_inited)
 		JetFire_rocketPic_static_init();
-	JetFire_rocketPic *self = as3_alloc_obj(sizeof *self);
+	JetFire_rocketPic *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JetFire_rocketPic_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

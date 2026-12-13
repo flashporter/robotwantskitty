@@ -18,16 +18,44 @@ static const GameVT Alien_gvt = {
 	.FlxSprite_hurt = (void *)Alien_hurt,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Alien_gcRefs[] = {
+	{(uint16_t)offsetof(Alien, last), 0},
+	{(uint16_t)offsetof(Alien, scrollFactor), 0},
+	{(uint16_t)offsetof(Alien, acceleration), 0},
+	{(uint16_t)offsetof(Alien, _animations), 0},
+	{(uint16_t)offsetof(Alien, _ct), 0},
+	{(uint16_t)offsetof(Alien, offset), 0},
+	{(uint16_t)offsetof(Alien, _mtx), 0},
+	{(uint16_t)offsetof(Alien, _callback), 1},
+	{(uint16_t)offsetof(Alien, _curAnim), 0},
+	{(uint16_t)offsetof(Alien, drag), 0},
+	{(uint16_t)offsetof(Alien, pixels), 0},
+	{(uint16_t)offsetof(Alien, scale), 0},
+	{(uint16_t)offsetof(Alien, _pixels), 0},
+	{(uint16_t)offsetof(Alien, blend), 0},
+	{(uint16_t)offsetof(Alien, velocity), 0},
+	{(uint16_t)offsetof(Alien, maxVelocity), 0},
+	{(uint16_t)offsetof(Alien, _p), 0},
+	{(uint16_t)offsetof(Alien, _r), 0},
+	{(uint16_t)offsetof(Alien, BlastImage), 0},
+	{(uint16_t)offsetof(Alien, dieSnd), 0},
+	{(uint16_t)offsetof(Alien, boom), 0},
+	{(uint16_t)offsetof(Alien, AlienImage), 0},
+	{(uint16_t)offsetof(Alien, hitSnd), 0},
+	{(uint16_t)offsetof(Alien, map), 0},
+};
 const As3Class Alien_class = {
 	"Alien", &FlxSprite_class, NULL,
 	.gvt = &Alien_gvt,
+	.gcRefs = Alien_gcRefs,
+	.gcRefCount = 24,
 };
 
 Alien *Alien_new(int32_t param1, int32_t param2, As3List *param3)
 {
 	if (!Alien_inited)
 		Alien_static_init();
-	Alien *self = as3_alloc_obj(sizeof *self);
+	Alien *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Alien_class;
 	self->y = NAN;
 	self->x = NAN;

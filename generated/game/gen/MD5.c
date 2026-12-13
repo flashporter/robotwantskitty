@@ -5,11 +5,13 @@ const char *MD5_hex_chr = "0123456789abcdef";
 
 const As3Class MD5_class = {
 	"MD5", NULL, (void *(*)(void))MD5_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MD5 *MD5_new(void)
 {
-	MD5 *self = as3_alloc_obj(sizeof *self);
+	MD5 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MD5_class;
 	MD5_ctor(self);
 	return self;

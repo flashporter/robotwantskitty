@@ -1,13 +1,20 @@
 /* flash/accessibility/AccessibilityProperties.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef AccessibilityProperties_gcRefs[] = {
+	{(uint16_t)offsetof(AccessibilityProperties, name), 0},
+	{(uint16_t)offsetof(AccessibilityProperties, description), 0},
+	{(uint16_t)offsetof(AccessibilityProperties, shortcut), 0},
+};
 const As3Class AccessibilityProperties_class = {
 	"AccessibilityProperties", NULL, (void *(*)(void))AccessibilityProperties_new,
+	.gcRefs = AccessibilityProperties_gcRefs,
+	.gcRefCount = 3,
 };
 
 AccessibilityProperties *AccessibilityProperties_new(void)
 {
-	AccessibilityProperties *self = as3_alloc_obj(sizeof *self);
+	AccessibilityProperties *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AccessibilityProperties_class;
 	AccessibilityProperties_fields((AccessibilityProperties *)self);
 	AccessibilityProperties_ctor(self);

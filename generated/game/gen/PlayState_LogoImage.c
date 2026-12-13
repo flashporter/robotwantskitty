@@ -43,6 +43,8 @@ static const GameVT PlayState_LogoImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT PlayState_LogoImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef PlayState_LogoImage_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_LogoImage, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_LogoImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_LogoImage, name), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, _mask), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, _parent), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, blendMode), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, filters), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState_LogoImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState_LogoImage, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, _ct), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, bitmapData), 0},
+	{(uint16_t)offsetof(PlayState_LogoImage, pixelSnapping), 0},
+};
 const As3Class PlayState_LogoImage_class = {
 	"PlayState_LogoImage", &BitmapAsset_class, (void *(*)(void))PlayState_LogoImage_new,
 	.gvt = &PlayState_LogoImage_gvt,
+	.gcRefs = PlayState_LogoImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 PlayState_LogoImage *PlayState_LogoImage_new(void)
 {
 	if (!PlayState_LogoImage_inited)
 		PlayState_LogoImage_static_init();
-	PlayState_LogoImage *self = as3_alloc_obj(sizeof *self);
+	PlayState_LogoImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_LogoImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

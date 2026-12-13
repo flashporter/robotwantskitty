@@ -22,6 +22,8 @@ static const GameVT WinState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -34,16 +36,51 @@ static const GameVT WinState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef WinState_gcRefs[] = {
+	{(uint16_t)offsetof(WinState, _listeners), 1},
+	{(uint16_t)offsetof(WinState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(WinState, name), 0},
+	{(uint16_t)offsetof(WinState, _mask), 0},
+	{(uint16_t)offsetof(WinState, _maskOwner), 0},
+	{(uint16_t)offsetof(WinState, _parent), 0},
+	{(uint16_t)offsetof(WinState, loadedBy), 0},
+	{(uint16_t)offsetof(WinState, blendMode), 0},
+	{(uint16_t)offsetof(WinState, filters), 0},
+	{(uint16_t)offsetof(WinState, scrollRect), 0},
+	{(uint16_t)offsetof(WinState, opaqueBackground), 1},
+	{(uint16_t)offsetof(WinState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(WinState, scale9Grid), 0},
+	{(uint16_t)offsetof(WinState, _cacheBd), 0},
+	{(uint16_t)offsetof(WinState, _cacheM), 0},
+	{(uint16_t)offsetof(WinState, _ct), 0},
+	{(uint16_t)offsetof(WinState, focusRect), 1},
+	{(uint16_t)offsetof(WinState, contextMenu), 1},
+	{(uint16_t)offsetof(WinState, _children), 0},
+	{(uint16_t)offsetof(WinState, hitArea), 0},
+	{(uint16_t)offsetof(WinState, soundTransform), 1},
+	{(uint16_t)offsetof(WinState, _graphics), 0},
+	{(uint16_t)offsetof(WinState, _layer), 0},
+	{(uint16_t)offsetof(WinState, logoBitmap), 0},
+	{(uint16_t)offsetof(WinState, pic), 0},
+	{(uint16_t)offsetof(WinState, winSnd), 0},
+	{(uint16_t)offsetof(WinState, network), 0},
+	{(uint16_t)offsetof(WinState, LogoImage), 0},
+	{(uint16_t)offsetof(WinState, paramObj), 1},
+	{(uint16_t)offsetof(WinState, winPic), 0},
+	{(uint16_t)offsetof(WinState, txt), 0},
+};
 const As3Class WinState_class = {
 	"WinState", &FlxState_class, (void *(*)(void))WinState_new,
 	.gvt = &WinState_gvt,
+	.gcRefs = WinState_gcRefs,
+	.gcRefCount = 31,
 };
 
 WinState *WinState_new(void)
 {
 	if (!WinState_inited)
 		WinState_static_init();
-	WinState *self = as3_alloc_obj(sizeof *self);
+	WinState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &WinState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -12,16 +12,25 @@ static const GameVT Alien_dieSnd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Alien_dieSnd_gcRefs[] = {
+	{(uint16_t)offsetof(Alien_dieSnd, _listeners), 1},
+	{(uint16_t)offsetof(Alien_dieSnd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Alien_dieSnd, _pcm), 0},
+	{(uint16_t)offsetof(Alien_dieSnd, url), 0},
+	{(uint16_t)offsetof(Alien_dieSnd, id3), 1},
+};
 const As3Class Alien_dieSnd_class = {
 	"Alien_dieSnd", &SoundAsset_class, (void *(*)(void))Alien_dieSnd_new,
 	.gvt = &Alien_dieSnd_gvt,
+	.gcRefs = Alien_dieSnd_gcRefs,
+	.gcRefCount = 5,
 };
 
 Alien_dieSnd *Alien_dieSnd_new(void)
 {
 	if (!Alien_dieSnd_inited)
 		Alien_dieSnd_static_init();
-	Alien_dieSnd *self = as3_alloc_obj(sizeof *self);
+	Alien_dieSnd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Alien_dieSnd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

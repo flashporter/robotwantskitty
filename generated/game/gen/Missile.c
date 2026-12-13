@@ -15,16 +15,42 @@ static const GameVT Missile_gvt = {
 	.FlxSprite_hurt = (void *)Missile_hurt,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Missile_gcRefs[] = {
+	{(uint16_t)offsetof(Missile, last), 0},
+	{(uint16_t)offsetof(Missile, scrollFactor), 0},
+	{(uint16_t)offsetof(Missile, acceleration), 0},
+	{(uint16_t)offsetof(Missile, _animations), 0},
+	{(uint16_t)offsetof(Missile, _ct), 0},
+	{(uint16_t)offsetof(Missile, offset), 0},
+	{(uint16_t)offsetof(Missile, _mtx), 0},
+	{(uint16_t)offsetof(Missile, _callback), 1},
+	{(uint16_t)offsetof(Missile, _curAnim), 0},
+	{(uint16_t)offsetof(Missile, drag), 0},
+	{(uint16_t)offsetof(Missile, pixels), 0},
+	{(uint16_t)offsetof(Missile, scale), 0},
+	{(uint16_t)offsetof(Missile, _pixels), 0},
+	{(uint16_t)offsetof(Missile, blend), 0},
+	{(uint16_t)offsetof(Missile, velocity), 0},
+	{(uint16_t)offsetof(Missile, maxVelocity), 0},
+	{(uint16_t)offsetof(Missile, _p), 0},
+	{(uint16_t)offsetof(Missile, _r), 0},
+	{(uint16_t)offsetof(Missile, shootSnd), 0},
+	{(uint16_t)offsetof(Missile, missileImage), 0},
+	{(uint16_t)offsetof(Missile, hitSnd), 0},
+	{(uint16_t)offsetof(Missile, map), 0},
+};
 const As3Class Missile_class = {
 	"Missile", &FlxSprite_class, NULL,
 	.gvt = &Missile_gvt,
+	.gcRefs = Missile_gcRefs,
+	.gcRefCount = 22,
 };
 
 Missile *Missile_new(FlxTilemap *param1)
 {
 	if (!Missile_inited)
 		Missile_static_init();
-	Missile *self = as3_alloc_obj(sizeof *self);
+	Missile *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Missile_class;
 	self->y = NAN;
 	self->x = NAN;

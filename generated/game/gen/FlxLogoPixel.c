@@ -18,6 +18,8 @@ static const GameVT FlxLogoPixel_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -30,16 +32,43 @@ static const GameVT FlxLogoPixel_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlxLogoPixel_gcRefs[] = {
+	{(uint16_t)offsetof(FlxLogoPixel, _listeners), 1},
+	{(uint16_t)offsetof(FlxLogoPixel, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxLogoPixel, name), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, _mask), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, _parent), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, loadedBy), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, blendMode), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, filters), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, scrollRect), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxLogoPixel, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxLogoPixel, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, _cacheM), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, _ct), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, focusRect), 1},
+	{(uint16_t)offsetof(FlxLogoPixel, contextMenu), 1},
+	{(uint16_t)offsetof(FlxLogoPixel, _children), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, hitArea), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, soundTransform), 1},
+	{(uint16_t)offsetof(FlxLogoPixel, _graphics), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, _layers), 0},
+};
 const As3Class FlxLogoPixel_class = {
 	"FlxLogoPixel", &Sprite_class, NULL,
 	.gvt = &FlxLogoPixel_gvt,
+	.gcRefs = FlxLogoPixel_gcRefs,
+	.gcRefCount = 23,
 };
 
 FlxLogoPixel *FlxLogoPixel_new(int32_t param1, int32_t param2, uint32_t param3, uint32_t param4, uint32_t param5)
 {
 	if (!FlxLogoPixel_inited)
 		FlxLogoPixel_static_init();
-	FlxLogoPixel *self = as3_alloc_obj(sizeof *self);
+	FlxLogoPixel *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxLogoPixel_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

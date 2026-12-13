@@ -12,16 +12,25 @@ static const GameVT Player_powerupSnd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Player_powerupSnd_gcRefs[] = {
+	{(uint16_t)offsetof(Player_powerupSnd, _listeners), 1},
+	{(uint16_t)offsetof(Player_powerupSnd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Player_powerupSnd, _pcm), 0},
+	{(uint16_t)offsetof(Player_powerupSnd, url), 0},
+	{(uint16_t)offsetof(Player_powerupSnd, id3), 1},
+};
 const As3Class Player_powerupSnd_class = {
 	"Player_powerupSnd", &SoundAsset_class, (void *(*)(void))Player_powerupSnd_new,
 	.gvt = &Player_powerupSnd_gvt,
+	.gcRefs = Player_powerupSnd_gcRefs,
+	.gcRefCount = 5,
 };
 
 Player_powerupSnd *Player_powerupSnd_new(void)
 {
 	if (!Player_powerupSnd_inited)
 		Player_powerupSnd_static_init();
-	Player_powerupSnd *self = as3_alloc_obj(sizeof *self);
+	Player_powerupSnd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Player_powerupSnd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

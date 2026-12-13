@@ -23,13 +23,19 @@ static As3DynSite _dx19; /* a dynamic access's site */
 static As3DynSite _dx20; /* a dynamic access's site */
 static As3DynSite _dx21; /* a dynamic access's site */
 
+static const As3GcRef FlxKeyboard_gcRefs[] = {
+	{(uint16_t)offsetof(FlxKeyboard, _lookup), 1},
+	{(uint16_t)offsetof(FlxKeyboard, _map), 0},
+};
 const As3Class FlxKeyboard_class = {
 	"FlxKeyboard", NULL, (void *(*)(void))FlxKeyboard_new,
+	.gcRefs = FlxKeyboard_gcRefs,
+	.gcRefCount = 2,
 };
 
 FlxKeyboard *FlxKeyboard_new(void)
 {
-	FlxKeyboard *self = as3_alloc_obj(sizeof *self);
+	FlxKeyboard *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxKeyboard_class;
 	self->_t = 256;
 	AS3_STORE_WB_ANY(self->_lookup, ANY_NULL);

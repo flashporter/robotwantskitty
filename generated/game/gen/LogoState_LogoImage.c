@@ -43,6 +43,8 @@ static const GameVT LogoState_LogoImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT LogoState_LogoImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef LogoState_LogoImage_gcRefs[] = {
+	{(uint16_t)offsetof(LogoState_LogoImage, _listeners), 1},
+	{(uint16_t)offsetof(LogoState_LogoImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LogoState_LogoImage, name), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, _mask), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, _maskOwner), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, _parent), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, loadedBy), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, blendMode), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, filters), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, scrollRect), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(LogoState_LogoImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(LogoState_LogoImage, scale9Grid), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, _cacheBd), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, _cacheM), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, _ct), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, bitmapData), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, pixelSnapping), 0},
+};
 const As3Class LogoState_LogoImage_class = {
 	"LogoState_LogoImage", &BitmapAsset_class, (void *(*)(void))LogoState_LogoImage_new,
 	.gvt = &LogoState_LogoImage_gvt,
+	.gcRefs = LogoState_LogoImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 LogoState_LogoImage *LogoState_LogoImage_new(void)
 {
 	if (!LogoState_LogoImage_inited)
 		LogoState_LogoImage_static_init();
-	LogoState_LogoImage *self = as3_alloc_obj(sizeof *self);
+	LogoState_LogoImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LogoState_LogoImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

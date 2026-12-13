@@ -15,6 +15,8 @@ static const GameVT PlayState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -27,16 +29,63 @@ static const GameVT PlayState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef PlayState_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState, _listeners), 1},
+	{(uint16_t)offsetof(PlayState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState, name), 0},
+	{(uint16_t)offsetof(PlayState, _mask), 0},
+	{(uint16_t)offsetof(PlayState, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState, _parent), 0},
+	{(uint16_t)offsetof(PlayState, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState, blendMode), 0},
+	{(uint16_t)offsetof(PlayState, filters), 0},
+	{(uint16_t)offsetof(PlayState, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState, _ct), 0},
+	{(uint16_t)offsetof(PlayState, focusRect), 1},
+	{(uint16_t)offsetof(PlayState, contextMenu), 1},
+	{(uint16_t)offsetof(PlayState, _children), 0},
+	{(uint16_t)offsetof(PlayState, hitArea), 0},
+	{(uint16_t)offsetof(PlayState, soundTransform), 1},
+	{(uint16_t)offsetof(PlayState, _graphics), 0},
+	{(uint16_t)offsetof(PlayState, _layer), 0},
+	{(uint16_t)offsetof(PlayState, song1Snd), 0},
+	{(uint16_t)offsetof(PlayState, bombs), 0},
+	{(uint16_t)offsetof(PlayState, missiles), 0},
+	{(uint16_t)offsetof(PlayState, mapData), 0},
+	{(uint16_t)offsetof(PlayState, helpTxt2), 0},
+	{(uint16_t)offsetof(PlayState, enemies), 0},
+	{(uint16_t)offsetof(PlayState, bullets), 0},
+	{(uint16_t)offsetof(PlayState, logoBitmap), 0},
+	{(uint16_t)offsetof(PlayState, song3Snd), 0},
+	{(uint16_t)offsetof(PlayState, tileMap), 0},
+	{(uint16_t)offsetof(PlayState, LogoImage), 0},
+	{(uint16_t)offsetof(PlayState, kitty), 0},
+	{(uint16_t)offsetof(PlayState, player), 0},
+	{(uint16_t)offsetof(PlayState, timeTxt), 0},
+	{(uint16_t)offsetof(PlayState, helpTxt), 0},
+	{(uint16_t)offsetof(PlayState, song2Snd), 0},
+	{(uint16_t)offsetof(PlayState, backMap), 0},
+	{(uint16_t)offsetof(PlayState, acidList), 0},
+	{(uint16_t)offsetof(PlayState, TilesImage), 0},
+	{(uint16_t)offsetof(PlayState, songs), 0},
+};
 const As3Class PlayState_class = {
 	"PlayState", &FlxState_class, (void *(*)(void))PlayState_new,
 	.gvt = &PlayState_gvt,
+	.gcRefs = PlayState_gcRefs,
+	.gcRefCount = 43,
 };
 
 PlayState *PlayState_new(void)
 {
 	if (!PlayState_inited)
 		PlayState_static_init();
-	PlayState *self = as3_alloc_obj(sizeof *self);
+	PlayState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

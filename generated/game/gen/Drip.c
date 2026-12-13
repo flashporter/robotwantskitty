@@ -18,16 +18,46 @@ static const GameVT Drip_gvt = {
 	.FlxSprite_hurt = (void *)Drip_hurt,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Drip_gcRefs[] = {
+	{(uint16_t)offsetof(Drip, last), 0},
+	{(uint16_t)offsetof(Drip, scrollFactor), 0},
+	{(uint16_t)offsetof(Drip, acceleration), 0},
+	{(uint16_t)offsetof(Drip, _animations), 0},
+	{(uint16_t)offsetof(Drip, _ct), 0},
+	{(uint16_t)offsetof(Drip, offset), 0},
+	{(uint16_t)offsetof(Drip, _mtx), 0},
+	{(uint16_t)offsetof(Drip, _callback), 1},
+	{(uint16_t)offsetof(Drip, _curAnim), 0},
+	{(uint16_t)offsetof(Drip, drag), 0},
+	{(uint16_t)offsetof(Drip, pixels), 0},
+	{(uint16_t)offsetof(Drip, scale), 0},
+	{(uint16_t)offsetof(Drip, _pixels), 0},
+	{(uint16_t)offsetof(Drip, blend), 0},
+	{(uint16_t)offsetof(Drip, velocity), 0},
+	{(uint16_t)offsetof(Drip, maxVelocity), 0},
+	{(uint16_t)offsetof(Drip, _p), 0},
+	{(uint16_t)offsetof(Drip, _r), 0},
+	{(uint16_t)offsetof(Drip, player), 0},
+	{(uint16_t)offsetof(Drip, BlastImage), 0},
+	{(uint16_t)offsetof(Drip, dieSnd), 0},
+	{(uint16_t)offsetof(Drip, boom), 0},
+	{(uint16_t)offsetof(Drip, bombs), 0},
+	{(uint16_t)offsetof(Drip, AlienImage), 0},
+	{(uint16_t)offsetof(Drip, map), 0},
+	{(uint16_t)offsetof(Drip, hitSnd), 0},
+};
 const As3Class Drip_class = {
 	"Drip", &FlxSprite_class, NULL,
 	.gvt = &Drip_gvt,
+	.gcRefs = Drip_gcRefs,
+	.gcRefCount = 26,
 };
 
 Drip *Drip_new(int32_t param1, int32_t param2, As3List *param3, As3List *param4, Player *param5)
 {
 	if (!Drip_inited)
 		Drip_static_init();
-	Drip *self = as3_alloc_obj(sizeof *self);
+	Drip *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Drip_class;
 	self->y = NAN;
 	self->x = NAN;

@@ -15,6 +15,8 @@ static const GameVT LogoState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -27,16 +29,62 @@ static const GameVT LogoState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef LogoState_gcRefs[] = {
+	{(uint16_t)offsetof(LogoState, _listeners), 1},
+	{(uint16_t)offsetof(LogoState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LogoState, name), 0},
+	{(uint16_t)offsetof(LogoState, _mask), 0},
+	{(uint16_t)offsetof(LogoState, _maskOwner), 0},
+	{(uint16_t)offsetof(LogoState, _parent), 0},
+	{(uint16_t)offsetof(LogoState, loadedBy), 0},
+	{(uint16_t)offsetof(LogoState, blendMode), 0},
+	{(uint16_t)offsetof(LogoState, filters), 0},
+	{(uint16_t)offsetof(LogoState, scrollRect), 0},
+	{(uint16_t)offsetof(LogoState, opaqueBackground), 1},
+	{(uint16_t)offsetof(LogoState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(LogoState, scale9Grid), 0},
+	{(uint16_t)offsetof(LogoState, _cacheBd), 0},
+	{(uint16_t)offsetof(LogoState, _cacheM), 0},
+	{(uint16_t)offsetof(LogoState, _ct), 0},
+	{(uint16_t)offsetof(LogoState, focusRect), 1},
+	{(uint16_t)offsetof(LogoState, contextMenu), 1},
+	{(uint16_t)offsetof(LogoState, _children), 0},
+	{(uint16_t)offsetof(LogoState, hitArea), 0},
+	{(uint16_t)offsetof(LogoState, soundTransform), 1},
+	{(uint16_t)offsetof(LogoState, _graphics), 0},
+	{(uint16_t)offsetof(LogoState, _layer), 0},
+	{(uint16_t)offsetof(LogoState, bloop), 0},
+	{(uint16_t)offsetof(LogoState, insBtn), 0},
+	{(uint16_t)offsetof(LogoState, logoBitmap), 0},
+	{(uint16_t)offsetof(LogoState, stBtn), 0},
+	{(uint16_t)offsetof(LogoState, tileMap), 0},
+	{(uint16_t)offsetof(LogoState, LogoImage), 0},
+	{(uint16_t)offsetof(LogoState, kitty), 0},
+	{(uint16_t)offsetof(LogoState, title), 0},
+	{(uint16_t)offsetof(LogoState, PlayerImage), 0},
+	{(uint16_t)offsetof(LogoState, texts), 0},
+	{(uint16_t)offsetof(LogoState, KittyImage), 0},
+	{(uint16_t)offsetof(LogoState, robot), 0},
+	{(uint16_t)offsetof(LogoState, bloop1), 0},
+	{(uint16_t)offsetof(LogoState, bloop2), 0},
+	{(uint16_t)offsetof(LogoState, bloop3), 0},
+	{(uint16_t)offsetof(LogoState, bloop4), 0},
+	{(uint16_t)offsetof(LogoState, bloop5), 0},
+	{(uint16_t)offsetof(LogoState, bloop6), 0},
+	{(uint16_t)offsetof(LogoState, TilesImage), 0},
+};
 const As3Class LogoState_class = {
 	"LogoState", &FlxState_class, (void *(*)(void))LogoState_new,
 	.gvt = &LogoState_gvt,
+	.gcRefs = LogoState_gcRefs,
+	.gcRefCount = 42,
 };
 
 LogoState *LogoState_new(void)
 {
 	if (!LogoState_inited)
 		LogoState_static_init();
-	LogoState *self = as3_alloc_obj(sizeof *self);
+	LogoState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LogoState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

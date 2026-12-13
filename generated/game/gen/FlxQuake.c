@@ -3,11 +3,13 @@
 
 const As3Class FlxQuake_class = {
 	"FlxQuake", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FlxQuake *FlxQuake_new(uint32_t param1)
 {
-	FlxQuake *self = as3_alloc_obj(sizeof *self);
+	FlxQuake *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxQuake_class;
 	self->_length = NAN;
 	self->_timer = NAN;

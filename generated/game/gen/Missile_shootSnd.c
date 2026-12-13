@@ -12,16 +12,25 @@ static const GameVT Missile_shootSnd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Missile_shootSnd_gcRefs[] = {
+	{(uint16_t)offsetof(Missile_shootSnd, _listeners), 1},
+	{(uint16_t)offsetof(Missile_shootSnd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Missile_shootSnd, _pcm), 0},
+	{(uint16_t)offsetof(Missile_shootSnd, url), 0},
+	{(uint16_t)offsetof(Missile_shootSnd, id3), 1},
+};
 const As3Class Missile_shootSnd_class = {
 	"Missile_shootSnd", &SoundAsset_class, (void *(*)(void))Missile_shootSnd_new,
 	.gvt = &Missile_shootSnd_gvt,
+	.gcRefs = Missile_shootSnd_gcRefs,
+	.gcRefCount = 5,
 };
 
 Missile_shootSnd *Missile_shootSnd_new(void)
 {
 	if (!Missile_shootSnd_inited)
 		Missile_shootSnd_static_init();
-	Missile_shootSnd *self = as3_alloc_obj(sizeof *self);
+	Missile_shootSnd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Missile_shootSnd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

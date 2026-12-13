@@ -15,16 +15,41 @@ static const GameVT Bomb_gvt = {
 	.FlxSprite_hurt = (void *)Bomb_hurt,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Bomb_gcRefs[] = {
+	{(uint16_t)offsetof(Bomb, last), 0},
+	{(uint16_t)offsetof(Bomb, scrollFactor), 0},
+	{(uint16_t)offsetof(Bomb, acceleration), 0},
+	{(uint16_t)offsetof(Bomb, _animations), 0},
+	{(uint16_t)offsetof(Bomb, _ct), 0},
+	{(uint16_t)offsetof(Bomb, offset), 0},
+	{(uint16_t)offsetof(Bomb, _mtx), 0},
+	{(uint16_t)offsetof(Bomb, _callback), 1},
+	{(uint16_t)offsetof(Bomb, _curAnim), 0},
+	{(uint16_t)offsetof(Bomb, drag), 0},
+	{(uint16_t)offsetof(Bomb, pixels), 0},
+	{(uint16_t)offsetof(Bomb, scale), 0},
+	{(uint16_t)offsetof(Bomb, _pixels), 0},
+	{(uint16_t)offsetof(Bomb, blend), 0},
+	{(uint16_t)offsetof(Bomb, velocity), 0},
+	{(uint16_t)offsetof(Bomb, maxVelocity), 0},
+	{(uint16_t)offsetof(Bomb, _p), 0},
+	{(uint16_t)offsetof(Bomb, _r), 0},
+	{(uint16_t)offsetof(Bomb, LaserImage), 0},
+	{(uint16_t)offsetof(Bomb, shootSnd), 0},
+	{(uint16_t)offsetof(Bomb, hitSnd), 0},
+};
 const As3Class Bomb_class = {
 	"Bomb", &FlxSprite_class, (void *(*)(void))Bomb_new,
 	.gvt = &Bomb_gvt,
+	.gcRefs = Bomb_gcRefs,
+	.gcRefCount = 21,
 };
 
 Bomb *Bomb_new(void)
 {
 	if (!Bomb_inited)
 		Bomb_static_init();
-	Bomb *self = as3_alloc_obj(sizeof *self);
+	Bomb *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bomb_class;
 	self->y = NAN;
 	self->x = NAN;

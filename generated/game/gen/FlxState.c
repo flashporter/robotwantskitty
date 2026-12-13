@@ -15,6 +15,8 @@ static const GameVT FlxState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -27,16 +29,43 @@ static const GameVT FlxState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlxState_gcRefs[] = {
+	{(uint16_t)offsetof(FlxState, _listeners), 1},
+	{(uint16_t)offsetof(FlxState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxState, name), 0},
+	{(uint16_t)offsetof(FlxState, _mask), 0},
+	{(uint16_t)offsetof(FlxState, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxState, _parent), 0},
+	{(uint16_t)offsetof(FlxState, loadedBy), 0},
+	{(uint16_t)offsetof(FlxState, blendMode), 0},
+	{(uint16_t)offsetof(FlxState, filters), 0},
+	{(uint16_t)offsetof(FlxState, scrollRect), 0},
+	{(uint16_t)offsetof(FlxState, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxState, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxState, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxState, _cacheM), 0},
+	{(uint16_t)offsetof(FlxState, _ct), 0},
+	{(uint16_t)offsetof(FlxState, focusRect), 1},
+	{(uint16_t)offsetof(FlxState, contextMenu), 1},
+	{(uint16_t)offsetof(FlxState, _children), 0},
+	{(uint16_t)offsetof(FlxState, hitArea), 0},
+	{(uint16_t)offsetof(FlxState, soundTransform), 1},
+	{(uint16_t)offsetof(FlxState, _graphics), 0},
+	{(uint16_t)offsetof(FlxState, _layer), 0},
+};
 const As3Class FlxState_class = {
 	"FlxState", &Sprite_class, (void *(*)(void))FlxState_new,
 	.gvt = &FlxState_gvt,
+	.gcRefs = FlxState_gcRefs,
+	.gcRefCount = 23,
 };
 
 FlxState *FlxState_new(void)
 {
 	if (!FlxState_inited)
 		FlxState_static_init();
-	FlxState *self = as3_alloc_obj(sizeof *self);
+	FlxState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

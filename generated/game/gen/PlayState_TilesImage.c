@@ -43,6 +43,8 @@ static const GameVT PlayState_TilesImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT PlayState_TilesImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef PlayState_TilesImage_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_TilesImage, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_TilesImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_TilesImage, name), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, _mask), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, _parent), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, blendMode), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, filters), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState_TilesImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState_TilesImage, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, _ct), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, bitmapData), 0},
+	{(uint16_t)offsetof(PlayState_TilesImage, pixelSnapping), 0},
+};
 const As3Class PlayState_TilesImage_class = {
 	"PlayState_TilesImage", &BitmapAsset_class, (void *(*)(void))PlayState_TilesImage_new,
 	.gvt = &PlayState_TilesImage_gvt,
+	.gcRefs = PlayState_TilesImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 PlayState_TilesImage *PlayState_TilesImage_new(void)
 {
 	if (!PlayState_TilesImage_inited)
 		PlayState_TilesImage_static_init();
-	PlayState_TilesImage *self = as3_alloc_obj(sizeof *self);
+	PlayState_TilesImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_TilesImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

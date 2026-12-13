@@ -16,6 +16,8 @@ static const GameVT FlexBitmap_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -28,16 +30,38 @@ static const GameVT FlexBitmap_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlexBitmap_gcRefs[] = {
+	{(uint16_t)offsetof(FlexBitmap, _listeners), 1},
+	{(uint16_t)offsetof(FlexBitmap, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlexBitmap, name), 0},
+	{(uint16_t)offsetof(FlexBitmap, _mask), 0},
+	{(uint16_t)offsetof(FlexBitmap, _maskOwner), 0},
+	{(uint16_t)offsetof(FlexBitmap, _parent), 0},
+	{(uint16_t)offsetof(FlexBitmap, loadedBy), 0},
+	{(uint16_t)offsetof(FlexBitmap, blendMode), 0},
+	{(uint16_t)offsetof(FlexBitmap, filters), 0},
+	{(uint16_t)offsetof(FlexBitmap, scrollRect), 0},
+	{(uint16_t)offsetof(FlexBitmap, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlexBitmap, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlexBitmap, scale9Grid), 0},
+	{(uint16_t)offsetof(FlexBitmap, _cacheBd), 0},
+	{(uint16_t)offsetof(FlexBitmap, _cacheM), 0},
+	{(uint16_t)offsetof(FlexBitmap, _ct), 0},
+	{(uint16_t)offsetof(FlexBitmap, bitmapData), 0},
+	{(uint16_t)offsetof(FlexBitmap, pixelSnapping), 0},
+};
 const As3Class FlexBitmap_class = {
 	"FlexBitmap", &Bitmap_class, NULL,
 	.gvt = &FlexBitmap_gvt,
+	.gcRefs = FlexBitmap_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlexBitmap *FlexBitmap_new(BitmapData *param1, const char *param2, bool param3)
 {
 	if (!FlexBitmap_inited)
 		FlexBitmap_static_init();
-	FlexBitmap *self = as3_alloc_obj(sizeof *self);
+	FlexBitmap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlexBitmap_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

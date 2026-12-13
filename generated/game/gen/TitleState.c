@@ -17,6 +17,8 @@ static const GameVT TitleState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -29,16 +31,77 @@ static const GameVT TitleState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef TitleState_gcRefs[] = {
+	{(uint16_t)offsetof(TitleState, _listeners), 1},
+	{(uint16_t)offsetof(TitleState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(TitleState, name), 0},
+	{(uint16_t)offsetof(TitleState, _mask), 0},
+	{(uint16_t)offsetof(TitleState, _maskOwner), 0},
+	{(uint16_t)offsetof(TitleState, _parent), 0},
+	{(uint16_t)offsetof(TitleState, loadedBy), 0},
+	{(uint16_t)offsetof(TitleState, blendMode), 0},
+	{(uint16_t)offsetof(TitleState, filters), 0},
+	{(uint16_t)offsetof(TitleState, scrollRect), 0},
+	{(uint16_t)offsetof(TitleState, opaqueBackground), 1},
+	{(uint16_t)offsetof(TitleState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(TitleState, scale9Grid), 0},
+	{(uint16_t)offsetof(TitleState, _cacheBd), 0},
+	{(uint16_t)offsetof(TitleState, _cacheM), 0},
+	{(uint16_t)offsetof(TitleState, _ct), 0},
+	{(uint16_t)offsetof(TitleState, focusRect), 1},
+	{(uint16_t)offsetof(TitleState, contextMenu), 1},
+	{(uint16_t)offsetof(TitleState, _children), 0},
+	{(uint16_t)offsetof(TitleState, hitArea), 0},
+	{(uint16_t)offsetof(TitleState, soundTransform), 1},
+	{(uint16_t)offsetof(TitleState, _graphics), 0},
+	{(uint16_t)offsetof(TitleState, _layer), 0},
+	{(uint16_t)offsetof(TitleState, TitleImage), 0},
+	{(uint16_t)offsetof(TitleState, CursorImage), 0},
+	{(uint16_t)offsetof(TitleState, BtnOffImage), 0},
+	{(uint16_t)offsetof(TitleState, btn_off), 0},
+	{(uint16_t)offsetof(TitleState, titleSong), 0},
+	{(uint16_t)offsetof(TitleState, insBtn), 0},
+	{(uint16_t)offsetof(TitleState, BtnOnBigImage), 0},
+	{(uint16_t)offsetof(TitleState, btn_onbig), 0},
+	{(uint16_t)offsetof(TitleState, btn_on), 0},
+	{(uint16_t)offsetof(TitleState, moreText), 0},
+	{(uint16_t)offsetof(TitleState, InvisBtn2Image), 0},
+	{(uint16_t)offsetof(TitleState, btn_off2), 0},
+	{(uint16_t)offsetof(TitleState, InvisBtnImage), 0},
+	{(uint16_t)offsetof(TitleState, btn2Txt), 0},
+	{(uint16_t)offsetof(TitleState, stBtn), 0},
+	{(uint16_t)offsetof(TitleState, copyText), 0},
+	{(uint16_t)offsetof(TitleState, tileMap), 0},
+	{(uint16_t)offsetof(TitleState, moreGamesBtn), 0},
+	{(uint16_t)offsetof(TitleState, hamumuBtn), 0},
+	{(uint16_t)offsetof(TitleState, btn_on2), 0},
+	{(uint16_t)offsetof(TitleState, title), 0},
+	{(uint16_t)offsetof(TitleState, PlayerImage), 0},
+	{(uint16_t)offsetof(TitleState, KittyImage), 0},
+	{(uint16_t)offsetof(TitleState, petterBtn), 0},
+	{(uint16_t)offsetof(TitleState, kitty), 0},
+	{(uint16_t)offsetof(TitleState, BtnOnImage), 0},
+	{(uint16_t)offsetof(TitleState, robot), 0},
+	{(uint16_t)offsetof(TitleState, BtnOffBigImage), 0},
+	{(uint16_t)offsetof(TitleState, petterText), 0},
+	{(uint16_t)offsetof(TitleState, btn1Txt), 0},
+	{(uint16_t)offsetof(TitleState, TilesImage), 0},
+	{(uint16_t)offsetof(TitleState, btn_invis1), 0},
+	{(uint16_t)offsetof(TitleState, btn_invis2), 0},
+	{(uint16_t)offsetof(TitleState, btn_offbig), 0},
+};
 const As3Class TitleState_class = {
 	"TitleState", &FlxState_class, (void *(*)(void))TitleState_new,
 	.gvt = &TitleState_gvt,
+	.gcRefs = TitleState_gcRefs,
+	.gcRefCount = 57,
 };
 
 TitleState *TitleState_new(void)
 {
 	if (!TitleState_inited)
 		TitleState_static_init();
-	TitleState *self = as3_alloc_obj(sizeof *self);
+	TitleState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TitleState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

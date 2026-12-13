@@ -43,6 +43,8 @@ static const GameVT InstrState_BtnOffImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT InstrState_BtnOffImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef InstrState_BtnOffImage_gcRefs[] = {
+	{(uint16_t)offsetof(InstrState_BtnOffImage, _listeners), 1},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, name), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, _mask), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, _maskOwner), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, _parent), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, loadedBy), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, blendMode), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, filters), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, scrollRect), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, scale9Grid), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, _cacheBd), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, _cacheM), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, _ct), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, bitmapData), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, pixelSnapping), 0},
+};
 const As3Class InstrState_BtnOffImage_class = {
 	"InstrState_BtnOffImage", &BitmapAsset_class, (void *(*)(void))InstrState_BtnOffImage_new,
 	.gvt = &InstrState_BtnOffImage_gvt,
+	.gcRefs = InstrState_BtnOffImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 InstrState_BtnOffImage *InstrState_BtnOffImage_new(void)
 {
 	if (!InstrState_BtnOffImage_inited)
 		InstrState_BtnOffImage_static_init();
-	InstrState_BtnOffImage *self = as3_alloc_obj(sizeof *self);
+	InstrState_BtnOffImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &InstrState_BtnOffImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -15,6 +15,8 @@ static const GameVT InstrState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -27,16 +29,52 @@ static const GameVT InstrState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef InstrState_gcRefs[] = {
+	{(uint16_t)offsetof(InstrState, _listeners), 1},
+	{(uint16_t)offsetof(InstrState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(InstrState, name), 0},
+	{(uint16_t)offsetof(InstrState, _mask), 0},
+	{(uint16_t)offsetof(InstrState, _maskOwner), 0},
+	{(uint16_t)offsetof(InstrState, _parent), 0},
+	{(uint16_t)offsetof(InstrState, loadedBy), 0},
+	{(uint16_t)offsetof(InstrState, blendMode), 0},
+	{(uint16_t)offsetof(InstrState, filters), 0},
+	{(uint16_t)offsetof(InstrState, scrollRect), 0},
+	{(uint16_t)offsetof(InstrState, opaqueBackground), 1},
+	{(uint16_t)offsetof(InstrState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(InstrState, scale9Grid), 0},
+	{(uint16_t)offsetof(InstrState, _cacheBd), 0},
+	{(uint16_t)offsetof(InstrState, _cacheM), 0},
+	{(uint16_t)offsetof(InstrState, _ct), 0},
+	{(uint16_t)offsetof(InstrState, focusRect), 1},
+	{(uint16_t)offsetof(InstrState, contextMenu), 1},
+	{(uint16_t)offsetof(InstrState, _children), 0},
+	{(uint16_t)offsetof(InstrState, hitArea), 0},
+	{(uint16_t)offsetof(InstrState, soundTransform), 1},
+	{(uint16_t)offsetof(InstrState, _graphics), 0},
+	{(uint16_t)offsetof(InstrState, _layer), 0},
+	{(uint16_t)offsetof(InstrState, BtnOnImage), 0},
+	{(uint16_t)offsetof(InstrState, btn_on), 0},
+	{(uint16_t)offsetof(InstrState, btn), 0},
+	{(uint16_t)offsetof(InstrState, CursorImage), 0},
+	{(uint16_t)offsetof(InstrState, BtnOffImage), 0},
+	{(uint16_t)offsetof(InstrState, btnText), 0},
+	{(uint16_t)offsetof(InstrState, btn_off), 0},
+	{(uint16_t)offsetof(InstrState, TilesImage), 0},
+	{(uint16_t)offsetof(InstrState, map), 0},
+};
 const As3Class InstrState_class = {
 	"InstrState", &FlxState_class, (void *(*)(void))InstrState_new,
 	.gvt = &InstrState_gvt,
+	.gcRefs = InstrState_gcRefs,
+	.gcRefCount = 32,
 };
 
 InstrState *InstrState_new(void)
 {
 	if (!InstrState_inited)
 		InstrState_static_init();
-	InstrState *self = as3_alloc_obj(sizeof *self);
+	InstrState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &InstrState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

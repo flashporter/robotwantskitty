@@ -12,16 +12,25 @@ static const GameVT Laser_hitSnd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Laser_hitSnd_gcRefs[] = {
+	{(uint16_t)offsetof(Laser_hitSnd, _listeners), 1},
+	{(uint16_t)offsetof(Laser_hitSnd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Laser_hitSnd, _pcm), 0},
+	{(uint16_t)offsetof(Laser_hitSnd, url), 0},
+	{(uint16_t)offsetof(Laser_hitSnd, id3), 1},
+};
 const As3Class Laser_hitSnd_class = {
 	"Laser_hitSnd", &SoundAsset_class, (void *(*)(void))Laser_hitSnd_new,
 	.gvt = &Laser_hitSnd_gvt,
+	.gcRefs = Laser_hitSnd_gcRefs,
+	.gcRefCount = 5,
 };
 
 Laser_hitSnd *Laser_hitSnd_new(void)
 {
 	if (!Laser_hitSnd_inited)
 		Laser_hitSnd_static_init();
-	Laser_hitSnd *self = as3_alloc_obj(sizeof *self);
+	Laser_hitSnd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Laser_hitSnd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

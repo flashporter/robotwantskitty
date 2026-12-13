@@ -16,6 +16,8 @@ static const GameVT Xplor_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -28,16 +30,66 @@ static const GameVT Xplor_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Xplor_gcRefs[] = {
+	{(uint16_t)offsetof(Xplor, _listeners), 1},
+	{(uint16_t)offsetof(Xplor, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Xplor, name), 0},
+	{(uint16_t)offsetof(Xplor, _mask), 0},
+	{(uint16_t)offsetof(Xplor, _maskOwner), 0},
+	{(uint16_t)offsetof(Xplor, _parent), 0},
+	{(uint16_t)offsetof(Xplor, loadedBy), 0},
+	{(uint16_t)offsetof(Xplor, blendMode), 0},
+	{(uint16_t)offsetof(Xplor, filters), 0},
+	{(uint16_t)offsetof(Xplor, scrollRect), 0},
+	{(uint16_t)offsetof(Xplor, opaqueBackground), 1},
+	{(uint16_t)offsetof(Xplor, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Xplor, scale9Grid), 0},
+	{(uint16_t)offsetof(Xplor, _cacheBd), 0},
+	{(uint16_t)offsetof(Xplor, _cacheM), 0},
+	{(uint16_t)offsetof(Xplor, _ct), 0},
+	{(uint16_t)offsetof(Xplor, focusRect), 1},
+	{(uint16_t)offsetof(Xplor, contextMenu), 1},
+	{(uint16_t)offsetof(Xplor, _children), 0},
+	{(uint16_t)offsetof(Xplor, hitArea), 0},
+	{(uint16_t)offsetof(Xplor, soundTransform), 1},
+	{(uint16_t)offsetof(Xplor, _graphics), 0},
+	{(uint16_t)offsetof(Xplor, _flash), 0},
+	{(uint16_t)offsetof(Xplor, _bmpFront), 0},
+	{(uint16_t)offsetof(Xplor, SndFlixel), 0},
+	{(uint16_t)offsetof(Xplor, _panel), 0},
+	{(uint16_t)offsetof(Xplor, SndBeep), 0},
+	{(uint16_t)offsetof(Xplor, _console), 0},
+	{(uint16_t)offsetof(Xplor, _curState), 0},
+	{(uint16_t)offsetof(Xplor, _logoFade), 0},
+	{(uint16_t)offsetof(Xplor, _soundTrayBars), 0},
+	{(uint16_t)offsetof(Xplor, _iState), 0},
+	{(uint16_t)offsetof(Xplor, junk), 0},
+	{(uint16_t)offsetof(Xplor, _helpStrings), 0},
+	{(uint16_t)offsetof(Xplor, _bmpBack), 0},
+	{(uint16_t)offsetof(Xplor, _quake), 0},
+	{(uint16_t)offsetof(Xplor, _buffer), 0},
+	{(uint16_t)offsetof(Xplor, _f), 0},
+	{(uint16_t)offsetof(Xplor, _fSound), 0},
+	{(uint16_t)offsetof(Xplor, _poweredBy), 0},
+	{(uint16_t)offsetof(Xplor, _soundTray), 0},
+	{(uint16_t)offsetof(Xplor, _frame), 0},
+	{(uint16_t)offsetof(Xplor, _fade), 0},
+	{(uint16_t)offsetof(Xplor, _cursor), 0},
+	{(uint16_t)offsetof(Xplor, ImgPoweredBy), 0},
+	{(uint16_t)offsetof(Xplor, _pausePopup), 0},
+};
 const As3Class Xplor_class = {
 	"Xplor", &FlxGame_class, (void *(*)(void))Xplor_new,
 	.gvt = &Xplor_gvt,
+	.gcRefs = Xplor_gcRefs,
+	.gcRefCount = 46,
 };
 
 Xplor *Xplor_new(void)
 {
 	if (!Xplor_inited)
 		Xplor_static_init();
-	Xplor *self = as3_alloc_obj(sizeof *self);
+	Xplor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Xplor_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -12,16 +12,25 @@ static const GameVT PlayState_song3Snd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef PlayState_song3Snd_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_song3Snd, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_song3Snd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_song3Snd, _pcm), 0},
+	{(uint16_t)offsetof(PlayState_song3Snd, url), 0},
+	{(uint16_t)offsetof(PlayState_song3Snd, id3), 1},
+};
 const As3Class PlayState_song3Snd_class = {
 	"PlayState_song3Snd", &SoundAsset_class, (void *(*)(void))PlayState_song3Snd_new,
 	.gvt = &PlayState_song3Snd_gvt,
+	.gcRefs = PlayState_song3Snd_gcRefs,
+	.gcRefCount = 5,
 };
 
 PlayState_song3Snd *PlayState_song3Snd_new(void)
 {
 	if (!PlayState_song3Snd_inited)
 		PlayState_song3Snd_static_init();
-	PlayState_song3Snd *self = as3_alloc_obj(sizeof *self);
+	PlayState_song3Snd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_song3Snd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

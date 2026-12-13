@@ -43,6 +43,8 @@ static const GameVT Bomb_LaserImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Bomb_LaserImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Bomb_LaserImage_gcRefs[] = {
+	{(uint16_t)offsetof(Bomb_LaserImage, _listeners), 1},
+	{(uint16_t)offsetof(Bomb_LaserImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Bomb_LaserImage, name), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, _mask), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, _maskOwner), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, _parent), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, loadedBy), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, blendMode), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, filters), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, scrollRect), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(Bomb_LaserImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Bomb_LaserImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, _cacheBd), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, _cacheM), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, _ct), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, bitmapData), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, pixelSnapping), 0},
+};
 const As3Class Bomb_LaserImage_class = {
 	"Bomb_LaserImage", &BitmapAsset_class, (void *(*)(void))Bomb_LaserImage_new,
 	.gvt = &Bomb_LaserImage_gvt,
+	.gcRefs = Bomb_LaserImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 Bomb_LaserImage *Bomb_LaserImage_new(void)
 {
 	if (!Bomb_LaserImage_inited)
 		Bomb_LaserImage_static_init();
-	Bomb_LaserImage *self = as3_alloc_obj(sizeof *self);
+	Bomb_LaserImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bomb_LaserImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

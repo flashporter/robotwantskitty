@@ -14,6 +14,8 @@ static const GameVT FlxConsole_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,47 @@ static const GameVT FlxConsole_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlxConsole_gcRefs[] = {
+	{(uint16_t)offsetof(FlxConsole, _listeners), 1},
+	{(uint16_t)offsetof(FlxConsole, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxConsole, name), 0},
+	{(uint16_t)offsetof(FlxConsole, _mask), 0},
+	{(uint16_t)offsetof(FlxConsole, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxConsole, _parent), 0},
+	{(uint16_t)offsetof(FlxConsole, loadedBy), 0},
+	{(uint16_t)offsetof(FlxConsole, blendMode), 0},
+	{(uint16_t)offsetof(FlxConsole, filters), 0},
+	{(uint16_t)offsetof(FlxConsole, scrollRect), 0},
+	{(uint16_t)offsetof(FlxConsole, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxConsole, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxConsole, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxConsole, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxConsole, _cacheM), 0},
+	{(uint16_t)offsetof(FlxConsole, _ct), 0},
+	{(uint16_t)offsetof(FlxConsole, focusRect), 1},
+	{(uint16_t)offsetof(FlxConsole, contextMenu), 1},
+	{(uint16_t)offsetof(FlxConsole, _children), 0},
+	{(uint16_t)offsetof(FlxConsole, hitArea), 0},
+	{(uint16_t)offsetof(FlxConsole, soundTransform), 1},
+	{(uint16_t)offsetof(FlxConsole, _graphics), 0},
+	{(uint16_t)offsetof(FlxConsole, _lines), 0},
+	{(uint16_t)offsetof(FlxConsole, _text), 0},
+	{(uint16_t)offsetof(FlxConsole, _console), 0},
+	{(uint16_t)offsetof(FlxConsole, _fps), 0},
+	{(uint16_t)offsetof(FlxConsole, _fpsDisplay), 0},
+};
 const As3Class FlxConsole_class = {
 	"FlxConsole", &Sprite_class, NULL,
 	.gvt = &FlxConsole_gvt,
+	.gcRefs = FlxConsole_gcRefs,
+	.gcRefCount = 27,
 };
 
 FlxConsole *FlxConsole_new(uint32_t param1, uint32_t param2, uint32_t param3)
 {
 	if (!FlxConsole_inited)
 		FlxConsole_static_init();
-	FlxConsole *self = as3_alloc_obj(sizeof *self);
+	FlxConsole *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxConsole_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -21,14 +21,21 @@ static const GameVT FlxLayer_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxCore_hitCeiling,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef FlxLayer_gcRefs[] = {
+	{(uint16_t)offsetof(FlxLayer, last), 0},
+	{(uint16_t)offsetof(FlxLayer, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxLayer, _children), 0},
+};
 const As3Class FlxLayer_class = {
 	"FlxLayer", &FlxCore_class, (void *(*)(void))FlxLayer_new,
 	.gvt = &FlxLayer_gvt,
+	.gcRefs = FlxLayer_gcRefs,
+	.gcRefCount = 3,
 };
 
 FlxLayer *FlxLayer_new(void)
 {
-	FlxLayer *self = as3_alloc_obj(sizeof *self);
+	FlxLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxLayer_class;
 	self->y = NAN;
 	self->x = NAN;

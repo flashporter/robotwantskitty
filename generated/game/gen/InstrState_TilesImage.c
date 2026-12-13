@@ -43,6 +43,8 @@ static const GameVT InstrState_TilesImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT InstrState_TilesImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef InstrState_TilesImage_gcRefs[] = {
+	{(uint16_t)offsetof(InstrState_TilesImage, _listeners), 1},
+	{(uint16_t)offsetof(InstrState_TilesImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(InstrState_TilesImage, name), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, _mask), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, _maskOwner), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, _parent), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, loadedBy), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, blendMode), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, filters), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, scrollRect), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(InstrState_TilesImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(InstrState_TilesImage, scale9Grid), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, _cacheBd), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, _cacheM), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, _ct), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, bitmapData), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, pixelSnapping), 0},
+};
 const As3Class InstrState_TilesImage_class = {
 	"InstrState_TilesImage", &BitmapAsset_class, (void *(*)(void))InstrState_TilesImage_new,
 	.gvt = &InstrState_TilesImage_gvt,
+	.gcRefs = InstrState_TilesImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 InstrState_TilesImage *InstrState_TilesImage_new(void)
 {
 	if (!InstrState_TilesImage_inited)
 		InstrState_TilesImage_static_init();
-	InstrState_TilesImage *self = as3_alloc_obj(sizeof *self);
+	InstrState_TilesImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &InstrState_TilesImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

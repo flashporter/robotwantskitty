@@ -13,14 +13,27 @@ static const GameVT FlxButton_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxCore_hitCeiling,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef FlxButton_gcRefs[] = {
+	{(uint16_t)offsetof(FlxButton, last), 0},
+	{(uint16_t)offsetof(FlxButton, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxButton, _onTO), 0},
+	{(uint16_t)offsetof(FlxButton, _onT), 0},
+	{(uint16_t)offsetof(FlxButton, _callback), 1},
+	{(uint16_t)offsetof(FlxButton, _off), 0},
+	{(uint16_t)offsetof(FlxButton, _offTO), 0},
+	{(uint16_t)offsetof(FlxButton, _offT), 0},
+	{(uint16_t)offsetof(FlxButton, _on), 0},
+};
 const As3Class FlxButton_class = {
 	"FlxButton", &FlxCore_class, NULL,
 	.gvt = &FlxButton_gvt,
+	.gcRefs = FlxButton_gcRefs,
+	.gcRefCount = 9,
 };
 
 FlxButton *FlxButton_new(int32_t param1, int32_t param2, FlxSprite *param3, Any param4, FlxSprite *param5, FlxText *param6, FlxText *param7)
 {
-	FlxButton *self = as3_alloc_obj(sizeof *self);
+	FlxButton *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxButton_class;
 	self->y = NAN;
 	self->x = NAN;

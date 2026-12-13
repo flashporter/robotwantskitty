@@ -15,16 +15,41 @@ static const GameVT Laser_gvt = {
 	.FlxSprite_hurt = (void *)Laser_hurt,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Laser_gcRefs[] = {
+	{(uint16_t)offsetof(Laser, last), 0},
+	{(uint16_t)offsetof(Laser, scrollFactor), 0},
+	{(uint16_t)offsetof(Laser, acceleration), 0},
+	{(uint16_t)offsetof(Laser, _animations), 0},
+	{(uint16_t)offsetof(Laser, _ct), 0},
+	{(uint16_t)offsetof(Laser, offset), 0},
+	{(uint16_t)offsetof(Laser, _mtx), 0},
+	{(uint16_t)offsetof(Laser, _callback), 1},
+	{(uint16_t)offsetof(Laser, _curAnim), 0},
+	{(uint16_t)offsetof(Laser, drag), 0},
+	{(uint16_t)offsetof(Laser, pixels), 0},
+	{(uint16_t)offsetof(Laser, scale), 0},
+	{(uint16_t)offsetof(Laser, _pixels), 0},
+	{(uint16_t)offsetof(Laser, blend), 0},
+	{(uint16_t)offsetof(Laser, velocity), 0},
+	{(uint16_t)offsetof(Laser, maxVelocity), 0},
+	{(uint16_t)offsetof(Laser, _p), 0},
+	{(uint16_t)offsetof(Laser, _r), 0},
+	{(uint16_t)offsetof(Laser, LaserImage), 0},
+	{(uint16_t)offsetof(Laser, shootSnd), 0},
+	{(uint16_t)offsetof(Laser, hitSnd), 0},
+};
 const As3Class Laser_class = {
 	"Laser", &FlxSprite_class, (void *(*)(void))Laser_new,
 	.gvt = &Laser_gvt,
+	.gcRefs = Laser_gcRefs,
+	.gcRefCount = 21,
 };
 
 Laser *Laser_new(void)
 {
 	if (!Laser_inited)
 		Laser_static_init();
-	Laser *self = as3_alloc_obj(sizeof *self);
+	Laser *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Laser_class;
 	self->y = NAN;
 	self->x = NAN;

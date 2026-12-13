@@ -43,6 +43,8 @@ static const GameVT Boss_AlienImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Boss_AlienImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Boss_AlienImage_gcRefs[] = {
+	{(uint16_t)offsetof(Boss_AlienImage, _listeners), 1},
+	{(uint16_t)offsetof(Boss_AlienImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Boss_AlienImage, name), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, _mask), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, _maskOwner), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, _parent), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, loadedBy), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, blendMode), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, filters), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, scrollRect), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(Boss_AlienImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Boss_AlienImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, _cacheBd), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, _cacheM), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, _ct), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, bitmapData), 0},
+	{(uint16_t)offsetof(Boss_AlienImage, pixelSnapping), 0},
+};
 const As3Class Boss_AlienImage_class = {
 	"Boss_AlienImage", &BitmapAsset_class, (void *(*)(void))Boss_AlienImage_new,
 	.gvt = &Boss_AlienImage_gvt,
+	.gcRefs = Boss_AlienImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 Boss_AlienImage *Boss_AlienImage_new(void)
 {
 	if (!Boss_AlienImage_inited)
 		Boss_AlienImage_static_init();
-	Boss_AlienImage *self = as3_alloc_obj(sizeof *self);
+	Boss_AlienImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss_AlienImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -43,6 +43,8 @@ static const GameVT Boss_BlastImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Boss_BlastImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Boss_BlastImage_gcRefs[] = {
+	{(uint16_t)offsetof(Boss_BlastImage, _listeners), 1},
+	{(uint16_t)offsetof(Boss_BlastImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Boss_BlastImage, name), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, _mask), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, _maskOwner), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, _parent), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, loadedBy), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, blendMode), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, filters), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, scrollRect), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(Boss_BlastImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Boss_BlastImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, _cacheBd), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, _cacheM), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, _ct), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, bitmapData), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, pixelSnapping), 0},
+};
 const As3Class Boss_BlastImage_class = {
 	"Boss_BlastImage", &BitmapAsset_class, (void *(*)(void))Boss_BlastImage_new,
 	.gvt = &Boss_BlastImage_gvt,
+	.gcRefs = Boss_BlastImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 Boss_BlastImage *Boss_BlastImage_new(void)
 {
 	if (!Boss_BlastImage_inited)
 		Boss_BlastImage_static_init();
-	Boss_BlastImage *self = as3_alloc_obj(sizeof *self);
+	Boss_BlastImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss_BlastImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

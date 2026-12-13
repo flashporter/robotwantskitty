@@ -43,6 +43,8 @@ static const GameVT Drip_BlastImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Drip_BlastImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Drip_BlastImage_gcRefs[] = {
+	{(uint16_t)offsetof(Drip_BlastImage, _listeners), 1},
+	{(uint16_t)offsetof(Drip_BlastImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Drip_BlastImage, name), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, _mask), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, _maskOwner), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, _parent), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, loadedBy), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, blendMode), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, filters), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, scrollRect), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(Drip_BlastImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Drip_BlastImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, _cacheBd), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, _cacheM), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, _ct), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, bitmapData), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, pixelSnapping), 0},
+};
 const As3Class Drip_BlastImage_class = {
 	"Drip_BlastImage", &BitmapAsset_class, (void *(*)(void))Drip_BlastImage_new,
 	.gvt = &Drip_BlastImage_gvt,
+	.gcRefs = Drip_BlastImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 Drip_BlastImage *Drip_BlastImage_new(void)
 {
 	if (!Drip_BlastImage_inited)
 		Drip_BlastImage_static_init();
-	Drip_BlastImage *self = as3_alloc_obj(sizeof *self);
+	Drip_BlastImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Drip_BlastImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

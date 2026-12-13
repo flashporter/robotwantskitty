@@ -43,6 +43,8 @@ static const GameVT Laser_LaserImage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Laser_LaserImage_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Laser_LaserImage_gcRefs[] = {
+	{(uint16_t)offsetof(Laser_LaserImage, _listeners), 1},
+	{(uint16_t)offsetof(Laser_LaserImage, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Laser_LaserImage, name), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, _mask), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, _maskOwner), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, _parent), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, loadedBy), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, blendMode), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, filters), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, scrollRect), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, opaqueBackground), 1},
+	{(uint16_t)offsetof(Laser_LaserImage, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Laser_LaserImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, _cacheBd), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, _cacheM), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, _ct), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, bitmapData), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, pixelSnapping), 0},
+};
 const As3Class Laser_LaserImage_class = {
 	"Laser_LaserImage", &BitmapAsset_class, (void *(*)(void))Laser_LaserImage_new,
 	.gvt = &Laser_LaserImage_gvt,
+	.gcRefs = Laser_LaserImage_gcRefs,
+	.gcRefCount = 18,
 };
 
 Laser_LaserImage *Laser_LaserImage_new(void)
 {
 	if (!Laser_LaserImage_inited)
 		Laser_LaserImage_static_init();
-	Laser_LaserImage *self = as3_alloc_obj(sizeof *self);
+	Laser_LaserImage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Laser_LaserImage_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

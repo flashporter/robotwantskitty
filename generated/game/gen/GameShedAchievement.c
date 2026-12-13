@@ -13,11 +13,13 @@ bool GameShedAchievement__locked = false;
 
 const As3Class GameShedAchievement_class = {
 	"GameShedAchievement", NULL, (void *(*)(void))GameShedAchievement_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 GameShedAchievement *GameShedAchievement_new(void)
 {
-	GameShedAchievement *self = as3_alloc_obj(sizeof *self);
+	GameShedAchievement *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GameShedAchievement_class;
 	GameShedAchievement_ctor(self);
 	return self;

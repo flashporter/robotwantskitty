@@ -43,6 +43,8 @@ static const GameVT FlxGame_ImgPoweredBy_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxGame_ImgPoweredBy_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxGame_ImgPoweredBy_gcRefs[] = {
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _listeners), 1},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, name), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _mask), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _parent), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, loadedBy), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, blendMode), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, filters), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, scrollRect), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _cacheM), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _ct), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, bitmapData), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, pixelSnapping), 0},
+};
 const As3Class FlxGame_ImgPoweredBy_class = {
 	"FlxGame_ImgPoweredBy", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgPoweredBy_new,
 	.gvt = &FlxGame_ImgPoweredBy_gvt,
+	.gcRefs = FlxGame_ImgPoweredBy_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxGame_ImgPoweredBy *FlxGame_ImgPoweredBy_new(void)
 {
 	if (!FlxGame_ImgPoweredBy_inited)
 		FlxGame_ImgPoweredBy_static_init();
-	FlxGame_ImgPoweredBy *self = as3_alloc_obj(sizeof *self);
+	FlxGame_ImgPoweredBy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGame_ImgPoweredBy_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);
