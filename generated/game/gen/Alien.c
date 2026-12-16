@@ -130,16 +130,14 @@ void Alien_update(Alien *self)
 {
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
 	SUPER(FlxSprite_update((FlxSprite *)self));
 	_loc1_ = AS3_INT(((self->x + 8) + ((Number)self->velocity->x / 5)));
 	_loc2_ = AS3_INT((self->y + 16));
-	_t1 = ((Number)_loc1_ / 16), _loc1_ = AS3_INT(_t1), _t1;
-	_t2 = ((Number)_loc2_ / 16), _loc2_ = AS3_INT(_t2), _t2;
+	_loc1_ = AS3_INT(((Number)_loc1_ / 16));
+	_loc2_ = AS3_INT(((Number)_loc2_ / 16));
 	if (any_to_num(List_get(self->map, AS3_INT((_loc1_ + ((Number)_loc2_ * self->mapWidth))))) < 50) {
 		self->velocity->x = (-self->velocity->x);
 	}

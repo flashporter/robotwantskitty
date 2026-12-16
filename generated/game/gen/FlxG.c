@@ -324,6 +324,8 @@ void FlxG_set_volume(Number param1)
 
 void FlxG_setGameData(FlxGame *param1, uint32_t param2, uint32_t param3)
 {
+	const void *_t1;
+	const void *_t2;
 	FlxG__game = param1;
 	FlxG__cache = any_obj(Dict_new());
 	FlxG_width = param2;
@@ -334,8 +336,8 @@ void FlxG_setGameData(FlxGame *param1, uint32_t param2, uint32_t param3)
 	FlxG_mouse = FlxMouse_new();
 	FlxG_keys = FlxKeyboard_new();
 	FlxG_unfollow();
-	FlxG_levels = List_new();
-	FlxG_scores = List_new();
+	_t1 = &FlxG_class, AS3_STORE_WB(As3List *, FlxG_levels, List_new());
+	_t2 = &FlxG_class, AS3_STORE_WB(As3List *, FlxG_scores, List_new());
 	FlxG_level = 0;
 	FlxG_score = 0;
 	FlxG_set_seed(NAN);
@@ -708,19 +710,23 @@ void FlxG_followAdjust(Number param1, Number param2)
 
 void FlxG_follow(FlxCore *param1, Number param2)
 {
+	Point *_t1;
+	Point *_t2;
 	FlxG_followTarget = param1;
 	FlxG_followLerp = param2;
-	FlxG_scroll->x = (FlxG__scrollTarget->x = (((AS3_SAR((int32_t)(FlxG_width), 1)) - AS3_NN(FlxCore *, FlxG_followTarget)->x) - (AS3_SAR((int32_t)(AS3_NN(FlxCore *, FlxG_followTarget)->width), 1))));
-	FlxG_scroll->y = (FlxG__scrollTarget->y = (((AS3_SAR((int32_t)(FlxG_height), 1)) - AS3_NN(FlxCore *, FlxG_followTarget)->y) - (AS3_SAR((int32_t)(AS3_NN(FlxCore *, FlxG_followTarget)->height), 1))));
+	_t1 = FlxG_scroll, _t1->x = (FlxG__scrollTarget->x = (((AS3_SAR((int32_t)(FlxG_width), 1)) - AS3_NN(FlxCore *, FlxG_followTarget)->x) - (AS3_SAR((int32_t)(AS3_NN(FlxCore *, FlxG_followTarget)->width), 1))));
+	_t2 = FlxG_scroll, _t2->y = (FlxG__scrollTarget->y = (((AS3_SAR((int32_t)(FlxG_height), 1)) - AS3_NN(FlxCore *, FlxG_followTarget)->y) - (AS3_SAR((int32_t)(AS3_NN(FlxCore *, FlxG_followTarget)->height), 1))));
 	FlxG_doFollow();
 }
 
 void FlxG_showCursor(const void *param1)
 {
+	FlxGame *_t1;
+	FlxGame *_t2;
 	if (param1 == NULL) {
-		AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxGame *, FlxG__game), AS3_NN(FlxGame *, FlxG__game)->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_NN(FlxGame *, FlxG__game)->_buffer), AS3_ANY_TO(DisplayObject *, as3_newv(FlxG_ImgDefaultCursor_, 0, NULL), &DisplayObject_class)), Bitmap));
+		_t1 = FlxG__game, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxGame *, _t1), AS3_NN(FlxGame *, _t1)->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_NN(FlxGame *, FlxG__game)->_buffer), AS3_ANY_TO(DisplayObject *, as3_newv(FlxG_ImgDefaultCursor_, 0, NULL), &DisplayObject_class)), Bitmap));
 	} else {
-		AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxGame *, FlxG__game), AS3_NN(FlxGame *, FlxG__game)->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_NN(FlxGame *, FlxG__game)->_buffer), AS3_ANY_TO(DisplayObject *, as3_newv(param1, 0, NULL), &DisplayObject_class)), Bitmap));
+		_t2 = FlxG__game, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxGame *, _t2), AS3_NN(FlxGame *, _t2)->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_NN(FlxGame *, FlxG__game)->_buffer), AS3_ANY_TO(DisplayObject *, as3_newv(param1, 0, NULL), &DisplayObject_class)), Bitmap));
 	}
 }
 
@@ -765,7 +771,7 @@ Number FlxG_random(bool param1)
 {
 	Number _loc2_ = NAN;
 	_loc2_ = NAN;
-	if (param1 && !(isnan(FlxG__seed))) {
+	if (param1 && !(isnan((Number)FlxG__seed))) {
 		_loc2_ = FlxG_randomize(FlxG__seed);
 		FlxG__seed = FlxG_mutate(FlxG__seed, _loc2_);
 		return _loc2_;

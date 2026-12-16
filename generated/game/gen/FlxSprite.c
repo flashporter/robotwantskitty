@@ -76,14 +76,16 @@ FlxSprite *FlxSprite_new(const void *param1, int32_t param2, int32_t param3, boo
 
 void FlxSprite_ctor(FlxSprite *self, const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8, bool param9)
 {
+	Point *_t1;
+	Point *_t2;
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	if (param1 == NULL) {
 		AS3_STORE_FIELD(BitmapData *, self, self->pixels, ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_createBitmap(AS3_UINT((((int64_t)param6 <= (int64_t)0) ? 1 : (Number)(param6))), AS3_UINT((((int64_t)param7 <= (int64_t)0) ? 1 : (Number)(param7))), param8, param9)));
 	} else {
 		AS3_STORE_FIELD(BitmapData *, self, self->pixels, ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_addBitmap(param1, param5)));
 	}
-	self->last->x = (self->x = param2);
-	self->last->y = (self->y = param3);
+	_t1 = self->last, _t1->x = (self->x = param2);
+	_t2 = self->last, _t2->y = (self->y = param3);
 	if ((int64_t)param6 == (int64_t)0) {
 		if (param4) {
 			param6 = AS3_UINT(self->pixels->height);
@@ -138,11 +140,13 @@ void FlxSprite_ctor(FlxSprite *self, const void *param1, int32_t param2, int32_t
 
 void FlxSprite_getScreenXY(FlxSprite *self, Point *param1)
 {
-	Number _t1;
+	Point *_t1;
 	Number _t2;
+	Point *_t3;
+	Number _t4;
 	AS3_SELF(self);
-	param1->x = (_t1 = as3_floor((self->x - self->offset->x)), (_t1 + as3_floor((FlxG_scroll->x * self->scrollFactor->x))));
-	param1->y = (_t2 = as3_floor((self->y - self->offset->y)), (_t2 + as3_floor((FlxG_scroll->y * self->scrollFactor->y))));
+	_t1 = param1, _t1->x = (_t2 = as3_floor((self->x - self->offset->x)), (_t2 + as3_floor((FlxG_scroll->x * self->scrollFactor->x))));
+	_t3 = param1, _t3->y = (_t4 = as3_floor((self->y - self->offset->y)), (_t4 + as3_floor((FlxG_scroll->y * self->scrollFactor->y))));
 }
 
 void FlxSprite_hurt(FlxSprite *self, Number param1)
@@ -209,21 +213,20 @@ void FlxSprite_calcFrame(FlxSprite *self)
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
-	Number _t1;
-	const BitmapData *_t2;
-	Rectangle _t3;
+	const BitmapData *_t1;
+	Rectangle _t2;
 	AS3_SELF(self);
 	_loc1_ = AS3_UINT(((Number)self->_caf * self->_bw));
 	_loc2_ = 0;
 	_loc3_ = ((self->_flipped != 0) ? self->_flipped : AS3_UINT(self->pixels->width));
 	if (_loc1_ >= _loc3_) {
 		_loc2_ = AS3_UINT(((Number)(AS3_UINT(((Number)_loc1_ / _loc3_))) * self->_bh));
-		_t1 = as3_mod(_loc1_, _loc3_), _loc1_ = AS3_UINT(_t1), _t1;
+		_loc1_ = AS3_UINT(as3_mod(_loc1_, _loc3_));
 	}
 	if ((self->_flipped != 0) && (self->_facing == FlxSprite_LEFT)) {
 		_loc1_ = (uint32_t)(((int64_t)((int64_t)(((int32_t)((uint32_t)(int32_t)(self->_flipped) << (1 & 31)))) - _loc1_) - self->_bw));
 	}
-	_t2 = (const BitmapData *)self->pixels, _t3 = (*Rectangle_alloc((Number)(_loc1_), (Number)(_loc2_), (Number)(self->_bw), (Number)(self->_bh))), BitmapData_copyPixels((BitmapData *)self->_pixels, _t2, _t3, (*FlxSprite__pZero), false);
+	_t1 = (const BitmapData *)self->pixels, _t2 = (*Rectangle_alloc((Number)(_loc1_), (Number)(_loc2_), (Number)(self->_bw), (Number)(self->_bh))), BitmapData_copyPixels((BitmapData *)self->_pixels, _t1, _t2, (*FlxSprite__pZero), false);
 	if (self->_ct != NULL) {
 		BitmapData_colorTransform((BitmapData *)self->_pixels, (*self->_r), (const ColorTransform *)self->_ct);
 	}
@@ -324,6 +327,10 @@ void FlxSprite_update(FlxSprite *self)
 	Point *_loc2_ = NULL;
 	Number _loc3_ = NAN;
 	Number _t1;
+	Point *_t2;
+	Point *_t3;
+	Point *_t4;
+	Point *_t5;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
@@ -358,13 +365,13 @@ void FlxSprite_update(FlxSprite *self)
 		} else {
 			_loc3_ = Math_abs(_loc2_->y);
 		}
-		self->maxVelocity->x = Math_abs(_loc3_);
-		self->maxVelocity->y = Math_abs(_loc3_);
+		_t2 = self->maxVelocity, _t2->x = Math_abs(_loc3_);
+		_t3 = self->maxVelocity, _t3->y = Math_abs(_loc3_);
 	} else {
 		_loc1_ = FlxSprite__pZero;
 	}
-	self->x += ((self->velocity->x = ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_computeVelocity(self->velocity->x, (self->acceleration->x + _loc1_->x), self->drag->x, self->maxVelocity->x))) * FlxG_elapsed);
-	self->y += ((self->velocity->y = ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_computeVelocity(self->velocity->y, (self->acceleration->y + _loc1_->y), self->drag->y, self->maxVelocity->y))) * FlxG_elapsed);
+	self->x += (((_t4 = self->velocity, _t4->x = ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_computeVelocity(self->velocity->x, (self->acceleration->x + _loc1_->x), self->drag->x, self->maxVelocity->x)))) * FlxG_elapsed);
+	self->y += (((_t5 = self->velocity, _t5->y = ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_computeVelocity(self->velocity->y, (self->acceleration->y + _loc1_->y), self->drag->y, self->maxVelocity->y)))) * FlxG_elapsed);
 }
 
 void FlxSprite_set_alpha(FlxSprite *self, Number param1)

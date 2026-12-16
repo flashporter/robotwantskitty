@@ -168,8 +168,10 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 	uint32_t _loc3_ = 0;
 	Rectangle _t1;
 	Rectangle _t2;
-	Rectangle _t3;
-	Number _t4;
+	Bitmap *_t3;
+	Rectangle _t4;
+	TextField *_t5;
+	TextFormat *_t6;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc4_ = NULL;
@@ -227,7 +229,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 			V_FlxCore_render(self->_flash);
 			V_FlxCore_render(self->_fade);
 			V_FlxCore_render(self->_panel);
-			AS3_NN(Bitmap *, self->_bmpBack)->visible = !((AS3_NN(Bitmap *, self->_bmpFront)->visible = self->_flipped));
+			_t3 = self->_bmpBack, AS3_NN(Bitmap *, _t3)->visible = !((AS3_NN(Bitmap *, self->_bmpFront)->visible = self->_flipped));
 			self->_flipped = !self->_flipped;
 		}
 	} else if (self->_created) {
@@ -256,7 +258,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 				AS3_NN(Bitmap *, self->_poweredBy)->y = ((_loc7_ + ((Number)_loc6_ * 4)) + 16);
 				_loc9_ = as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform));
 				ColorTransform_set_color(_loc9_, self->_fc);
-				_t3 = (*Rectangle_alloc(0, 0, V_DisplayObject_get_width(self->_poweredBy), V_DisplayObject_get_height(self->_poweredBy))), BitmapData_colorTransform((BitmapData *)(AS3_NN(Bitmap *, self->_poweredBy)->bitmapData), _t3, (const ColorTransform *)_loc9_);
+				_t4 = (*Rectangle_alloc(0, 0, V_DisplayObject_get_width(self->_poweredBy), V_DisplayObject_get_height(self->_poweredBy))), BitmapData_colorTransform((BitmapData *)(AS3_NN(Bitmap *, self->_poweredBy)->bitmapData), _t4, (const ColorTransform *)_loc9_);
 				DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_poweredBy);
 				AS3_STORE_FIELD(Bitmap *, self, self->_logoFade, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new(AS3_INT(((Number)FlxG_width * self->_zoom)), AS3_INT(((Number)FlxG_height * self->_zoom)), true, 4278190080u), "auto", false)), Bitmap));
 				AS3_NN(Bitmap *, self->_logoFade)->x = ((Number)self->_gameXOffset * self->_zoom);
@@ -344,7 +346,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 		AS3_NN(TextField *, _loc12_)->embedFonts = true;
 		AS3_STORE_FIELD(const char *, AS3_NN(TextField *, _loc12_), AS3_NN(TextField *, _loc12_)->antiAliasType, AntiAliasType_NORMAL);
 		AS3_STORE_FIELD(const char *, AS3_NN(TextField *, _loc12_), AS3_NN(TextField *, _loc12_)->gridFitType, GridFitType_PIXEL);
-		TextField_set_defaultTextFormat(_loc12_, TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "center", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+		_t5 = _loc12_, TextField_set_defaultTextFormat(_t5, (_t6 = TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "center", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_soundTray, (DisplayObject *)_loc12_);
 		TextField_set_text(_loc12_, "VOLUME");
 		AS3_NN(TextField *, _loc12_)->y = 16;
@@ -357,7 +359,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 			AS3_NN(Bitmap *, _loc4_)->x = (Number)(_loc13_);
 			AS3_NN(Bitmap *, _loc4_)->y = (Number)(_loc14_);
 			List_push(AS3_NN(As3List *, self->_soundTrayBars), any_obj(DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_soundTray, (DisplayObject *)_loc4_)));
-			_t4 = ((int64_t)_loc13_ + 6), _loc13_ = AS3_UINT(_t4), _t4;
+			_loc13_ = (uint32_t)(((int64_t)_loc13_ + 6));
 			_loc14_--;
 			_loc2_++;
 		}

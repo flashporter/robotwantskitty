@@ -85,6 +85,10 @@ FlxConsole *FlxConsole_new(uint32_t param1, uint32_t param2, uint32_t param3)
 void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_t param3)
 {
 	Bitmap *_loc4_ = NULL;
+	TextField *_t1;
+	TextFormat *_t2;
+	TextField *_t3;
+	TextFormat *_t4;
 	SUPER(Sprite_ctor((Sprite *)self));
 	self->visible = false;
 	self->x = ((Number)param1 * param3);
@@ -104,7 +108,7 @@ void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_
 	AS3_NN(TextField *, self->_text)->embedFonts = true;
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_text)->antiAliasType, AntiAliasType_NORMAL);
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_text)->gridFitType, GridFitType_PIXEL);
-	TextField_set_defaultTextFormat(self->_text, TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t1 = self->_text, TextField_set_defaultTextFormat(_t1, (_t2 = TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_text);
 	AS3_STORE_FIELD(TextField *, self, self->_fpsDisplay, TextField_new());
 	V_DisplayObject_set_width(self->_fpsDisplay, V_DisplayObject_get_width(_loc4_));
@@ -114,7 +118,7 @@ void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_
 	AS3_NN(TextField *, self->_fpsDisplay)->embedFonts = true;
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_fpsDisplay)->antiAliasType, AntiAliasType_NORMAL);
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_fpsDisplay)->gridFitType, GridFitType_PIXEL);
-	TextField_set_defaultTextFormat(self->_fpsDisplay, TextFormat_new("system", any_num(16), any_num(16777215), any_bool(true), any_obj(NULL), any_obj(NULL), NULL, NULL, "right", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t3 = self->_fpsDisplay, TextField_set_defaultTextFormat(_t3, (_t4 = TextFormat_new("system", any_num(16), any_num(16777215), any_bool(true), any_obj(NULL), any_obj(NULL), NULL, NULL, "right", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_fpsDisplay);
 	AS3_STORE_FIELD(As3List *, self, self->_lines, List_new());
 }
@@ -150,6 +154,8 @@ void FlxConsole_update(FlxConsole *self)
 {
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
+	TextField *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -166,7 +172,7 @@ void FlxConsole_update(FlxConsole *self)
 				_loc1_ = AS3_UINT(any_to_num(any_add(any_num(_loc1_), List_get(self->_fps, (int32_t)(_loc2_)))));
 				_loc2_++;
 			}
-			TextField_set_text(self->_fpsDisplay, AS3_CAT(as3_num_str(as3_floor(((Number)_loc1_ / (AS3_NN(As3List *, self->_fps)->length)))), " fps"));
+			_t1 = self->_fpsDisplay, TextField_set_text(_t1, (_t2 = AS3_CAT(as3_num_str(as3_floor(((Number)_loc1_ / (AS3_NN(As3List *, self->_fps)->length)))), " fps")));
 		}
 	}
 	if (self->_Y < self->_YT) {

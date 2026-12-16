@@ -194,8 +194,9 @@ Number FlxSound_get_volume(FlxSound *self)
 
 void FlxSound_updateTransform(FlxSound *self)
 {
+	SoundTransform *_t1;
 	AS3_SELF(self);
-	AS3_NN(SoundTransform *, self->_transform)->volume = (((((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_getMuteValue()) * ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_get_volume())) * self->_volume) * self->_volumeAdjust);
+	_t1 = self->_transform, AS3_NN(SoundTransform *, _t1)->volume = (((((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_getMuteValue()) * ((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_get_volume())) * self->_volume) * self->_volumeAdjust);
 	if (self->_channel != NULL) {
 		SoundChannel_set_soundTransform(self->_channel, self->_transform);
 	}

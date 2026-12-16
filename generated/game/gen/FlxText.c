@@ -69,6 +69,8 @@ FlxText *FlxText_new(Number param1, Number param2, uint32_t param3, const char *
 
 void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, const char *param4, uint32_t param5, const char *param6, Number param7, const char *param8)
 {
+	TextField *_t1;
+	TextFormat *_t2;
 	if (param6 == NULL) {
 		param6 = "system";
 	}
@@ -81,7 +83,7 @@ void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, 
 	AS3_NN(TextField *, self->_tf)->embedFonts = true;
 	AS3_NN(TextField *, self->_tf)->selectable = false;
 	AS3_NN(TextField *, self->_tf)->sharpness = 100;
-	TextField_set_defaultTextFormat(self->_tf, TextFormat_new(param6, any_num(param7), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, param8, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t1 = self->_tf, TextField_set_defaultTextFormat(_t1, (_t2 = TextFormat_new(param6, any_num(param7), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, param8, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	TextField_set_text(self->_tf, param4);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, NULL, AS3_INT(param1), AS3_INT(param2), false, false, param3, 1, 4294967295u, false));
 	self->_regen = true;
@@ -124,10 +126,8 @@ void FlxText_calcFrame(FlxText *self)
 	uint32_t _loc3_ = 0;
 	TextFormat *_loc1_ = NULL;
 	uint32_t _t1;
-	Number _t2;
+	uint32_t _t2;
 	Number _t3;
-	uint32_t _t4;
-	Number _t5;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = 0;
@@ -140,10 +140,10 @@ void FlxText_calcFrame(FlxText *self)
 		self->height = 0;
 		_loc3_ = 0;
 		while (_loc3_ < _loc2_) {
-			_t2 = (_t1 = self->height, (_t1 + AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, (int32_t)(_loc3_)))->height)), self->height = AS3_UINT(_t2), _t2;
+			self->height = AS3_UINT((_t1 = self->height, (_t1 + AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, (int32_t)(_loc3_)))->height)));
 			_loc3_++;
 		}
-		_t3 = ((int64_t)self->height + 4), self->height = AS3_UINT(_t3), _t3;
+		self->height = (uint32_t)(((int64_t)self->height + 4));
 		AS3_STORE_FIELD(BitmapData *, self, self->_pixels, BitmapData_new((int32_t)(self->width), (int32_t)(self->height), true, 0));
 		self->_bh = self->height;
 		V_DisplayObject_set_height(self->_tf, (Number)(self->height));
@@ -156,7 +156,7 @@ void FlxText_calcFrame(FlxText *self)
 	Matrix_identity((Matrix *)self->_mtx);
 	if (as3_streq(AS3_NN(TextFormat *, _loc1_)->align, "center") && (TextField_get_numLines(self->_tf) == 1)) {
 		TextField_setTextFormat((TextField *)self->_tf, TextFormat_new(AS3_NN(TextFormat *, _loc1_)->font, AS3_NN(TextFormat *, _loc1_)->size, AS3_NN(TextFormat *, _loc1_)->color, any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "left", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)), (-1), (-1));
-		_t5 = as3_floor(((Number)((_t4 = self->width, (_t4 - AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, 0))->width))) / 2)), Matrix_translate((Matrix *)self->_mtx, _t5, 0);
+		_t3 = as3_floor(((Number)((_t2 = self->width, (_t2 - AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, 0))->width))) / 2)), Matrix_translate((Matrix *)self->_mtx, _t3, 0);
 	}
 	DisplayObject_drawOnto((DisplayObject *)self->_tf, self->_pixels, true, self->_mtx, true, self->_ct, NULL, NULL, false);
 	TextField_setTextFormat((TextField *)self->_tf, TextFormat_new(AS3_NN(TextFormat *, _loc1_)->font, AS3_NN(TextFormat *, _loc1_)->size, AS3_NN(TextFormat *, _loc1_)->color, any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, AS3_NN(TextFormat *, _loc1_)->align, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)), (-1), (-1));

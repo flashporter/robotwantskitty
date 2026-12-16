@@ -143,17 +143,19 @@ void WinState_onFade(WinState *self)
 
 void WinState_update(WinState *self)
 {
-	URLRequest *_t1;
+	FlxText *_t1;
+	const char *_t2;
+	URLRequest *_t3;
 	AS3_SELF(self);
 	if (as3_streq(Version_v, "Hamumu")) {
-		FlxText_set_text(self->txt, Network_ResultString((Network *)self->network));
+		_t1 = self->txt, FlxText_set_text(_t1, (_t2 = Network_ResultString((Network *)self->network)));
 	}
 	if (AS3_NN(FlxKeyboard *, FlxG_keys)->Z || AS3_NN(FlxKeyboard *, FlxG_keys)->Y) {
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_flash(4294967295u, 0.75, any_obj(NULL), false);
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_fade(4278190080u, 0.5, any_fn(self, (void *)WinState_onFade), false);
 	}
 	if ((((AS3_NN(FlxMouse *, FlxG_mouse)->x + FlxG_scroll->x) <= 150) && ((AS3_NN(FlxMouse *, FlxG_mouse)->y + FlxG_scroll->y) > ((int64_t)240 - 28))) && FlxMouse_justPressed((FlxMouse *)FlxG_mouse)) {
-		_t1 = URLRequest_new("http://maxgames.com"), pkgfn_navigateToURL_call(_t1, "_blank");
+		_t3 = URLRequest_new("http://maxgames.com"), pkgfn_navigateToURL_call(_t3, "_blank");
 	}
 	SUPER(FlxState_update((FlxState *)self));
 }

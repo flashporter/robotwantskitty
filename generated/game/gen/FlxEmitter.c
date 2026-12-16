@@ -106,6 +106,7 @@ void FlxEmitter_emit(FlxEmitter *self)
 	Number _t1;
 	Number _t2;
 	Number _t3;
+	FlxSprite *_t4;
 	AS3_SELF(self);
 	_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(self->_sprites, (int32_t)(self->_particle)), List_getObj(self->_sprites, (int32_t)(self->_particle)), &FlxSprite_class);
 	_t2 = (_t1 = (self->x - (AS3_SAR((int32_t)(AS3_NN(FlxSprite *, _loc1_)->width), 1))), (_t1 + (((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_random(true)) * self->width))), FlxCore_reset((FlxCore *)_loc1_, _t2, (_t3 = (self->y - (AS3_SAR((int32_t)(AS3_NN(FlxSprite *, _loc1_)->height), 1))), (_t3 + (((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_random(true)) * self->height))));
@@ -123,7 +124,7 @@ void FlxEmitter_emit(FlxEmitter *self)
 		AS3_NN(FlxSprite *, _loc1_)->angularVelocity += (((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_random(true)) * ((self->_maxRotation - self->_minRotation)));
 	}
 	if (AS3_NN(FlxSprite *, _loc1_)->angularVelocity != 0) {
-		AS3_NN(FlxSprite *, _loc1_)->angle = ((((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_random(true)) * 360) - 180);
+		_t4 = _loc1_, AS3_NN(FlxSprite *, _t4)->angle = ((((FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_random(true)) * 360) - 180);
 	}
 	(AS3_NN(FlxSprite *, _loc1_)->drag)->x = self->_drag;
 	(AS3_NN(FlxSprite *, _loc1_)->drag)->y = self->_drag;

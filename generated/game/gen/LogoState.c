@@ -156,6 +156,7 @@ void LogoState_ctor(LogoState *self)
 
 void LogoState_update(LogoState *self)
 {
+	Any _t1;
 	AS3_SELF(self);
 	if (self->logoX > ((Number)(((int64_t)640 - 625)) / 2)) {
 		self->logoX -= (FlxG_elapsed * 400);
@@ -166,7 +167,7 @@ void LogoState_update(LogoState *self)
 			self->textClock -= 0.25;
 			if (self->textsUp < 6) {
 				AS3_NN(FlxText *, (AS3_AS(any_to_inst(List_get(self->texts, self->textsUp)), FlxText)))->exists = true;
-				(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(any_to_classref(List_get(self->bloop, self->textsUp)), 0.5, false);
+				(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(((_t1 = List_get(self->bloop, self->textsUp)), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL), 0.5, false);
 			}
 			++self->textsUp;
 		}

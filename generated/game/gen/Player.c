@@ -99,6 +99,7 @@ Player *Player_new(int32_t param1, int32_t param2, FlxTilemap *param3, As3List *
 
 void Player_ctor(Player *self, int32_t param1, int32_t param2, FlxTilemap *param3, As3List *param4, As3List *param5)
 {
+	Player *_t1;
 	AS3_STORE_FIELD(const void *, self, self->dieSnd, &Player_dieSnd_class);
 	AS3_STORE_FIELD(const void *, self, self->jumpSnd, &Player_jumpSnd_class);
 	AS3_STORE_FIELD(const void *, self, self->PlayerImage, &Player_PlayerImage_class);
@@ -132,7 +133,7 @@ void Player_ctor(Player *self, int32_t param1, int32_t param2, FlxTilemap *param
 	self->dashTime = 0;
 	self->dashed = false;
 	self->rocketTime = 0;
-	AS3_STORE_FIELD(JetFire *, self, self->jet, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)JetFire_new(self)), JetFire));
+	_t1 = self, AS3_STORE_FIELD(JetFire *, AS3_NN(Player *, _t1), AS3_NN(Player *, _t1)->jet, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)JetFire_new(self)), JetFire));
 	AS3_NN(JetFire *, self->jet)->visible = false;
 }
 
@@ -480,6 +481,7 @@ bool Player_hitFloor(Player *self, FlxCore *param1)
 
 void Player_Die(Player *self)
 {
+	PlayState *_t1;
 	AS3_SELF(self);
 	self->x = self->startx;
 	self->y = self->starty;
@@ -492,7 +494,7 @@ void Player_Die(Player *self)
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_play(self->dieSnd, Xplor_FX_VOL, false);
 	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_quake(0.02, 0.5);
-	AS3_NN(PlayState *, ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)))->clock = (AS3_NN(PlayState *, ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)))->clock + 20);
+	_t1 = ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)), AS3_NN(PlayState *, _t1)->clock = (AS3_NN(PlayState *, ((PlayState *)as3_cast((void *)FlxG_state, &PlayState_class)))->clock + 20);
 }
 
 bool Player_inited;

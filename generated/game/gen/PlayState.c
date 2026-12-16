@@ -194,7 +194,7 @@ void PlayState_LoadMap(PlayState *self)
 	AS3_SELF(self);
 	_loc3_ = 0;
 	_loc4_ = 0;
-	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(self->mapData, 0, NULL)));
+	_loc1_ = (As3Bytes *)as3_as(any_to_inst(as3_newv(self->mapData, 0, NULL)), &As3Bytes_class);
 	_loc2_ = List_new();
 	AS3_STORE_FIELD(As3List *, self, self->acidList, List_new());
 	_loc4_ = 0;
@@ -364,9 +364,14 @@ void PlayState_update(PlayState *self)
 {
 	int32_t _loc2_ = 0;
 	int32_t _loc1_ = 0;
-	uint32_t _i1;
-	As3List *_l1;
-	URLRequest *_t2;
+	FlxSound *_t1;
+	Number _t2;
+	FlxSound *_t3;
+	Number _t4;
+	uint32_t _i5;
+	As3List *_l5;
+	const void *_t6;
+	URLRequest *_t7;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	SUPER(FlxState_update((FlxState *)self));
@@ -380,9 +385,9 @@ void PlayState_update(PlayState *self)
 	_loc1_ = 0;
 	while (_loc1_ < 3) {
 		if (_loc1_ != self->songPlaying) {
-			FlxSound_set_volume(((FlxSound *)any_cast(List_get(self->songs, _loc1_), &FlxSound_class)), (FlxSound_get_volume(((FlxSound *)any_cast(List_get(self->songs, _loc1_), &FlxSound_class))) - FlxG_elapsed));
+			_t1 = ((FlxSound *)any_cast(List_get(self->songs, _loc1_), &FlxSound_class)), FlxSound_set_volume(_t1, (_t2 = (FlxSound_get_volume(((FlxSound *)any_cast(List_get(self->songs, _loc1_), &FlxSound_class))) - FlxG_elapsed)));
 		} else {
-			FlxSound_set_volume(((FlxSound *)any_cast(List_get(self->songs, _loc1_), &FlxSound_class)), (FlxSound_get_volume(((FlxSound *)any_cast(List_get(self->songs, _loc1_), &FlxSound_class))) + FlxG_elapsed));
+			_t3 = ((FlxSound *)any_cast(List_get(self->songs, _loc1_), &FlxSound_class)), FlxSound_set_volume(_t3, (_t4 = (FlxSound_get_volume(((FlxSound *)any_cast(List_get(self->songs, _loc1_), &FlxSound_class))) + FlxG_elapsed)));
 		}
 		_loc1_++;
 	}
@@ -396,10 +401,10 @@ void PlayState_update(PlayState *self)
 	self->acidTime += FlxG_elapsed;
 	while (self->acidTime >= 0.1) {
 		self->acidTime -= 0.1;
-		for (_l1 = self->acidList, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-			if (!list_has_item(_l1, _i1))
+		for (_l5 = self->acidList, _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+			if (!list_has_item(_l5, _i5))
 				continue;
-			_loc1_ = AS3_INT(any_to_num(List_get(_l1, _i1)));
+			_loc1_ = AS3_INT(any_to_num(List_get(_l5, _i5)));
 			_loc2_ = (int32_t)(FlxTilemap_getTile((FlxTilemap *)self->tileMap, AS3_UINT(as3_mod(_loc1_, self->mapWidth)), AS3_UINT(((Number)_loc1_ / self->mapWidth))));
 			if ((_loc2_ >= 16) && (_loc2_ <= 23)) {
 				if (++_loc2_ == 20) {
@@ -422,7 +427,7 @@ void PlayState_update(PlayState *self)
 	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_overlapArrays(self->missiles, self->enemies, any_fn(self, (void *)PlayState_MissileShotGuy));
 	(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_overlapArray(self->enemies, (FlxCore *)self->player, any_fn(self, (void *)PlayState_PlayerBumped));
 	if ((Math_abs((AS3_NN(Player *, self->player)->x - AS3_NN(Kitty *, self->kitty)->x)) < 30) && (Math_abs((AS3_NN(Player *, self->player)->y - AS3_NN(Kitty *, self->kitty)->y)) < 30)) {
-		FlxG_score = AS3_INT(self->clock);
+		_t6 = &FlxG_class, FlxG_score = AS3_INT(self->clock);
 		V_FlxCore_destroy(((FlxSound *)any_cast(List_get(self->songs, 0), &FlxSound_class)));
 		V_FlxCore_destroy(((FlxSound *)any_cast(List_get(self->songs, 1), &FlxSound_class)));
 		V_FlxCore_destroy(((FlxSound *)any_cast(List_get(self->songs, 2), &FlxSound_class)));
@@ -439,7 +444,7 @@ void PlayState_update(PlayState *self)
 		(FlxG_inited ? (void)0 : FlxG_static_init()), FlxG_switchState(&PlayState_class);
 	}
 	if ((((AS3_NN(FlxMouse *, FlxG_mouse)->x + FlxG_scroll->x) > ((int64_t)320 - 80)) && ((AS3_NN(FlxMouse *, FlxG_mouse)->y + FlxG_scroll->y) < 16)) && FlxMouse_justPressed((FlxMouse *)FlxG_mouse)) {
-		_t2 = URLRequest_new("http://maxgames.com"), pkgfn_navigateToURL_call(_t2, "_blank");
+		_t7 = URLRequest_new("http://maxgames.com"), pkgfn_navigateToURL_call(_t7, "_blank");
 	}
 }
 
