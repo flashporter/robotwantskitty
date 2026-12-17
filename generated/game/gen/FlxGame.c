@@ -48,6 +48,7 @@ static const As3GcRef FlxGame_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxGame, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxGame, _clipBd), 0},
 	{(uint16_t)offsetof(FlxGame, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame, _ct), 0},
 	{(uint16_t)offsetof(FlxGame, focusRect), 1},
@@ -85,7 +86,7 @@ const As3Class FlxGame_class = {
 	"FlxGame", &Sprite_class, NULL,
 	.gvt = &FlxGame_gvt,
 	.gcRefs = FlxGame_gcRefs,
-	.gcRefCount = 45,
+	.gcRefCount = 46,
 };
 
 FlxGame *FlxGame_new(uint32_t param1, uint32_t param2, const void *param3, uint32_t param4, Number param5, bool param6, Number param7, const void *param8, const void *param9, uint32_t param10, uint32_t param11)

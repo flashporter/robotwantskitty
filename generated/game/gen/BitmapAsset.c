@@ -128,6 +128,7 @@ static const As3GcRef BitmapAsset_gcRefs[] = {
 	{(uint16_t)offsetof(BitmapAsset, opaqueBackground), 1},
 	{(uint16_t)offsetof(BitmapAsset, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BitmapAsset, scale9Grid), 0},
+	{(uint16_t)offsetof(BitmapAsset, _clipBd), 0},
 	{(uint16_t)offsetof(BitmapAsset, _cacheBd), 0},
 	{(uint16_t)offsetof(BitmapAsset, _ct), 0},
 	{(uint16_t)offsetof(BitmapAsset, bitmapData), 0},
@@ -137,7 +138,7 @@ const As3Class BitmapAsset_class = {
 	"BitmapAsset", &FlexBitmap_class, NULL,
 	.gvt = &BitmapAsset_gvt,
 	.gcRefs = BitmapAsset_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 BitmapAsset *BitmapAsset_new(BitmapData *param1, const char *param2, bool param3)

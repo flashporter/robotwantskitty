@@ -126,6 +126,7 @@ static const As3GcRef Player_PlayerImage_gcRefs[] = {
 	{(uint16_t)offsetof(Player_PlayerImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(Player_PlayerImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Player_PlayerImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Player_PlayerImage, _clipBd), 0},
 	{(uint16_t)offsetof(Player_PlayerImage, _cacheBd), 0},
 	{(uint16_t)offsetof(Player_PlayerImage, _ct), 0},
 	{(uint16_t)offsetof(Player_PlayerImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Player_PlayerImage_class = {
 	"Player_PlayerImage", &BitmapAsset_class, (void *(*)(void))Player_PlayerImage_new,
 	.gvt = &Player_PlayerImage_gvt,
 	.gcRefs = Player_PlayerImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Player_PlayerImage *Player_PlayerImage_new(void)

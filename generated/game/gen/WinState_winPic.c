@@ -126,6 +126,7 @@ static const As3GcRef WinState_winPic_gcRefs[] = {
 	{(uint16_t)offsetof(WinState_winPic, opaqueBackground), 1},
 	{(uint16_t)offsetof(WinState_winPic, accessibilityProperties), 1},
 	{(uint16_t)offsetof(WinState_winPic, scale9Grid), 0},
+	{(uint16_t)offsetof(WinState_winPic, _clipBd), 0},
 	{(uint16_t)offsetof(WinState_winPic, _cacheBd), 0},
 	{(uint16_t)offsetof(WinState_winPic, _ct), 0},
 	{(uint16_t)offsetof(WinState_winPic, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class WinState_winPic_class = {
 	"WinState_winPic", &BitmapAsset_class, (void *(*)(void))WinState_winPic_new,
 	.gvt = &WinState_winPic_gvt,
 	.gcRefs = WinState_winPic_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 WinState_winPic *WinState_winPic_new(void)

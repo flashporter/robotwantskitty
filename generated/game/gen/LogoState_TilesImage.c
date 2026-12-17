@@ -126,6 +126,7 @@ static const As3GcRef LogoState_TilesImage_gcRefs[] = {
 	{(uint16_t)offsetof(LogoState_TilesImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(LogoState_TilesImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LogoState_TilesImage, scale9Grid), 0},
+	{(uint16_t)offsetof(LogoState_TilesImage, _clipBd), 0},
 	{(uint16_t)offsetof(LogoState_TilesImage, _cacheBd), 0},
 	{(uint16_t)offsetof(LogoState_TilesImage, _ct), 0},
 	{(uint16_t)offsetof(LogoState_TilesImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class LogoState_TilesImage_class = {
 	"LogoState_TilesImage", &BitmapAsset_class, (void *(*)(void))LogoState_TilesImage_new,
 	.gvt = &LogoState_TilesImage_gvt,
 	.gcRefs = LogoState_TilesImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 LogoState_TilesImage *LogoState_TilesImage_new(void)

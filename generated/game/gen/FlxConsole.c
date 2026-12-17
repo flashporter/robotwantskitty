@@ -43,6 +43,7 @@ static const As3GcRef FlxConsole_gcRefs[] = {
 	{(uint16_t)offsetof(FlxConsole, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxConsole, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxConsole, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxConsole, _clipBd), 0},
 	{(uint16_t)offsetof(FlxConsole, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxConsole, _ct), 0},
 	{(uint16_t)offsetof(FlxConsole, focusRect), 1},
@@ -61,7 +62,7 @@ const As3Class FlxConsole_class = {
 	"FlxConsole", &Sprite_class, NULL,
 	.gvt = &FlxConsole_gvt,
 	.gcRefs = FlxConsole_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 FlxConsole *FlxConsole_new(uint32_t param1, uint32_t param2, uint32_t param3)

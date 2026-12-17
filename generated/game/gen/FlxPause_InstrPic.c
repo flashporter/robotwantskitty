@@ -126,6 +126,7 @@ static const As3GcRef FlxPause_InstrPic_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPause_InstrPic, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxPause_InstrPic, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPause_InstrPic, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPause_InstrPic, _clipBd), 0},
 	{(uint16_t)offsetof(FlxPause_InstrPic, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPause_InstrPic, _ct), 0},
 	{(uint16_t)offsetof(FlxPause_InstrPic, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class FlxPause_InstrPic_class = {
 	"FlxPause_InstrPic", &BitmapAsset_class, (void *(*)(void))FlxPause_InstrPic_new,
 	.gvt = &FlxPause_InstrPic_gvt,
 	.gcRefs = FlxPause_InstrPic_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 FlxPause_InstrPic *FlxPause_InstrPic_new(void)

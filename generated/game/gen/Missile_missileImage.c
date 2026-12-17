@@ -126,6 +126,7 @@ static const As3GcRef Missile_missileImage_gcRefs[] = {
 	{(uint16_t)offsetof(Missile_missileImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(Missile_missileImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Missile_missileImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Missile_missileImage, _clipBd), 0},
 	{(uint16_t)offsetof(Missile_missileImage, _cacheBd), 0},
 	{(uint16_t)offsetof(Missile_missileImage, _ct), 0},
 	{(uint16_t)offsetof(Missile_missileImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Missile_missileImage_class = {
 	"Missile_missileImage", &BitmapAsset_class, (void *(*)(void))Missile_missileImage_new,
 	.gvt = &Missile_missileImage_gvt,
 	.gcRefs = Missile_missileImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Missile_missileImage *Missile_missileImage_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Bomb_LaserImage_gcRefs[] = {
 	{(uint16_t)offsetof(Bomb_LaserImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(Bomb_LaserImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Bomb_LaserImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Bomb_LaserImage, _clipBd), 0},
 	{(uint16_t)offsetof(Bomb_LaserImage, _cacheBd), 0},
 	{(uint16_t)offsetof(Bomb_LaserImage, _ct), 0},
 	{(uint16_t)offsetof(Bomb_LaserImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Bomb_LaserImage_class = {
 	"Bomb_LaserImage", &BitmapAsset_class, (void *(*)(void))Bomb_LaserImage_new,
 	.gvt = &Bomb_LaserImage_gvt,
 	.gcRefs = Bomb_LaserImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Bomb_LaserImage *Bomb_LaserImage_new(void)

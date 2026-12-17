@@ -126,6 +126,7 @@ static const As3GcRef LogoState_LogoImage_gcRefs[] = {
 	{(uint16_t)offsetof(LogoState_LogoImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(LogoState_LogoImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LogoState_LogoImage, scale9Grid), 0},
+	{(uint16_t)offsetof(LogoState_LogoImage, _clipBd), 0},
 	{(uint16_t)offsetof(LogoState_LogoImage, _cacheBd), 0},
 	{(uint16_t)offsetof(LogoState_LogoImage, _ct), 0},
 	{(uint16_t)offsetof(LogoState_LogoImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class LogoState_LogoImage_class = {
 	"LogoState_LogoImage", &BitmapAsset_class, (void *(*)(void))LogoState_LogoImage_new,
 	.gvt = &LogoState_LogoImage_gvt,
 	.gcRefs = LogoState_LogoImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 LogoState_LogoImage *LogoState_LogoImage_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Boss_BlastImage_gcRefs[] = {
 	{(uint16_t)offsetof(Boss_BlastImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(Boss_BlastImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Boss_BlastImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Boss_BlastImage, _clipBd), 0},
 	{(uint16_t)offsetof(Boss_BlastImage, _cacheBd), 0},
 	{(uint16_t)offsetof(Boss_BlastImage, _ct), 0},
 	{(uint16_t)offsetof(Boss_BlastImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Boss_BlastImage_class = {
 	"Boss_BlastImage", &BitmapAsset_class, (void *(*)(void))Boss_BlastImage_new,
 	.gvt = &Boss_BlastImage_gvt,
 	.gcRefs = Boss_BlastImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Boss_BlastImage *Boss_BlastImage_new(void)

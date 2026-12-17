@@ -46,6 +46,7 @@ static const As3GcRef TitleState_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState, opaqueBackground), 1},
 	{(uint16_t)offsetof(TitleState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState, scale9Grid), 0},
+	{(uint16_t)offsetof(TitleState, _clipBd), 0},
 	{(uint16_t)offsetof(TitleState, _cacheBd), 0},
 	{(uint16_t)offsetof(TitleState, _ct), 0},
 	{(uint16_t)offsetof(TitleState, focusRect), 1},
@@ -94,7 +95,7 @@ const As3Class TitleState_class = {
 	"TitleState", &FlxState_class, (void *(*)(void))TitleState_new,
 	.gvt = &TitleState_gvt,
 	.gcRefs = TitleState_gcRefs,
-	.gcRefCount = 56,
+	.gcRefCount = 57,
 };
 
 TitleState *TitleState_new(void)

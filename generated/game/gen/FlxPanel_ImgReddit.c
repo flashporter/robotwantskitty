@@ -126,6 +126,7 @@ static const As3GcRef FlxPanel_ImgReddit_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPanel_ImgReddit, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgReddit, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgReddit, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgReddit, _clipBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgReddit, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgReddit, _ct), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgReddit, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class FlxPanel_ImgReddit_class = {
 	"FlxPanel_ImgReddit", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgReddit_new,
 	.gvt = &FlxPanel_ImgReddit_gvt,
 	.gcRefs = FlxPanel_ImgReddit_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 FlxPanel_ImgReddit *FlxPanel_ImgReddit_new(void)

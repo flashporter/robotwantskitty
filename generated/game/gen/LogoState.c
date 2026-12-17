@@ -44,6 +44,7 @@ static const As3GcRef LogoState_gcRefs[] = {
 	{(uint16_t)offsetof(LogoState, opaqueBackground), 1},
 	{(uint16_t)offsetof(LogoState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LogoState, scale9Grid), 0},
+	{(uint16_t)offsetof(LogoState, _clipBd), 0},
 	{(uint16_t)offsetof(LogoState, _cacheBd), 0},
 	{(uint16_t)offsetof(LogoState, _ct), 0},
 	{(uint16_t)offsetof(LogoState, focusRect), 1},
@@ -77,7 +78,7 @@ const As3Class LogoState_class = {
 	"LogoState", &FlxState_class, (void *(*)(void))LogoState_new,
 	.gvt = &LogoState_gvt,
 	.gcRefs = LogoState_gcRefs,
-	.gcRefCount = 41,
+	.gcRefCount = 42,
 };
 
 LogoState *LogoState_new(void)

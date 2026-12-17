@@ -126,6 +126,7 @@ static const As3GcRef FlxPanel_ImgTwitter_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _clipBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, _ct), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgTwitter, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class FlxPanel_ImgTwitter_class = {
 	"FlxPanel_ImgTwitter", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgTwitter_new,
 	.gvt = &FlxPanel_ImgTwitter_gvt,
 	.gcRefs = FlxPanel_ImgTwitter_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 FlxPanel_ImgTwitter *FlxPanel_ImgTwitter_new(void)

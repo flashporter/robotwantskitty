@@ -126,6 +126,7 @@ static const As3GcRef WinState_LogoImage_gcRefs[] = {
 	{(uint16_t)offsetof(WinState_LogoImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(WinState_LogoImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(WinState_LogoImage, scale9Grid), 0},
+	{(uint16_t)offsetof(WinState_LogoImage, _clipBd), 0},
 	{(uint16_t)offsetof(WinState_LogoImage, _cacheBd), 0},
 	{(uint16_t)offsetof(WinState_LogoImage, _ct), 0},
 	{(uint16_t)offsetof(WinState_LogoImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class WinState_LogoImage_class = {
 	"WinState_LogoImage", &BitmapAsset_class, (void *(*)(void))WinState_LogoImage_new,
 	.gvt = &WinState_LogoImage_gvt,
 	.gcRefs = WinState_LogoImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 WinState_LogoImage *WinState_LogoImage_new(void)

@@ -47,6 +47,7 @@ static const As3GcRef FlxLogoPixel_gcRefs[] = {
 	{(uint16_t)offsetof(FlxLogoPixel, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxLogoPixel, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxLogoPixel, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, _clipBd), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, _ct), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, focusRect), 1},
@@ -61,7 +62,7 @@ const As3Class FlxLogoPixel_class = {
 	"FlxLogoPixel", &Sprite_class, NULL,
 	.gvt = &FlxLogoPixel_gvt,
 	.gcRefs = FlxLogoPixel_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 23,
 };
 
 FlxLogoPixel *FlxLogoPixel_new(int32_t param1, int32_t param2, uint32_t param3, uint32_t param4, uint32_t param5)

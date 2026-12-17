@@ -126,6 +126,7 @@ static const As3GcRef FlxPanel_ImgDigg_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPanel_ImgDigg, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgDigg, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgDigg, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDigg, _clipBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDigg, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDigg, _ct), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDigg, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class FlxPanel_ImgDigg_class = {
 	"FlxPanel_ImgDigg", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgDigg_new,
 	.gvt = &FlxPanel_ImgDigg_gvt,
 	.gcRefs = FlxPanel_ImgDigg_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 FlxPanel_ImgDigg *FlxPanel_ImgDigg_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Kitty_KittyImage_gcRefs[] = {
 	{(uint16_t)offsetof(Kitty_KittyImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(Kitty_KittyImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Kitty_KittyImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Kitty_KittyImage, _clipBd), 0},
 	{(uint16_t)offsetof(Kitty_KittyImage, _cacheBd), 0},
 	{(uint16_t)offsetof(Kitty_KittyImage, _ct), 0},
 	{(uint16_t)offsetof(Kitty_KittyImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Kitty_KittyImage_class = {
 	"Kitty_KittyImage", &BitmapAsset_class, (void *(*)(void))Kitty_KittyImage_new,
 	.gvt = &Kitty_KittyImage_gvt,
 	.gcRefs = Kitty_KittyImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Kitty_KittyImage *Kitty_KittyImage_new(void)

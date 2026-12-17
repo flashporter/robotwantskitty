@@ -126,6 +126,7 @@ static const As3GcRef InstrState_CursorImage_gcRefs[] = {
 	{(uint16_t)offsetof(InstrState_CursorImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(InstrState_CursorImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(InstrState_CursorImage, scale9Grid), 0},
+	{(uint16_t)offsetof(InstrState_CursorImage, _clipBd), 0},
 	{(uint16_t)offsetof(InstrState_CursorImage, _cacheBd), 0},
 	{(uint16_t)offsetof(InstrState_CursorImage, _ct), 0},
 	{(uint16_t)offsetof(InstrState_CursorImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class InstrState_CursorImage_class = {
 	"InstrState_CursorImage", &BitmapAsset_class, (void *(*)(void))InstrState_CursorImage_new,
 	.gvt = &InstrState_CursorImage_gvt,
 	.gcRefs = InstrState_CursorImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 InstrState_CursorImage *InstrState_CursorImage_new(void)

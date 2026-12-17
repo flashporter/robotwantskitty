@@ -48,6 +48,7 @@ static const As3GcRef MyKong_gcRefs[] = {
 	{(uint16_t)offsetof(MyKong, opaqueBackground), 1},
 	{(uint16_t)offsetof(MyKong, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MyKong, scale9Grid), 0},
+	{(uint16_t)offsetof(MyKong, _clipBd), 0},
 	{(uint16_t)offsetof(MyKong, _cacheBd), 0},
 	{(uint16_t)offsetof(MyKong, _ct), 0},
 	{(uint16_t)offsetof(MyKong, focusRect), 1},
@@ -62,7 +63,7 @@ const As3Class MyKong_class = {
 	"MyKong", &Sprite_class, (void *(*)(void))MyKong_new,
 	.gvt = &MyKong_gvt,
 	.gcRefs = MyKong_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 23,
 };
 
 MyKong *MyKong_new(void)

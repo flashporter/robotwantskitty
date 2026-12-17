@@ -126,6 +126,7 @@ static const As3GcRef Alien_BlastImage_gcRefs[] = {
 	{(uint16_t)offsetof(Alien_BlastImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(Alien_BlastImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Alien_BlastImage, scale9Grid), 0},
+	{(uint16_t)offsetof(Alien_BlastImage, _clipBd), 0},
 	{(uint16_t)offsetof(Alien_BlastImage, _cacheBd), 0},
 	{(uint16_t)offsetof(Alien_BlastImage, _ct), 0},
 	{(uint16_t)offsetof(Alien_BlastImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Alien_BlastImage_class = {
 	"Alien_BlastImage", &BitmapAsset_class, (void *(*)(void))Alien_BlastImage_new,
 	.gvt = &Alien_BlastImage_gvt,
 	.gcRefs = Alien_BlastImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Alien_BlastImage *Alien_BlastImage_new(void)

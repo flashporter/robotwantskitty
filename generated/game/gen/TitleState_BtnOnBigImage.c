@@ -126,6 +126,7 @@ static const As3GcRef TitleState_BtnOnBigImage_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, scale9Grid), 0},
+	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _clipBd), 0},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _cacheBd), 0},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, _ct), 0},
 	{(uint16_t)offsetof(TitleState_BtnOnBigImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class TitleState_BtnOnBigImage_class = {
 	"TitleState_BtnOnBigImage", &BitmapAsset_class, (void *(*)(void))TitleState_BtnOnBigImage_new,
 	.gvt = &TitleState_BtnOnBigImage_gvt,
 	.gcRefs = TitleState_BtnOnBigImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 TitleState_BtnOnBigImage *TitleState_BtnOnBigImage_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef InstrState_BtnOffImage_gcRefs[] = {
 	{(uint16_t)offsetof(InstrState_BtnOffImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(InstrState_BtnOffImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(InstrState_BtnOffImage, scale9Grid), 0},
+	{(uint16_t)offsetof(InstrState_BtnOffImage, _clipBd), 0},
 	{(uint16_t)offsetof(InstrState_BtnOffImage, _cacheBd), 0},
 	{(uint16_t)offsetof(InstrState_BtnOffImage, _ct), 0},
 	{(uint16_t)offsetof(InstrState_BtnOffImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class InstrState_BtnOffImage_class = {
 	"InstrState_BtnOffImage", &BitmapAsset_class, (void *(*)(void))InstrState_BtnOffImage_new,
 	.gvt = &InstrState_BtnOffImage_gvt,
 	.gcRefs = InstrState_BtnOffImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 InstrState_BtnOffImage *InstrState_BtnOffImage_new(void)

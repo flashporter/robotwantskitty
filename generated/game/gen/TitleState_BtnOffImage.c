@@ -126,6 +126,7 @@ static const As3GcRef TitleState_BtnOffImage_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_BtnOffImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, scale9Grid), 0},
+	{(uint16_t)offsetof(TitleState_BtnOffImage, _clipBd), 0},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, _cacheBd), 0},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, _ct), 0},
 	{(uint16_t)offsetof(TitleState_BtnOffImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class TitleState_BtnOffImage_class = {
 	"TitleState_BtnOffImage", &BitmapAsset_class, (void *(*)(void))TitleState_BtnOffImage_new,
 	.gvt = &TitleState_BtnOffImage_gvt,
 	.gcRefs = TitleState_BtnOffImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 TitleState_BtnOffImage *TitleState_BtnOffImage_new(void)

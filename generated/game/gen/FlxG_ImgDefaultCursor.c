@@ -126,6 +126,7 @@ static const As3GcRef FlxG_ImgDefaultCursor_gcRefs[] = {
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _clipBd), 0},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, _ct), 0},
 	{(uint16_t)offsetof(FlxG_ImgDefaultCursor, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class FlxG_ImgDefaultCursor_class = {
 	"FlxG_ImgDefaultCursor", &BitmapAsset_class, (void *(*)(void))FlxG_ImgDefaultCursor_new,
 	.gvt = &FlxG_ImgDefaultCursor_gvt,
 	.gcRefs = FlxG_ImgDefaultCursor_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 FlxG_ImgDefaultCursor *FlxG_ImgDefaultCursor_new(void)

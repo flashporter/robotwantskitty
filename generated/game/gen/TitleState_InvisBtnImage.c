@@ -126,6 +126,7 @@ static const As3GcRef TitleState_InvisBtnImage_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_InvisBtnImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(TitleState_InvisBtnImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_InvisBtnImage, scale9Grid), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtnImage, _clipBd), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtnImage, _cacheBd), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtnImage, _ct), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtnImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class TitleState_InvisBtnImage_class = {
 	"TitleState_InvisBtnImage", &BitmapAsset_class, (void *(*)(void))TitleState_InvisBtnImage_new,
 	.gvt = &TitleState_InvisBtnImage_gvt,
 	.gcRefs = TitleState_InvisBtnImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 TitleState_InvisBtnImage *TitleState_InvisBtnImage_new(void)

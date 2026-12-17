@@ -126,6 +126,7 @@ static const As3GcRef TitleState_TitleImage_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_TitleImage, opaqueBackground), 1},
 	{(uint16_t)offsetof(TitleState_TitleImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_TitleImage, scale9Grid), 0},
+	{(uint16_t)offsetof(TitleState_TitleImage, _clipBd), 0},
 	{(uint16_t)offsetof(TitleState_TitleImage, _cacheBd), 0},
 	{(uint16_t)offsetof(TitleState_TitleImage, _ct), 0},
 	{(uint16_t)offsetof(TitleState_TitleImage, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class TitleState_TitleImage_class = {
 	"TitleState_TitleImage", &BitmapAsset_class, (void *(*)(void))TitleState_TitleImage_new,
 	.gvt = &TitleState_TitleImage_gvt,
 	.gcRefs = TitleState_TitleImage_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 TitleState_TitleImage *TitleState_TitleImage_new(void)
