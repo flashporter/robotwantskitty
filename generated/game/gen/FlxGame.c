@@ -49,6 +49,7 @@ static const As3GcRef FlxGame_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame, _clipBd), 0},
+	{(uint16_t)offsetof(FlxGame, _filterBd), 0},
 	{(uint16_t)offsetof(FlxGame, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame, _ct), 0},
 	{(uint16_t)offsetof(FlxGame, focusRect), 1},
@@ -86,7 +87,7 @@ const As3Class FlxGame_class = {
 	"FlxGame", &Sprite_class, NULL,
 	.gvt = &FlxGame_gvt,
 	.gcRefs = FlxGame_gcRefs,
-	.gcRefCount = 46,
+	.gcRefCount = 47,
 };
 
 FlxGame *FlxGame_new(uint32_t param1, uint32_t param2, const void *param3, uint32_t param4, Number param5, bool param6, Number param7, const void *param8, const void *param9, uint32_t param10, uint32_t param11)
@@ -220,10 +221,10 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 			AS3_NN(Sprite *, self->_buffer)->x = AS3_NN(FlxQuake *, self->_quake)->x;
 			AS3_NN(Sprite *, self->_buffer)->y = AS3_NN(FlxQuake *, self->_quake)->y;
 			if (self->_flipped) {
-				_t1 = (*Rectangle_alloc(0, 0, V_DisplayObject_get_width(self->_bmpFront), V_DisplayObject_get_height(self->_bmpFront))), BitmapData_fillRect((BitmapData *)(AS3_NN(Bitmap *, self->_bmpFront)->bitmapData), _t1, AS3_UINT(self->_bgColor));
+				_t1 = Rectangle_new(0, 0, V_DisplayObject_get_width(self->_bmpFront), V_DisplayObject_get_height(self->_bmpFront)), BitmapData_fillRect((BitmapData *)(AS3_NN(Bitmap *, self->_bmpFront)->bitmapData), _t1, AS3_UINT(self->_bgColor));
 				FlxG_buffer = AS3_NN(Bitmap *, self->_bmpFront)->bitmapData;
 			} else {
-				_t2 = (*Rectangle_alloc(0, 0, V_DisplayObject_get_width(self->_bmpBack), V_DisplayObject_get_height(self->_bmpBack))), BitmapData_fillRect((BitmapData *)(AS3_NN(Bitmap *, self->_bmpBack)->bitmapData), _t2, AS3_UINT(self->_bgColor));
+				_t2 = Rectangle_new(0, 0, V_DisplayObject_get_width(self->_bmpBack), V_DisplayObject_get_height(self->_bmpBack)), BitmapData_fillRect((BitmapData *)(AS3_NN(Bitmap *, self->_bmpBack)->bitmapData), _t2, AS3_UINT(self->_bgColor));
 				FlxG_buffer = AS3_NN(Bitmap *, self->_bmpBack)->bitmapData;
 			}
 			FlxState_render((FlxState *)self->_curState);
@@ -259,7 +260,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 				AS3_NN(Bitmap *, self->_poweredBy)->y = ((_loc7_ + ((Number)_loc6_ * 4)) + 16);
 				_loc9_ = as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform));
 				ColorTransform_set_color(_loc9_, self->_fc);
-				_t4 = (*Rectangle_alloc(0, 0, V_DisplayObject_get_width(self->_poweredBy), V_DisplayObject_get_height(self->_poweredBy))), BitmapData_colorTransform((BitmapData *)(AS3_NN(Bitmap *, self->_poweredBy)->bitmapData), _t4, (const ColorTransform *)_loc9_);
+				_t4 = Rectangle_new(0, 0, V_DisplayObject_get_width(self->_poweredBy), V_DisplayObject_get_height(self->_poweredBy)), BitmapData_colorTransform((BitmapData *)(AS3_NN(Bitmap *, self->_poweredBy)->bitmapData), _t4, (const ColorTransform *)_loc9_);
 				DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_poweredBy);
 				AS3_STORE_FIELD(Bitmap *, self, self->_logoFade, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new(AS3_INT(((Number)FlxG_width * self->_zoom)), AS3_INT(((Number)FlxG_height * self->_zoom)), true, 4278190080u), "auto", false)), Bitmap));
 				AS3_NN(Bitmap *, self->_logoFade)->x = ((Number)self->_gameXOffset * self->_zoom);
@@ -270,8 +271,8 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 			}
 			self->_logoTimer += self->_elapsed;
 			_loc2_ = 0;
-			while (_loc2_ < AS3_NN(As3List *, self->_f)->length) {
-				dyn_callv_site(&_dx2, &FlxGame_class, List_get(self->_f, (int32_t)(_loc2_)), "update", 0, NULL);
+			while (_loc2_ < List_length(AS3_NN(As3List *, self->_f))) {
+				dyn_callv_site(&_dx2, &FlxGame_class, List_getU(self->_f, _loc2_), "update", 0, NULL);
 				_loc2_++;
 			}
 			if (AS3_NN(Bitmap *, self->_logoFade)->alpha > 0) {
@@ -280,8 +281,8 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 			if (self->_logoTimer > 2) {
 				DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_poweredBy);
 				_loc2_ = 0;
-				while (_loc2_ < AS3_NN(As3List *, self->_f)->length) {
-					DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, AS3_ITEM_TO(DisplayObject *, List_get(self->_f, (int32_t)(_loc2_)), List_getObj(self->_f, (int32_t)(_loc2_)), &DisplayObject_class));
+				while (_loc2_ < List_length(AS3_NN(As3List *, self->_f))) {
+					DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, AS3_ANY_TO(DisplayObject *, List_getU(self->_f, _loc2_), &DisplayObject_class));
 					_loc2_++;
 				}
 				List_setLength(self->_f, 0, ANY_UNDEF);
@@ -530,11 +531,11 @@ void FlxGame_showSoundTray(FlxGame *self)
 		_loc1_ = 0;
 	}
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, self->_soundTrayBars)->length) {
+	while (_loc2_ < List_length(AS3_NN(As3List *, self->_soundTrayBars))) {
 		if (_loc2_ < _loc1_) {
-			dyn_set_site(&_dx3, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(1));
+			dyn_set_site(&_dx3, &FlxGame_class, List_getU(self->_soundTrayBars, _loc2_), "alpha", any_num(1));
 		} else {
-			dyn_set_site(&_dx4, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(0.5));
+			dyn_set_site(&_dx4, &FlxGame_class, List_getU(self->_soundTrayBars, _loc2_), "alpha", any_num(0.5));
 		}
 		_loc2_++;
 	}

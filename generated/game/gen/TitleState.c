@@ -47,6 +47,7 @@ static const As3GcRef TitleState_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState, scale9Grid), 0},
 	{(uint16_t)offsetof(TitleState, _clipBd), 0},
+	{(uint16_t)offsetof(TitleState, _filterBd), 0},
 	{(uint16_t)offsetof(TitleState, _cacheBd), 0},
 	{(uint16_t)offsetof(TitleState, _ct), 0},
 	{(uint16_t)offsetof(TitleState, focusRect), 1},
@@ -95,7 +96,7 @@ const As3Class TitleState_class = {
 	"TitleState", &FlxState_class, (void *(*)(void))TitleState_new,
 	.gvt = &TitleState_gvt,
 	.gcRefs = TitleState_gcRefs,
-	.gcRefCount = 57,
+	.gcRefCount = 58,
 };
 
 TitleState *TitleState_new(void)
@@ -226,9 +227,9 @@ void TitleState_LoadTitleMap(TitleState *self)
 		_loc2_ = 0;
 		while (_loc2_ < 22) {
 			if (_loc3_ < 14) {
-				List_set(_loc1_, AS3_INT((_loc2_ + ((Number)_loc3_ * 22))), any_num(((26 + as3_mod(_loc2_, 2)) + (2 * (as3_mod(_loc3_, 2))))));
+				List_setN(_loc1_, (_loc2_ + ((Number)_loc3_ * 22)), any_num(((26 + as3_mod(_loc2_, 2)) + (2 * (as3_mod(_loc3_, 2))))));
 			} else {
-				_t1 = _loc1_, _t2 = (_loc2_ + ((Number)_loc3_ * 22)), _t4 = (_t3 = (51 + as3_mod(_loc2_, 2)), (_t3 + ((Number)(int32_t)((_loc3_ == 15)) * 2))), List_set(_t1, AS3_INT(_t2), any_num(_t4));
+				_t1 = _loc1_, _t2 = (_loc2_ + ((Number)_loc3_ * 22)), _t4 = (_t3 = (51 + as3_mod(_loc2_, 2)), (_t3 + ((Number)(int32_t)((_loc3_ == 15)) * 2))), List_setN(_t1, _t2, any_num(_t4));
 			}
 			_loc2_++;
 		}

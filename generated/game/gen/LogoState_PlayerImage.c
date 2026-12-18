@@ -127,6 +127,7 @@ static const As3GcRef LogoState_PlayerImage_gcRefs[] = {
 	{(uint16_t)offsetof(LogoState_PlayerImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LogoState_PlayerImage, scale9Grid), 0},
 	{(uint16_t)offsetof(LogoState_PlayerImage, _clipBd), 0},
+	{(uint16_t)offsetof(LogoState_PlayerImage, _filterBd), 0},
 	{(uint16_t)offsetof(LogoState_PlayerImage, _cacheBd), 0},
 	{(uint16_t)offsetof(LogoState_PlayerImage, _ct), 0},
 	{(uint16_t)offsetof(LogoState_PlayerImage, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class LogoState_PlayerImage_class = {
 	"LogoState_PlayerImage", &BitmapAsset_class, (void *(*)(void))LogoState_PlayerImage_new,
 	.gvt = &LogoState_PlayerImage_gvt,
 	.gcRefs = LogoState_PlayerImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 LogoState_PlayerImage *LogoState_PlayerImage_new(void)

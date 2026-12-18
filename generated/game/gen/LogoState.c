@@ -45,6 +45,7 @@ static const As3GcRef LogoState_gcRefs[] = {
 	{(uint16_t)offsetof(LogoState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LogoState, scale9Grid), 0},
 	{(uint16_t)offsetof(LogoState, _clipBd), 0},
+	{(uint16_t)offsetof(LogoState, _filterBd), 0},
 	{(uint16_t)offsetof(LogoState, _cacheBd), 0},
 	{(uint16_t)offsetof(LogoState, _ct), 0},
 	{(uint16_t)offsetof(LogoState, focusRect), 1},
@@ -78,7 +79,7 @@ const As3Class LogoState_class = {
 	"LogoState", &FlxState_class, (void *(*)(void))LogoState_new,
 	.gvt = &LogoState_gvt,
 	.gcRefs = LogoState_gcRefs,
-	.gcRefCount = 42,
+	.gcRefCount = 43,
 };
 
 LogoState *LogoState_new(void)
@@ -143,7 +144,7 @@ void LogoState_ctor(LogoState *self)
 	_loc1_ = LIST(any_str("FREE"), any_str("INTERNET"), any_str("GAMES"), any_str("TO"), any_str("THE"), any_str("MAX"));
 	_loc2_ = LIST(any_num(60), any_num(90), any_num(145), any_num(182), any_num(203), any_num(231));
 	_loc3_ = 0;
-	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, _loc1_)->length)) {
+	while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, _loc1_)))) {
 		_t1 = self->texts, _t2 = _loc3_, _t3 = FlxText_new(any_to_num(List_get(_loc2_, _loc3_)), 150, 100, any_coerce_str(List_get(_loc1_, _loc3_)), 4294967295u, NULL, 8, "left"), List_set(_t1, _t2, any_obj(_t3));
 		AS3_NN(FlxText *, (AS3_AS(any_to_inst(List_get(self->texts, _loc3_)), FlxText)))->exists = false;
 		(AS3_NN(FlxText *, (AS3_AS(any_to_inst(List_get(self->texts, _loc3_)), FlxText)))->scrollFactor)->x = 0;
@@ -225,9 +226,9 @@ void LogoState_LoadTitleMap(LogoState *self)
 		_loc2_ = 0;
 		while (_loc2_ < 22) {
 			if (_loc3_ < 14) {
-				List_set(_loc1_, AS3_INT((_loc2_ + ((Number)_loc3_ * 22))), any_num(((26 + as3_mod(_loc2_, 2)) + (2 * (as3_mod(_loc3_, 2))))));
+				List_setN(_loc1_, (_loc2_ + ((Number)_loc3_ * 22)), any_num(((26 + as3_mod(_loc2_, 2)) + (2 * (as3_mod(_loc3_, 2))))));
 			} else {
-				_t1 = _loc1_, _t2 = (_loc2_ + ((Number)_loc3_ * 22)), _t4 = (_t3 = (51 + as3_mod(_loc2_, 2)), (_t3 + ((Number)(int32_t)((_loc3_ == 15)) * 2))), List_set(_t1, AS3_INT(_t2), any_num(_t4));
+				_t1 = _loc1_, _t2 = (_loc2_ + ((Number)_loc3_ * 22)), _t4 = (_t3 = (51 + as3_mod(_loc2_, 2)), (_t3 + ((Number)(int32_t)((_loc3_ == 15)) * 2))), List_setN(_t1, _t2, any_num(_t4));
 			}
 			_loc2_++;
 		}

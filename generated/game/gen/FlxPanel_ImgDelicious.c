@@ -127,6 +127,7 @@ static const As3GcRef FlxPanel_ImgDelicious_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _clipBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _filterBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _ct), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class FlxPanel_ImgDelicious_class = {
 	"FlxPanel_ImgDelicious", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgDelicious_new,
 	.gvt = &FlxPanel_ImgDelicious_gvt,
 	.gcRefs = FlxPanel_ImgDelicious_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlxPanel_ImgDelicious *FlxPanel_ImgDelicious_new(void)

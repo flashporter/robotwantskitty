@@ -46,6 +46,7 @@ static const As3GcRef FlexBitmap_gcRefs[] = {
 	{(uint16_t)offsetof(FlexBitmap, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlexBitmap, scale9Grid), 0},
 	{(uint16_t)offsetof(FlexBitmap, _clipBd), 0},
+	{(uint16_t)offsetof(FlexBitmap, _filterBd), 0},
 	{(uint16_t)offsetof(FlexBitmap, _cacheBd), 0},
 	{(uint16_t)offsetof(FlexBitmap, _ct), 0},
 	{(uint16_t)offsetof(FlexBitmap, bitmapData), 0},
@@ -55,7 +56,7 @@ const As3Class FlexBitmap_class = {
 	"FlexBitmap", &Bitmap_class, NULL,
 	.gvt = &FlexBitmap_gvt,
 	.gcRefs = FlexBitmap_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlexBitmap *FlexBitmap_new(BitmapData *param1, const char *param2, bool param3)

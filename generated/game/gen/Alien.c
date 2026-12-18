@@ -138,7 +138,7 @@ void Alien_update(Alien *self)
 	_loc2_ = AS3_INT((self->y + 16));
 	_loc1_ = AS3_INT(((Number)_loc1_ / 16));
 	_loc2_ = AS3_INT(((Number)_loc2_ / 16));
-	if (any_to_num(List_get(self->map, AS3_INT((_loc1_ + ((Number)_loc2_ * self->mapWidth))))) < 50) {
+	if (any_to_num(List_getN(self->map, (_loc1_ + ((Number)_loc2_ * self->mapWidth)))) < 50) {
 		self->velocity->x = (-self->velocity->x);
 	}
 	if (self->velocity->x > 0) {

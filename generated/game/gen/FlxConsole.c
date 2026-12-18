@@ -44,6 +44,7 @@ static const As3GcRef FlxConsole_gcRefs[] = {
 	{(uint16_t)offsetof(FlxConsole, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxConsole, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxConsole, _clipBd), 0},
+	{(uint16_t)offsetof(FlxConsole, _filterBd), 0},
 	{(uint16_t)offsetof(FlxConsole, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxConsole, _ct), 0},
 	{(uint16_t)offsetof(FlxConsole, focusRect), 1},
@@ -62,7 +63,7 @@ const As3Class FlxConsole_class = {
 	"FlxConsole", &Sprite_class, NULL,
 	.gvt = &FlxConsole_gvt,
 	.gcRefs = FlxConsole_gcRefs,
-	.gcRefCount = 27,
+	.gcRefCount = 28,
 };
 
 FlxConsole *FlxConsole_new(uint32_t param1, uint32_t param2, uint32_t param3)
@@ -136,12 +137,12 @@ void FlxConsole_log(FlxConsole *self, const char *param1)
 	}
 	As3_traceOn ? as3_trace(param1) : (void)0;
 	List_push(AS3_NN(As3List *, self->_lines), any_str(param1));
-	if (AS3_NN(As3List *, self->_lines)->length > self->MAX_CONSOLE_LINES) {
+	if (List_length(AS3_NN(As3List *, self->_lines)) > self->MAX_CONSOLE_LINES) {
 		List_shift(AS3_NN(As3List *, self->_lines));
 		_loc2_ = "";
 		_loc3_ = 0;
-		while (_loc3_ < AS3_NN(As3List *, self->_lines)->length) {
-			_loc2_ = AS3_CAT(_loc2_, AS3_CAT(any_to_str(List_get(self->_lines, (int32_t)(_loc3_))), "\n"));
+		while (_loc3_ < List_length(AS3_NN(As3List *, self->_lines))) {
+			_loc2_ = AS3_CAT(_loc2_, AS3_CAT(any_to_str(List_getU(self->_lines, _loc3_)), "\n"));
 			_loc3_++;
 		}
 		TextField_set_text(self->_text, _loc2_);
@@ -161,19 +162,19 @@ void FlxConsole_update(FlxConsole *self)
 	_loc1_ = 0;
 	_loc2_ = 0;
 	if (self->visible) {
-		List_set(self->_fps, (int32_t)(self->_curFPS), any_num(((Number)1 / FlxG_elapsed)));
-		if (++self->_curFPS >= AS3_NN(As3List *, self->_fps)->length) {
+		List_setU(self->_fps, self->_curFPS, any_num(((Number)1 / FlxG_elapsed)));
+		if (++self->_curFPS >= List_length(AS3_NN(As3List *, self->_fps))) {
 			self->_curFPS = 0;
 		}
 		self->_fpsUpdate = !self->_fpsUpdate;
 		if (self->_fpsUpdate) {
 			_loc1_ = 0;
 			_loc2_ = 0;
-			while (_loc2_ < AS3_NN(As3List *, self->_fps)->length) {
-				_loc1_ = AS3_UINT(any_to_num(any_add(any_num(_loc1_), List_get(self->_fps, (int32_t)(_loc2_)))));
+			while (_loc2_ < List_length(AS3_NN(As3List *, self->_fps))) {
+				_loc1_ = AS3_UINT(any_to_num(any_add(any_num(_loc1_), List_getU(self->_fps, _loc2_))));
 				_loc2_++;
 			}
-			_t1 = self->_fpsDisplay, TextField_set_text(_t1, (_t2 = AS3_CAT(as3_num_str(as3_floor(((Number)_loc1_ / (AS3_NN(As3List *, self->_fps)->length)))), " fps")));
+			_t1 = self->_fpsDisplay, TextField_set_text(_t1, (_t2 = AS3_CAT(as3_num_str(as3_floor(((Number)_loc1_ / (List_length(AS3_NN(As3List *, self->_fps)))))), " fps")));
 		}
 	}
 	if (self->_Y < self->_YT) {

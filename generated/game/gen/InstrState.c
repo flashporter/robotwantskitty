@@ -45,6 +45,7 @@ static const As3GcRef InstrState_gcRefs[] = {
 	{(uint16_t)offsetof(InstrState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(InstrState, scale9Grid), 0},
 	{(uint16_t)offsetof(InstrState, _clipBd), 0},
+	{(uint16_t)offsetof(InstrState, _filterBd), 0},
 	{(uint16_t)offsetof(InstrState, _cacheBd), 0},
 	{(uint16_t)offsetof(InstrState, _ct), 0},
 	{(uint16_t)offsetof(InstrState, focusRect), 1},
@@ -68,7 +69,7 @@ const As3Class InstrState_class = {
 	"InstrState", &FlxState_class, (void *(*)(void))InstrState_new,
 	.gvt = &InstrState_gvt,
 	.gcRefs = InstrState_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 InstrState *InstrState_new(void)
@@ -108,7 +109,7 @@ void InstrState_ctor(InstrState *self)
 	while (_loc3_ < 15) {
 		_loc2_ = 0;
 		while (_loc2_ < 20) {
-			List_set(_loc1_, AS3_INT((_loc2_ + ((Number)_loc3_ * 20))), any_num(0));
+			List_setN(_loc1_, (_loc2_ + ((Number)_loc3_ * 20)), any_num(0));
 			_loc2_++;
 		}
 		_loc3_++;

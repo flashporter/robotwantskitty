@@ -127,6 +127,7 @@ static const As3GcRef FlxPanel_ImgClose_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPanel_ImgClose, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgClose, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgClose, _clipBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgClose, _filterBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgClose, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgClose, _ct), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgClose, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class FlxPanel_ImgClose_class = {
 	"FlxPanel_ImgClose", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgClose_new,
 	.gvt = &FlxPanel_ImgClose_gvt,
 	.gcRefs = FlxPanel_ImgClose_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlxPanel_ImgClose *FlxPanel_ImgClose_new(void)

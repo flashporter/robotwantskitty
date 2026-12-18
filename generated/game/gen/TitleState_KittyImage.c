@@ -127,6 +127,7 @@ static const As3GcRef TitleState_KittyImage_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_KittyImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_KittyImage, scale9Grid), 0},
 	{(uint16_t)offsetof(TitleState_KittyImage, _clipBd), 0},
+	{(uint16_t)offsetof(TitleState_KittyImage, _filterBd), 0},
 	{(uint16_t)offsetof(TitleState_KittyImage, _cacheBd), 0},
 	{(uint16_t)offsetof(TitleState_KittyImage, _ct), 0},
 	{(uint16_t)offsetof(TitleState_KittyImage, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class TitleState_KittyImage_class = {
 	"TitleState_KittyImage", &BitmapAsset_class, (void *(*)(void))TitleState_KittyImage_new,
 	.gvt = &TitleState_KittyImage_gvt,
 	.gcRefs = TitleState_KittyImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 TitleState_KittyImage *TitleState_KittyImage_new(void)

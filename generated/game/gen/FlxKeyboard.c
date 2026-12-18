@@ -100,7 +100,7 @@ void FlxKeyboard_handleKeyUp(FlxKeyboard *self, KeyboardEvent *param1)
 {
 	Any _loc2_ = ANY_NULL;
 	AS3_SELF(self);
-	_loc2_ = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, param1)->keyCode));
+	_loc2_ = List_getU(self->_map, AS3_NN(KeyboardEvent *, param1)->keyCode);
 	if (any_is_null(_loc2_)) {
 		return;
 	}
@@ -122,7 +122,7 @@ bool FlxKeyboard_pressed(FlxKeyboard *self, const char *param1)
 bool FlxKeyboard_justReleased(FlxKeyboard *self, const char *param1)
 {
 	AS3_SELF(self);
-	return any_eq(dyn_get_site(&_dx5, NULL, dyn_index_in(NULL, any_obj(self->_map), dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num((-1)));
+	return any_eq(dyn_get_site(&_dx5, NULL, List_index_in(NULL, self->_map, dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num((-1)));
 	return false;
 }
 
@@ -130,7 +130,7 @@ void FlxKeyboard_handleKeyDown(FlxKeyboard *self, KeyboardEvent *param1)
 {
 	Any _loc2_ = ANY_NULL;
 	AS3_SELF(self);
-	_loc2_ = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, param1)->keyCode));
+	_loc2_ = List_getU(self->_map, AS3_NN(KeyboardEvent *, param1)->keyCode);
 	if (any_is_null(_loc2_)) {
 		return;
 	}
@@ -150,8 +150,8 @@ void FlxKeyboard_reset(FlxKeyboard *self)
 	_loc2_ = any_obj(NULL);
 	_loc1_ = 0;
 	while (_loc1_ < self->_t) {
-		if (!any_is_null(List_get(self->_map, (int32_t)(_loc1_)))) {
-			_loc2_ = List_get(self->_map, (int32_t)(_loc1_));
+		if (!any_is_null(List_getU(self->_map, _loc1_))) {
+			_loc2_ = List_getU(self->_map, _loc1_);
 			dyn_index_set_in(NULL, any_obj(self), dyn_get_site(&_dx10, NULL, _loc2_, "name"), any_bool(false));
 			dyn_set_site(&_dx11, NULL, _loc2_, "current", any_num(0));
 			dyn_set_site(&_dx12, NULL, _loc2_, "last", any_num(0));
@@ -163,7 +163,7 @@ void FlxKeyboard_reset(FlxKeyboard *self)
 bool FlxKeyboard_justPressed(FlxKeyboard *self, const char *param1)
 {
 	AS3_SELF(self);
-	return any_eq(dyn_get_site(&_dx13, NULL, dyn_index_in(NULL, any_obj(self->_map), dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num(2));
+	return any_eq(dyn_get_site(&_dx13, NULL, List_index_in(NULL, self->_map, dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num(2));
 	return false;
 }
 
@@ -175,8 +175,8 @@ void FlxKeyboard_update(FlxKeyboard *self)
 	_loc2_ = any_obj(NULL);
 	_loc1_ = 0;
 	while (_loc1_ < self->_t) {
-		if (!any_is_null(List_get(self->_map, (int32_t)(_loc1_)))) {
-			_loc2_ = List_get(self->_map, (int32_t)(_loc1_));
+		if (!any_is_null(List_getU(self->_map, _loc1_))) {
+			_loc2_ = List_getU(self->_map, _loc1_);
 			if (any_eq(dyn_get_site(&_dx14, NULL, _loc2_, "last"), any_num((-1))) && any_eq(dyn_get_site(&_dx15, NULL, _loc2_, "current"), any_num((-1)))) {
 				dyn_set_site(&_dx16, NULL, _loc2_, "current", any_num(0));
 			} else if (any_eq(dyn_get_site(&_dx17, NULL, _loc2_, "last"), any_num(2)) && any_eq(dyn_get_site(&_dx18, NULL, _loc2_, "current"), any_num(2))) {
@@ -192,7 +192,7 @@ void FlxKeyboard_addKey(FlxKeyboard *self, const char *param1, uint32_t param2)
 {
 	AS3_SELF(self);
 	dyn_index_set_in(NULL, self->_lookup, any_str(param1), any_num(param2));
-	List_set(self->_map, (int32_t)(param2), any_obj(Dict_of(3, "name", any_str(param1), "current", any_num(0), "last", any_num(0))));
+	List_setU(self->_map, param2, any_obj(Dict_of(3, "name", any_str(param1), "current", any_num(0), "last", any_num(0))));
 }
 
 void FlxKeyboard_static_init(void)

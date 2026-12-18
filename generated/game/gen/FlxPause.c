@@ -44,6 +44,7 @@ static const As3GcRef FlxPause_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPause, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPause, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPause, _clipBd), 0},
+	{(uint16_t)offsetof(FlxPause, _filterBd), 0},
 	{(uint16_t)offsetof(FlxPause, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPause, _ct), 0},
 	{(uint16_t)offsetof(FlxPause, focusRect), 1},
@@ -58,7 +59,7 @@ const As3Class FlxPause_class = {
 	"FlxPause", &Sprite_class, NULL,
 	.gvt = &FlxPause_gvt,
 	.gcRefs = FlxPause_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 FlxPause *FlxPause_new(uint32_t param1, uint32_t param2, uint32_t param3, As3List *param4)

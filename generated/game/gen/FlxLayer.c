@@ -63,11 +63,11 @@ void FlxLayer_remove(FlxLayer *self, FlxCore *param1)
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	AS3_SELF(self);
-	_loc2_ = AS3_NN(As3List *, self->_children)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, self->_children));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		if (any_eq(List_get(self->_children, (int32_t)(_loc3_)), any_obj(param1))) {
-			List_set(self->_children, (int32_t)(_loc3_), any_obj(NULL));
+		if (any_eq(List_getU(self->_children, _loc3_), any_obj(param1))) {
+			List_setU(self->_children, _loc3_, any_obj(NULL));
 			return;
 		}
 		_loc3_++;
@@ -80,11 +80,11 @@ void FlxLayer_render(FlxLayer *self)
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
 	SUPER(FlxCore_render((FlxCore *)self));
-	_loc1_ = AS3_NN(As3List *, self->_children)->length;
+	_loc1_ = List_length(AS3_NN(As3List *, self->_children));
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
-		if ((!any_is_null(List_get(self->_children, (int32_t)(_loc2_))) && dyn_bool_site(&_dx1, NULL, List_get(self->_children, (int32_t)(_loc2_)), "exists")) && dyn_bool_site(&_dx2, NULL, List_get(self->_children, (int32_t)(_loc2_)), "visible")) {
-			dyn_callv_site(&_dx3, NULL, List_get(self->_children, (int32_t)(_loc2_)), "render", 0, NULL);
+		if ((!any_is_null(List_getU(self->_children, _loc2_)) && dyn_bool_site(&_dx1, NULL, List_getU(self->_children, _loc2_), "exists")) && dyn_bool_site(&_dx2, NULL, List_getU(self->_children, _loc2_), "visible")) {
+			dyn_callv_site(&_dx3, NULL, List_getU(self->_children, _loc2_), "render", 0, NULL);
 		}
 		_loc2_++;
 	}
@@ -96,11 +96,11 @@ void FlxLayer_update(FlxLayer *self)
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
 	SUPER(FlxCore_update((FlxCore *)self));
-	_loc1_ = AS3_NN(As3List *, self->_children)->length;
+	_loc1_ = List_length(AS3_NN(As3List *, self->_children));
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
-		if ((!any_is_null(List_get(self->_children, (int32_t)(_loc2_))) && dyn_bool_site(&_dx4, NULL, List_get(self->_children, (int32_t)(_loc2_)), "exists")) && dyn_bool_site(&_dx5, NULL, List_get(self->_children, (int32_t)(_loc2_)), "active")) {
-			dyn_callv_site(&_dx6, NULL, List_get(self->_children, (int32_t)(_loc2_)), "update", 0, NULL);
+		if ((!any_is_null(List_getU(self->_children, _loc2_)) && dyn_bool_site(&_dx4, NULL, List_getU(self->_children, _loc2_), "exists")) && dyn_bool_site(&_dx5, NULL, List_getU(self->_children, _loc2_), "active")) {
+			dyn_callv_site(&_dx6, NULL, List_getU(self->_children, _loc2_), "update", 0, NULL);
 		}
 		_loc2_++;
 	}
@@ -112,10 +112,10 @@ void FlxLayer_destroy(FlxLayer *self)
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
 	SUPER(FlxCore_destroy((FlxCore *)self));
-	_loc1_ = AS3_NN(As3List *, self->_children)->length;
+	_loc1_ = List_length(AS3_NN(As3List *, self->_children));
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
-		dyn_callv_site(&_dx7, NULL, List_get(self->_children, (int32_t)(_loc2_)), "destroy", 0, NULL);
+		dyn_callv_site(&_dx7, NULL, List_getU(self->_children, _loc2_), "destroy", 0, NULL);
 		_loc2_++;
 	}
 	List_setLength(self->_children, 0, ANY_UNDEF);

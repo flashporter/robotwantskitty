@@ -127,6 +127,7 @@ static const As3GcRef FlxPanel_ImgStumble_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPanel_ImgStumble, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgStumble, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgStumble, _clipBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgStumble, _filterBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgStumble, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgStumble, _ct), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgStumble, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class FlxPanel_ImgStumble_class = {
 	"FlxPanel_ImgStumble", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgStumble_new,
 	.gvt = &FlxPanel_ImgStumble_gvt,
 	.gcRefs = FlxPanel_ImgStumble_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlxPanel_ImgStumble *FlxPanel_ImgStumble_new(void)

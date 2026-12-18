@@ -127,6 +127,7 @@ static const As3GcRef FlxGame_ImgPoweredBy_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _clipBd), 0},
+	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _filterBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, _ct), 0},
 	{(uint16_t)offsetof(FlxGame_ImgPoweredBy, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class FlxGame_ImgPoweredBy_class = {
 	"FlxGame_ImgPoweredBy", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgPoweredBy_new,
 	.gvt = &FlxGame_ImgPoweredBy_gvt,
 	.gcRefs = FlxGame_ImgPoweredBy_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlxGame_ImgPoweredBy *FlxGame_ImgPoweredBy_new(void)

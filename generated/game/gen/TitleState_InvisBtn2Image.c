@@ -127,6 +127,7 @@ static const As3GcRef TitleState_InvisBtn2Image_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, scale9Grid), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _clipBd), 0},
+	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _filterBd), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _cacheBd), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, _ct), 0},
 	{(uint16_t)offsetof(TitleState_InvisBtn2Image, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class TitleState_InvisBtn2Image_class = {
 	"TitleState_InvisBtn2Image", &BitmapAsset_class, (void *(*)(void))TitleState_InvisBtn2Image_new,
 	.gvt = &TitleState_InvisBtn2Image_gvt,
 	.gcRefs = TitleState_InvisBtn2Image_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 TitleState_InvisBtn2Image *TitleState_InvisBtn2Image_new(void)

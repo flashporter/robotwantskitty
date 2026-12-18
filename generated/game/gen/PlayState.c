@@ -45,6 +45,7 @@ static const As3GcRef PlayState_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState, _ct), 0},
 	{(uint16_t)offsetof(PlayState, focusRect), 1},
@@ -79,7 +80,7 @@ const As3Class PlayState_class = {
 	"PlayState", &FlxState_class, (void *(*)(void))PlayState_new,
 	.gvt = &PlayState_gvt,
 	.gcRefs = PlayState_gcRefs,
-	.gcRefCount = 43,
+	.gcRefCount = 44,
 };
 
 PlayState *PlayState_new(void)
@@ -202,7 +203,7 @@ void PlayState_LoadMap(PlayState *self)
 	while (_loc4_ < self->mapHeight) {
 		_loc3_ = 0;
 		while (_loc3_ < self->mapWidth) {
-			List_set(_loc2_, AS3_INT((_loc3_ + ((Number)_loc4_ * self->mapWidth))), any_num(((26 + as3_mod(_loc3_, 2)) + (2 * (as3_mod(_loc4_, 2))))));
+			List_setN(_loc2_, (_loc3_ + ((Number)_loc4_ * self->mapWidth)), any_num(((26 + as3_mod(_loc3_, 2)) + (2 * (as3_mod(_loc4_, 2))))));
 			_loc3_++;
 		}
 		_loc4_++;
@@ -261,7 +262,7 @@ void PlayState_LoadMap(PlayState *self)
 			_loc4_++;
 		}
 		if (any_eq(List_get(_loc2_, _loc5_), any_num(6))) {
-			if ((_loc5_ > ((int64_t)self->mapWidth - 1)) && any_eq(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ - self->mapWidth))), any_num(0))) {
+			if ((_loc5_ > ((int64_t)self->mapWidth - 1)) && any_eq(List_getN(_loc2_, (Number)(((int64_t)_loc5_ - self->mapWidth))), any_num(0))) {
 				List_set(_loc2_, _loc5_, any_num(20));
 			} else {
 				List_set(_loc2_, _loc5_, any_num(16));
@@ -270,7 +271,7 @@ void PlayState_LoadMap(PlayState *self)
 			FlxTilemap_setTileByIndex((FlxTilemap *)self->tileMap, AS3_UINT(_loc5_), AS3_UINT(any_to_num(List_get(_loc2_, _loc5_))));
 		}
 		if (any_eq(List_get(_loc2_, _loc5_), any_num(58))) {
-			if (((((((PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ - 1)), _loc4_, AS3_INT(any_to_num(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ - 1)))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1)), _loc4_, AS3_INT(any_to_num(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ + 1))))))) && PlayState_IsYellow((PlayState *)self, _loc3_, (int32_t)(uint32_t)(((int64_t)_loc4_ - 1)), AS3_INT(any_to_num(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ - self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, _loc3_, (int32_t)(uint32_t)(((int64_t)_loc4_ + 1)), AS3_INT(any_to_num(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ + self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ - 1)), (int32_t)(uint32_t)(((int64_t)_loc4_ - 1)), AS3_INT(any_to_num(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)((int64_t)_loc5_ - 1) - self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1)), (int32_t)(uint32_t)(((int64_t)_loc4_ - 1)), AS3_INT(any_to_num(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)((int64_t)_loc5_ + 1) - self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ - 1)), (int32_t)(uint32_t)(((int64_t)_loc4_ + 1)), AS3_INT(any_to_num(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)((int64_t)_loc5_ - 1) + self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1)), (int32_t)(uint32_t)(((int64_t)_loc4_ + 1)), AS3_INT(any_to_num(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)((int64_t)_loc5_ + 1) + self->mapWidth))))))) {
+			if (((((((PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ - 1)), _loc4_, AS3_INT(any_to_num(List_getN(_loc2_, (Number)(((int64_t)_loc5_ - 1)))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1)), _loc4_, AS3_INT(any_to_num(List_getN(_loc2_, (Number)(((int64_t)_loc5_ + 1))))))) && PlayState_IsYellow((PlayState *)self, _loc3_, (int32_t)(uint32_t)(((int64_t)_loc4_ - 1)), AS3_INT(any_to_num(List_getN(_loc2_, (Number)(((int64_t)_loc5_ - self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, _loc3_, (int32_t)(uint32_t)(((int64_t)_loc4_ + 1)), AS3_INT(any_to_num(List_getN(_loc2_, (Number)(((int64_t)_loc5_ + self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ - 1)), (int32_t)(uint32_t)(((int64_t)_loc4_ - 1)), AS3_INT(any_to_num(List_getN(_loc2_, (Number)(((int64_t)((int64_t)_loc5_ - 1) - self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1)), (int32_t)(uint32_t)(((int64_t)_loc4_ - 1)), AS3_INT(any_to_num(List_getN(_loc2_, (Number)(((int64_t)((int64_t)_loc5_ + 1) - self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ - 1)), (int32_t)(uint32_t)(((int64_t)_loc4_ + 1)), AS3_INT(any_to_num(List_getN(_loc2_, (Number)(((int64_t)((int64_t)_loc5_ - 1) + self->mapWidth))))))) && PlayState_IsYellow((PlayState *)self, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1)), (int32_t)(uint32_t)(((int64_t)_loc4_ + 1)), AS3_INT(any_to_num(List_getN(_loc2_, (Number)(((int64_t)((int64_t)_loc5_ + 1) + self->mapWidth))))))) {
 				List_set(_loc2_, _loc5_, any_num(((59 + as3_mod(_loc5_, 2)) + (2 * (as3_mod(((Number)_loc5_ / self->mapWidth), 2))))));
 				FlxTilemap_setTileByIndex((FlxTilemap *)self->tileMap, AS3_UINT(_loc5_), AS3_UINT(any_to_num(List_get(_loc2_, _loc5_))));
 			}
@@ -300,12 +301,12 @@ void PlayState_LoadMap(PlayState *self)
 			List_push(AS3_NN(As3List *, self->enemies), any_obj(FlxState_add((FlxState *)self, (FlxCore *)Boss_new(AS3_INT(as3_mod(_loc5_, self->mapWidth)), AS3_INT(((Number)_loc5_ / self->mapWidth)), _loc2_, self->bombs, self->player))));
 		}
 		if (any_eq(List_get(_loc2_, _loc5_), any_num(50))) {
-			if ((((((as3_mod(_loc5_, 2) == 0) && (as3_mod(_loc5_, self->mapWidth) < ((int64_t)self->mapWidth - 1))) && any_eq(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ + 1))), any_num(50))) && (((Number)_loc5_ / self->mapWidth) < ((int64_t)self->mapHeight - 1))) && any_eq(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ + self->mapWidth))), any_num(50))) && any_eq(List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)((int64_t)_loc5_ + self->mapWidth) + 1))), any_num(50))) {
+			if ((((((as3_mod(_loc5_, 2) == 0) && (as3_mod(_loc5_, self->mapWidth) < ((int64_t)self->mapWidth - 1))) && any_eq(List_getN(_loc2_, (Number)(((int64_t)_loc5_ + 1))), any_num(50))) && (((Number)_loc5_ / self->mapWidth) < ((int64_t)self->mapHeight - 1))) && any_eq(List_getN(_loc2_, (Number)(((int64_t)_loc5_ + self->mapWidth))), any_num(50))) && any_eq(List_getN(_loc2_, (Number)(((int64_t)((int64_t)_loc5_ + self->mapWidth) + 1))), any_num(50))) {
 				if (Math_random() < 0.5) {
 					List_set(_loc2_, _loc5_, any_num(51));
-					List_set(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ + 1)), any_num(52));
-					List_set(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ + self->mapWidth)), any_num(53));
-					List_set(_loc2_, (int32_t)(uint32_t)(((int64_t)((int64_t)_loc5_ + self->mapWidth) + 1)), any_num(54));
+					List_setN(_loc2_, (Number)(((int64_t)_loc5_ + 1)), any_num(52));
+					List_setN(_loc2_, (Number)(((int64_t)_loc5_ + self->mapWidth)), any_num(53));
+					List_setN(_loc2_, (Number)(((int64_t)((int64_t)_loc5_ + self->mapWidth) + 1)), any_num(54));
 					FlxTilemap_setTileByIndex((FlxTilemap *)self->tileMap, AS3_UINT(_loc5_), 51);
 					FlxTilemap_setTileByIndex((FlxTilemap *)self->tileMap, (uint32_t)(((int64_t)_loc5_ + 1)), 52);
 					FlxTilemap_setTileByIndex((FlxTilemap *)self->tileMap, (uint32_t)(((int64_t)_loc5_ + self->mapWidth)), 53);

@@ -127,6 +127,7 @@ static const As3GcRef JetFire_rocketPic_gcRefs[] = {
 	{(uint16_t)offsetof(JetFire_rocketPic, accessibilityProperties), 1},
 	{(uint16_t)offsetof(JetFire_rocketPic, scale9Grid), 0},
 	{(uint16_t)offsetof(JetFire_rocketPic, _clipBd), 0},
+	{(uint16_t)offsetof(JetFire_rocketPic, _filterBd), 0},
 	{(uint16_t)offsetof(JetFire_rocketPic, _cacheBd), 0},
 	{(uint16_t)offsetof(JetFire_rocketPic, _ct), 0},
 	{(uint16_t)offsetof(JetFire_rocketPic, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class JetFire_rocketPic_class = {
 	"JetFire_rocketPic", &BitmapAsset_class, (void *(*)(void))JetFire_rocketPic_new,
 	.gvt = &JetFire_rocketPic_gvt,
 	.gcRefs = JetFire_rocketPic_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 JetFire_rocketPic *JetFire_rocketPic_new(void)

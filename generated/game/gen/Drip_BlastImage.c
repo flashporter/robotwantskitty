@@ -127,6 +127,7 @@ static const As3GcRef Drip_BlastImage_gcRefs[] = {
 	{(uint16_t)offsetof(Drip_BlastImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Drip_BlastImage, scale9Grid), 0},
 	{(uint16_t)offsetof(Drip_BlastImage, _clipBd), 0},
+	{(uint16_t)offsetof(Drip_BlastImage, _filterBd), 0},
 	{(uint16_t)offsetof(Drip_BlastImage, _cacheBd), 0},
 	{(uint16_t)offsetof(Drip_BlastImage, _ct), 0},
 	{(uint16_t)offsetof(Drip_BlastImage, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Drip_BlastImage_class = {
 	"Drip_BlastImage", &BitmapAsset_class, (void *(*)(void))Drip_BlastImage_new,
 	.gvt = &Drip_BlastImage_gvt,
 	.gcRefs = Drip_BlastImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Drip_BlastImage *Drip_BlastImage_new(void)

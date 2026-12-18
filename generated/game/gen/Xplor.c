@@ -46,6 +46,7 @@ static const As3GcRef Xplor_gcRefs[] = {
 	{(uint16_t)offsetof(Xplor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Xplor, scale9Grid), 0},
 	{(uint16_t)offsetof(Xplor, _clipBd), 0},
+	{(uint16_t)offsetof(Xplor, _filterBd), 0},
 	{(uint16_t)offsetof(Xplor, _cacheBd), 0},
 	{(uint16_t)offsetof(Xplor, _ct), 0},
 	{(uint16_t)offsetof(Xplor, focusRect), 1},
@@ -83,7 +84,7 @@ const As3Class Xplor_class = {
 	"Xplor", &FlxGame_class, (void *(*)(void))Xplor_new,
 	.gvt = &Xplor_gvt,
 	.gcRefs = Xplor_gcRefs,
-	.gcRefCount = 46,
+	.gcRefCount = 47,
 };
 
 Xplor *Xplor_new(void)

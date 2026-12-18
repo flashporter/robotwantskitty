@@ -127,6 +127,7 @@ static const As3GcRef Laser_LaserImage_gcRefs[] = {
 	{(uint16_t)offsetof(Laser_LaserImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Laser_LaserImage, scale9Grid), 0},
 	{(uint16_t)offsetof(Laser_LaserImage, _clipBd), 0},
+	{(uint16_t)offsetof(Laser_LaserImage, _filterBd), 0},
 	{(uint16_t)offsetof(Laser_LaserImage, _cacheBd), 0},
 	{(uint16_t)offsetof(Laser_LaserImage, _ct), 0},
 	{(uint16_t)offsetof(Laser_LaserImage, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Laser_LaserImage_class = {
 	"Laser_LaserImage", &BitmapAsset_class, (void *(*)(void))Laser_LaserImage_new,
 	.gvt = &Laser_LaserImage_gvt,
 	.gcRefs = Laser_LaserImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Laser_LaserImage *Laser_LaserImage_new(void)

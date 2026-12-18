@@ -1,15 +1,14 @@
 as2c report
-classes written: 226
+classes written: 228
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 139
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 142
   Accessibility
   ApplicationDomain
   AsyncErrorEvent
   AudioPlaybackMode
   BevelFilter
   BitmapDataChannel
-  BitmapFilter
   BitmapFilterQuality
   BitmapFilterType
   BlendMode
@@ -48,8 +47,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FontWeight
   GameInput
   GlowFilter
+  GradientBevelFilter
+  GradientGlowFilter
   GradientType
-  GraphicsTrianglePath
   IllegalOperationError
   InterpolationMethod
   InvalidSWFError
@@ -61,6 +61,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   LoaderContext
   LocalConnection
   MemoryError
+  MorphShape
   MouseCursor
   MouseCursorData
   Multitouch
@@ -73,6 +74,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   ObjectEncoding
   Orientation3D
   PixelSnapping
+  Proxy
   QName
   ScriptTimeoutError
   SecurityDomain
@@ -91,6 +93,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StageOrientation
   StageOrientationEvent
   StageQuality
+  StaticText
   StatusEvent
   SwfCharacter
   SwfChunk
@@ -143,6 +146,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_sxi8
   pkgvar__scratch
 
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 1
+  Loader.as:128: return getDefinitionByName(name) as Class;
+
 classes that crashed the tool: 0
 
 names no source defines (ReferenceError #1065 when reached, as in Flash Player): 0
@@ -153,5 +159,5 @@ texts by id (port/lang): 13 of 13 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 109
-  A ALT B BACKSLASH C CAPSLOCK COMMA CONTROL DELETE DOWN EIGHT ENTER ESC F FIVE FOUR GET HEAD L LBRACKET LEFT MINUS NINE ONE OPTIONS PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT SEMICOLON SEVEN SHIFT SIX SLASH SPACE T THREE TWO UP Y Z ZERO active align alpha api_path apply bitmapData cancel clear close color complete conn connect content current data deaths destroy enterFrame exists font id3 indent index init input keyDown kills kongregate_api_path last leading length m mouseDown mouseMove mouseUp name open p pause play render run scroll services shoot size split stats submit survive target text unload update updateTransform user v visible w width x y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 110
+  A ALT B BACKSLASH C CAPSLOCK COMMA CONTROL DELETE DOWN EIGHT ENTER ESC F FIVE FOUR GET HEAD L LBRACKET LEFT MINUS NINE ONE OPTIONS PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT SEMICOLON SEVEN SHIFT SIX SLASH SPACE T THREE TWO UP Y Z ZERO active align alpha api_path apply bitmapData cancel clear close color complete conn connect content current data deaths destroy enterFrame exists font id3 indent index init input keyDown kills kongregate_api_path last leading length m mouseDown mouseMove mouseUp name open p pause play render run scroll services shoot size split stats submit survive target text unload update updateTransform user v visible w width x y z

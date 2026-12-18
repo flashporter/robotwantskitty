@@ -127,6 +127,7 @@ static const As3GcRef LogoState_KittyImage_gcRefs[] = {
 	{(uint16_t)offsetof(LogoState_KittyImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LogoState_KittyImage, scale9Grid), 0},
 	{(uint16_t)offsetof(LogoState_KittyImage, _clipBd), 0},
+	{(uint16_t)offsetof(LogoState_KittyImage, _filterBd), 0},
 	{(uint16_t)offsetof(LogoState_KittyImage, _cacheBd), 0},
 	{(uint16_t)offsetof(LogoState_KittyImage, _ct), 0},
 	{(uint16_t)offsetof(LogoState_KittyImage, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class LogoState_KittyImage_class = {
 	"LogoState_KittyImage", &BitmapAsset_class, (void *(*)(void))LogoState_KittyImage_new,
 	.gvt = &LogoState_KittyImage_gvt,
 	.gcRefs = LogoState_KittyImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 LogoState_KittyImage *LogoState_KittyImage_new(void)

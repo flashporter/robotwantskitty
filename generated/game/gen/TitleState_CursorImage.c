@@ -127,6 +127,7 @@ static const As3GcRef TitleState_CursorImage_gcRefs[] = {
 	{(uint16_t)offsetof(TitleState_CursorImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TitleState_CursorImage, scale9Grid), 0},
 	{(uint16_t)offsetof(TitleState_CursorImage, _clipBd), 0},
+	{(uint16_t)offsetof(TitleState_CursorImage, _filterBd), 0},
 	{(uint16_t)offsetof(TitleState_CursorImage, _cacheBd), 0},
 	{(uint16_t)offsetof(TitleState_CursorImage, _ct), 0},
 	{(uint16_t)offsetof(TitleState_CursorImage, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class TitleState_CursorImage_class = {
 	"TitleState_CursorImage", &BitmapAsset_class, (void *(*)(void))TitleState_CursorImage_new,
 	.gvt = &TitleState_CursorImage_gvt,
 	.gcRefs = TitleState_CursorImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 TitleState_CursorImage *TitleState_CursorImage_new(void)

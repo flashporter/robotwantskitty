@@ -48,6 +48,7 @@ static const As3GcRef FlxLogoPixel_gcRefs[] = {
 	{(uint16_t)offsetof(FlxLogoPixel, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxLogoPixel, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, _clipBd), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, _filterBd), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, _ct), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, focusRect), 1},
@@ -62,7 +63,7 @@ const As3Class FlxLogoPixel_class = {
 	"FlxLogoPixel", &Sprite_class, NULL,
 	.gvt = &FlxLogoPixel_gvt,
 	.gcRefs = FlxLogoPixel_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 FlxLogoPixel *FlxLogoPixel_new(int32_t param1, int32_t param2, uint32_t param3, uint32_t param4, uint32_t param5)
@@ -91,14 +92,14 @@ void FlxLogoPixel_ctor(FlxLogoPixel *self, int32_t param1, int32_t param2, uint3
 	_loc6_ = LIST(any_num(4294901760u), any_num(4278255360u), any_num(4278190335u), any_num(4294967040u), any_num(4278255615u));
 	List_push(AS3_NN(As3List *, self->_layers), any_obj(DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new((int32_t)(param3), (int32_t)(param3), true, param5), "auto", false))));
 	_loc7_ = 0;
-	while (_loc7_ < AS3_NN(As3List *, _loc6_)->length) {
-		List_push(AS3_NN(As3List *, self->_layers), any_obj(DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new((int32_t)(param3), (int32_t)(param3), true, AS3_UINT(any_to_num(List_get(_loc6_, (int32_t)(param4))))), "auto", false))));
-		if (++param4 >= AS3_NN(As3List *, _loc6_)->length) {
+	while (_loc7_ < List_length(AS3_NN(As3List *, _loc6_))) {
+		List_push(AS3_NN(As3List *, self->_layers), any_obj(DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new((int32_t)(param3), (int32_t)(param3), true, AS3_UINT(any_to_num(List_getU(_loc6_, param4)))), "auto", false))));
+		if (++param4 >= List_length(AS3_NN(As3List *, _loc6_))) {
 			param4 = 0;
 		}
 		_loc7_++;
 	}
-	self->_curLayer = (uint32_t)(((int64_t)(AS3_NN(As3List *, self->_layers)->length) - 1));
+	self->_curLayer = (uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_layers))) - 1));
 }
 
 void FlxLogoPixel_update(FlxLogoPixel *self)
@@ -107,10 +108,10 @@ void FlxLogoPixel_update(FlxLogoPixel *self)
 	if ((int64_t)self->_curLayer == (int64_t)0) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_dx1, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha")) >= 0.1) {
-		dyn_set_site(&_dx2, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha", any_num((any_to_num(dyn_get_site(&_dx2, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha")) - 0.1)));
+	if (any_to_num(dyn_get_site(&_dx1, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha")) >= 0.1) {
+		dyn_set_site(&_dx2, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha", any_num((any_to_num(dyn_get_site(&_dx2, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha")) - 0.1)));
 	} else {
-		dyn_set_site(&_dx3, &FlxLogoPixel_class, List_get(self->_layers, (int32_t)(self->_curLayer)), "alpha", any_num(0));
+		dyn_set_site(&_dx3, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha", any_num(0));
 		--self->_curLayer;
 	}
 }

@@ -127,6 +127,7 @@ static const As3GcRef InstrState_TilesImage_gcRefs[] = {
 	{(uint16_t)offsetof(InstrState_TilesImage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(InstrState_TilesImage, scale9Grid), 0},
 	{(uint16_t)offsetof(InstrState_TilesImage, _clipBd), 0},
+	{(uint16_t)offsetof(InstrState_TilesImage, _filterBd), 0},
 	{(uint16_t)offsetof(InstrState_TilesImage, _cacheBd), 0},
 	{(uint16_t)offsetof(InstrState_TilesImage, _ct), 0},
 	{(uint16_t)offsetof(InstrState_TilesImage, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class InstrState_TilesImage_class = {
 	"InstrState_TilesImage", &BitmapAsset_class, (void *(*)(void))InstrState_TilesImage_new,
 	.gvt = &InstrState_TilesImage_gvt,
 	.gcRefs = InstrState_TilesImage_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 InstrState_TilesImage *InstrState_TilesImage_new(void)
