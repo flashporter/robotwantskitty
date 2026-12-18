@@ -1585,6 +1585,7 @@ static const As3FieldInfo fields_DisplayObject[] = {
 	{"layerPool", 'o', 0, 0, &DisplayObject_layerPool, 'p', NULL},
 	{"layerUsed", 'i', 0, 0, &DisplayObject_layerUsed, 'p', NULL},
 	{"BAKES_PER_FRAME", 'i', 0, 0, &DisplayObject_BAKES_PER_FRAME, 0, NULL},
+	{"bakeOff", 'b', 0, 0, &DisplayObject_bakeOff, 0, NULL},
 	{"bakeBudget", 'i', 0, 0, &DisplayObject_bakeBudget, 0, NULL},
 	{"layerFrame", 'i', 0, 0, &DisplayObject_layerFrame, 'p', NULL},
 	{"CACHE_MAX_PIXELS", 'i', 0, 0, &DisplayObject_CACHE_MAX_PIXELS, 'p', NULL},
@@ -9607,6 +9608,12 @@ static Any thunk_URLLoader_isLocal(void *self, int argc, const Any *argv)
 	return any_bool(URLLoader_isLocal((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF))));
 }
 
+static Any thunk_URLLoader_gameFile(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_str(URLLoader_gameFile((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF))));
+}
+
 static Any thunk_URLLoader_load(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -9633,9 +9640,11 @@ static const As3FieldInfo fields_URLLoader[] = {
 	{"bytesLoaded", 'u', 0, offsetof(URLLoader, bytesLoaded), NULL, 0, NULL},
 	{"bytesTotal", 'u', 0, offsetof(URLLoader, bytesTotal), NULL, 0, NULL},
 	{"_loading", 'i', 0, offsetof(URLLoader, _loading), NULL, 'p', NULL},
+	{"GAME_FOLDER", 's', 0, 0, &URLLoader_GAME_FOLDER, 0, NULL},
 };
 static const As3MethodInfo methods_URLLoader[] = {
 	{"isLocal", (void *)URLLoader_isLocal, thunk_URLLoader_isLocal, true, 1, 0},
+	{"gameFile", (void *)URLLoader_gameFile, thunk_URLLoader_gameFile, true, 1, 0},
 	{"load", (void *)URLLoader_load, thunk_URLLoader_load, false, 1, 0},
 	{"close", (void *)URLLoader_close, thunk_URLLoader_close, false, 0, 0},
 	{"$new", (void *)URLLoader_new, thunk_URLLoader_new, true, 0},
@@ -10190,7 +10199,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&Context3DProgramType_class, fields_Context3DProgramType, 2, methods_Context3DProgramType, 1, 0, Context3DProgramType_static_init},
 	{&Context3DTriangleFace_class, fields_Context3DTriangleFace, 4, methods_Context3DTriangleFace, 1, 0, Context3DTriangleFace_static_init},
 	{&Context3DVertexBufferFormat_class, fields_Context3DVertexBufferFormat, 5, methods_Context3DVertexBufferFormat, 1, 0, Context3DVertexBufferFormat_static_init},
-	{&DisplayObject_class, fields_DisplayObject, 122, methods_DisplayObject, 92, 0, DisplayObject_static_init},
+	{&DisplayObject_class, fields_DisplayObject, 123, methods_DisplayObject, 92, 0, DisplayObject_static_init},
 	{&DisplayObjectContainer_class, fields_DisplayObjectContainer, 4, methods_DisplayObjectContainer, 28, 0, DisplayObjectContainer_static_init},
 	{&Drip_class, fields_Drip, 11, methods_Drip, 3, 0, Drip_static_init},
 	{&Drip_AlienImage_class, NULL, 0, methods_Drip_AlienImage, 1, 0, Drip_AlienImage_static_init},
@@ -10366,7 +10375,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&TypeError_class, NULL, 0, methods_TypeError, 1, (uint32_t)offsetof(TypeError, _dyn), TypeError_static_init},
 	{&URICodec_class, fields_URICodec, 1, methods_URICodec, 7, 0, URICodec_static_init},
 	{&URIError_class, NULL, 0, methods_URIError, 1, (uint32_t)offsetof(URIError, _dyn), URIError_static_init},
-	{&URLLoader_class, fields_URLLoader, 5, methods_URLLoader, 4, 0, URLLoader_static_init},
+	{&URLLoader_class, fields_URLLoader, 6, methods_URLLoader, 5, 0, URLLoader_static_init},
 	{&URLLoaderDataFormat_class, fields_URLLoaderDataFormat, 3, methods_URLLoaderDataFormat, 1, 0, URLLoaderDataFormat_static_init},
 	{&URLRequest_class, fields_URLRequest, 13, methods_URLRequest, 1, 0, URLRequest_static_init},
 	{&URLRequestMethod_class, fields_URLRequestMethod, 6, methods_URLRequestMethod, 1, 0, URLRequestMethod_static_init},

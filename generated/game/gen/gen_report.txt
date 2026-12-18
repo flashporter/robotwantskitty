@@ -147,7 +147,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgvar__scratch
 
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 1
-  Loader.as:128: return getDefinitionByName(name) as Class;
+  Loader.as:130: return getDefinitionByName(name) as Class;
 
 classes that crashed the tool: 0
 
